@@ -1,0 +1,11 @@
+name,path,z_lens,z_source,theta_e,q_sie
+J0008-0004,data\cutouts\slacs\A_J0008-0004.npy,0.44,1.1924,1.16,0.7
+J0029-0055,data\cutouts\slacs\A_J0029-0055.npy,0.227,0.9313,0.96,0.89
+J0037-0942,data\cutouts\slacs\A_J0037-0942.npy,0.1955,0.6322,1.53,0.84
+J0044+0113,data\cutouts\slacs\A_J0044+0113.npy,0.1196,0.1965,0.79,0.66
+J0109+1500,data\cutouts\slacs\A_J0109+1500.npy,0.2939,0.5248,0.69,0.55
+J0157-0056,data\cutouts\slacs\A_J0157-0056.npy,0.5132,0.9243,0.79,0.72
+J0216-0813,data\cutouts\slacs\A_J0216-0813.npy,0.3317,0.5235,1.16,0.79
+J0252+0039,data\cutouts\slacs\A_J0252+0039.npy,0.2803,0.9818,1.04,0.93
+J0330-0020,data\cutouts\slacs\A_J0330-0020.npy,0.3507,1.0709,1.1,0.81
+J0405-0455,data\cutouts\slacs\A_J0405-0455.npy,0.0753,0.8098,0.8,0.72

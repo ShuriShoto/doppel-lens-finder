@@ -1,0 +1,186 @@
+{
+  "checkpoint_epoch": 61,
+  "val_metrics_at_selection": {
+    "auc": 0.9327112184930348,
+    "ap": 0.9770973402019487,
+    "tpr_at_fpr1": 0.6160337552742616,
+    "tpr_at_fpr10": 0.7862165963431786,
+    "theta_rmse": 0.22915202379226685,
+    "theta_bias": 0.014196519739925861,
+    "theta_mae": 0.17108562588691711,
+    "theta_sigma_mean": 0.23843619227409363,
+    "theta_z_std": 0.8915408849716187,
+    "epoch": 61,
+    "train_loss": -1.2722456253491916
+  },
+  "threshold_at_1pct_fpr_on_val": 0.7917252779006958,
+  "simulated_test": {
+    "auc": 0.9510147764501176,
+    "auc_lo": 0.9449655397414461,
+    "auc_hi": 0.9577708902573304,
+    "auc_str": "0.951 (+0.007 -0.006)",
+    "ap": 0.9838160900183239,
+    "n_pos": 651,
+    "n_neg": 226,
+    "figure": "C:\\Users\\Manan Mathur.000\\OneDrive\\Documents\\Coding\\Python Projects\\gravitational_lensing_cnn\\reports\\test_curves.png",
+    "tpr_at_fpr_1pct": 0.685099846390169,
+    "tpr_at_fpr_10pct": 0.8709677419354839,
+    "recall_at_val_threshold": 0.6436251920122887
+  },
+  "real_lenses": {
+    "auc": 0.5636387298282144,
+    "auc_lo": 0.5282951587714732,
+    "auc_hi": 0.5985918792295679,
+    "auc_str": "0.564 (+0.035 -0.035)",
+    "ap": 0.2395219410009119,
+    "n_pos": 68,
+    "n_neg": 226,
+    "figure": "C:\\Users\\Manan Mathur.000\\OneDrive\\Documents\\Coding\\Python Projects\\gravitational_lensing_cnn\\reports\\real_curves.png",
+    "tpr_at_fpr_1pct": 0.0,
+    "tpr_at_fpr_10pct": 0.04411764705882353,
+    "recall_at_val_threshold": 0.0,
+    "median_score_real_lens": 0.16776978969573975,
+    "median_score_galaxy": 0.14567860960960388,
+    "recall_theta_e_ge_1.2": 0.0,
+    "recall_theta_e_lt_1.2": 0.0
+  },
+  "castles_quasars": {
+    "auc": 0.6478613569321534,
+    "auc_lo": 0.5833333333333334,
+    "auc_hi": 0.7112831858407079,
+    "auc_str": "0.648 (+0.063 -0.065)",
+    "ap": 0.0835897532743512,
+    "n_pos": 12,
+    "n_neg": 226,
+    "figure": "C:\\Users\\Manan Mathur.000\\OneDrive\\Documents\\Coding\\Python Projects\\gravitational_lensing_cnn\\reports\\castles_curves.png",
+    "tpr_at_fpr_10pct": 0.08333333333333333,
+    "recall_at_val_threshold": 0.0,
+    "median_score": 0.22217398881912231,
+    "per_object": {
+      "CASTLES_APM08279": 0.0456,
+      "CASTLES_B1608": 0.2689,
+      "CASTLES_CFRS03": 0.22,
+      "CASTLES_HE0047": 0.1438,
+      "CASTLES_HE0230": 0.2138,
+      "CASTLES_HE0435": 0.6432,
+      "CASTLES_HS0810": 0.0726,
+      "CASTLES_PG1115": 0.2418,
+      "CASTLES_SBS0909": 0.2155,
+      "CASTLES_SDSS0924": 0.2447,
+      "CASTLES_SDSS1138": 0.2243,
+      "CASTLES_WFI2033": 0.4161
+    }
+  },
+  "huang_lenses": {
+    "auc": 0.7399382487878063,
+    "auc_lo": 0.7163197147267943,
+    "auc_hi": 0.7659702985366703,
+    "auc_str": "0.740 (+0.026 -0.024)",
+    "ap": 0.7613208504782405,
+    "n_pos": 407,
+    "n_neg": 226,
+    "figure": "C:\\Users\\Manan Mathur.000\\OneDrive\\Documents\\Coding\\Python Projects\\gravitational_lensing_cnn\\reports\\huang_curves.png",
+    "tpr_at_fpr_1pct": 0.014742014742014743,
+    "tpr_at_fpr_10pct": 0.11547911547911548,
+    "recall_at_val_threshold": 0.009828009828009828,
+    "recall_str": "0.010 (+0.006 -0.004)",
+    "median_score": 0.24459697306156158
+  },
+  "completeness": {
+    "theta_e": {
+      "centres": [
+        0.8810714285714286,
+        1.1684142857142858,
+        1.455757142857143,
+        1.7431,
+        2.0304428571428574,
+        2.317785714285715,
+        2.6051285714285717
+      ],
+      "completeness": [
+        0.34831460674157305,
+        0.46,
+        0.6049382716049383,
+        0.6625,
+        0.7864077669902912,
+        0.8351648351648352,
+        0.8625
+      ],
+      "n": [
+        89,
+        100,
+        81,
+        80,
+        103,
+        91,
+        80
+      ],
+      "err_lo": [
+        0.04856367428529701,
+        0.04919793974799286,
+        0.055280892678079674,
+        0.05458412825932679,
+        0.04303649667991971,
+        0.042496998942656905,
+        0.042999959942296107
+      ],
+      "err_hi": [
+        0.05193446080215097,
+        0.04999001895591365,
+        0.052721422638934756,
+        0.05057178258031436,
+        0.03752865500702951,
+        0.03521080687385614,
+        0.03404934265834547
+      ]
+    },
+    "peak_snr": {
+      "centres": [
+        15.34167027701502,
+        25.134141741668742,
+        41.17707327061702,
+        67.46008598824706,
+        110.51934584163547,
+        181.0630037944371,
+        296.63414213508537
+      ],
+      "completeness": [
+        0.3076923076923077,
+        0.53125,
+        0.584,
+        0.6616541353383458,
+        0.6976744186046512,
+        0.7802197802197802,
+        0.75
+      ],
+      "n": [
+        26,
+        64,
+        125,
+        133,
+        129,
+        91,
+        56
+      ],
+      "err_lo": [
+        0.08198572178366623,
+        0.06237875745935029,
+        0.044582169949350714,
+        0.042097835492293956,
+        0.041829514244108745,
+        0.04632584384544447,
+        0.0619073554763333
+      ],
+      "err_hi": [
+        0.09623073602868037,
+        0.06141721899781183,
+        0.043248836616017305,
+        0.03968508720366193,
+        0.03878836934249863,
+        0.040234109492840564,
+        0.05313542565177187
+      ]
+    },
+    "figure": "C:\\Users\\Manan Mathur.000\\OneDrive\\Documents\\Coding\\Python Projects\\gravitational_lensing_cnn\\reports\\test_completeness.png"
+  }
+}

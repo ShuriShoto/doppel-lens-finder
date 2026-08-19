@@ -1,0 +1,34 @@
+{
+  "isothermal_check": {
+    "n": 58,
+    "correlation": 0.6755220496401145,
+    "median_ratio": 1.1046698327798654,
+    "ratio_lo": 1.0813402118930941,
+    "ratio_hi": 1.1457118960995492,
+    "fractional_scatter": 0.2059764268397386,
+    "consistent": true
+  },
+  "mass_check": {
+    "system": "J0037-0942",
+    "mass_computed": 304372093814.3097,
+    "agrees": true
+  },
+  "network_check": {
+    "n": 62,
+    "correlation": 0.18847266965757536,
+    "rmse_arcsec": 0.33275904121750594,
+    "mean_sigma": 0.3429657518863678,
+    "z_std": 0.7908631457860782,
+    "frac_mass_rms": 0.9983199949492771,
+    "frac_mass_mean": 0.5305293409910805,
+    "ellipticity_trend": {
+      "r_residual_ellipticity": 0.2111303363039287,
+      "difference": 0.0655690076274256,
+      "standard_error": 0.0717971466062601,
+      "significant": false,
+      "n_low": 31,
+      "n_high": 31
+    }
+  },
+  "checkpoint_epoch": 66
+}

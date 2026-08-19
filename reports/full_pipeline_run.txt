@@ -1,0 +1,357 @@
+
+===============================================================================
+  1/12  TEST SUITE
+  $ python -m pytest tests -q
+===============================================================================
+......................................................                   [100%]
+54 passed in 24.86s
+
+===============================================================================
+  2/12  CATALOGUES  (src/dataset/catalogs.py)
+  $ python -m src.dataset.catalogs
+===============================================================================
+SLACS systems: 131
+grade
+A    70
+X    42
+B    19
+
+Grade-A lenses: 70
+  Einstein radius: n=63 median=1.17" range=0.69-1.78"
+
+Deflector-like galaxies: 6000
+  z range 0.150-0.350, r_mag median 17.83
+
+===============================================================================
+  3/12  LENS SIMULATION  (src/dataset/lens_simulation.py)
+  $ physics self-test
+===============================================================================
+  sie_deflection      |alpha| = 1.5073 arcsec (expect 1.5 for near-circular lens)
+  sample_lens_params  theta_E=2.038"  q=0.548  contrast=0.193  src_Re=0.312"
+  render_lensed_source shape=(96, 96) peak=1.000 flux=62.7
+  ring radius         1.508 arcsec (input theta_E = 1.500)
+  sky_sigma           0.00369   deflector_peak 0.2962
+  inject_lens         -> (96, 96, 3) float32 peak SNR 15.9
+  inject_companion    -> (96, 96, 3) peak SNR 27.0
+
+===============================================================================
+  4/12  STAMPS + TRANSFORMS  (src/dataset/stamps.py, transforms.py)
+  $ self-test
+===============================================================================
+  load_stamp          gal_00001.npy  shape=(96, 96, 3) dtype=float32
+  is_usable           True
+  fits_to_stamp       (96, 96, 3)
+  asinh_stretch       range -0.011 .. +0.429  median +0.0000
+  center_crop         (64, 64, 3)
+  random_crop         (64, 64, 3)
+  random_d4           (96, 96, 3) (content preserved: True)
+  augment             (3, 64, 64)
+  prepare_eval        (3, 64, 64) (deterministic: True)
+
+===============================================================================
+  5/12  BUILD DATASET  (src/dataset/build_dataset.py)
+  $ python -m src.dataset.build_dataset --sims-per-galaxy 3 --companion-fraction 1.0
+===============================================================================
+Manifest -> C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\data\manifest.csv
+
+label         negative  positive
+split                           
+real_holdout         0        68
+test               226       651
+train             1076      3141
+val                241       711
+
+sources:
+source
+sim                4503
+companion          1501
+slacs_confirmed      68
+slacs_rejected       42
+
+simulated arcs: theta_e 0.70-2.80" (median 1.76"), peak SNR 2.3-33793.9 (median 76.8)
+
+===============================================================================
+  5b/12 LENS DATASET  (src/dataset/lens_dataset.py)
+  $ self-test
+===============================================================================
+  train: 4217 stamps (3141 positive, 1076 negative)       item=(3, 64, 64) label=0 theta_norm=-0.000 mask=0
+  val: 952 stamps (711 positive, 241 negative)            item=(3, 64, 64) label=0 theta_norm=-0.000 mask=0
+  test: 877 stamps (651 positive, 226 negative)           item=(3, 64, 64) label=0 theta_norm=-0.000 mask=0
+  real_holdout: 68 stamps (68 positive, 0 negative)       item=(3, 64, 64) label=1 theta_norm=0.219 mask=1
+
+===============================================================================
+  6/12  MODEL  (src/model/lens_cnn.py)
+  $ python -m src.model.lens_cnn
+===============================================================================
+input  (2, 3, 64, 64)
+logits (2, 1)
+params 493,667
+  forward_all         logits(4, 1) mu(4, 1) logvar(4, 1)
+  predict_theta_e     theta(4,) sigma(4,) (sigma>0: True)
+  d4_transforms       8 views
+  predict_tta         rotation-invariant: True
+
+===============================================================================
+  7/12  COSMOLOGY  (src/analysis/cosmology.py)
+  $ python -m src.analysis.cosmology
+===============================================================================
+SLACS J0037-0942: theta_E=1.53", z_l=0.1955, z_s=0.6322
+  M_E = 3.044e+11 Msun  = 3.044 x 10^11 Msun
+
+  doubling theta_E: 4.000x  (expect 4.000)
+
+  deterministic redshifts: 0.2455/0.5381, repeat of the same name -> 0.2455/0.5381
+
+===============================================================================
+  8/12  UNCERTAINTY  (src/analysis/uncertainty.py)
+  $ self-test
+===============================================================================
+  wilson_interval     18/18 -> 1.000 (+-0.000 -0.053)
+                       9/18 -> 0.500 (+0.115 -0.115)
+                       0/18 -> 0.000 (+0.053 -0.000)
+  bootstrap_auc       0.784 (+0.029 -0.029)
+  bootstrap_statistic RMS 0.2991 (+0.0145 -0.0157)
+
+===============================================================================
+  9/12  DETECTION EVALUATION  (src/analysis/evaluate.py)
+  $ python -m src.analysis.evaluate
+===============================================================================
+   Recall at the validation threshold: 0.015
+   median score: lens 0.250, galaxy 0.304
+
+   by Einstein radius: theta_e >= 1.2" -> 0.00 (31 systems), < 1.2" -> 0.00 (31 systems)
+
+2b. CASTLES lensed quasars vs held-out real galaxies
+   n = 12 lenses / 226 galaxies
+   ROC AUC          0.514 (+0.076 -0.075)
+   Recall at the validation threshold: 0.000
+   median score 0.290
+      CASTLES_HE0435       0.4943
+      CASTLES_PG1115       0.4871
+      CASTLES_WFI2033      0.4561
+      CASTLES_SBS0909      0.4183
+      CASTLES_SDSS0924     0.3312
+      CASTLES_HE0047       0.3034
+      CASTLES_HE0230       0.2759
+      CASTLES_CFRS03       0.2741
+      CASTLES_SDSS1138     0.2728
+      CASTLES_HS0810       0.2537
+      CASTLES_B1608        0.2417
+      CASTLES_APM08279     0.1632
+
+2c. Huang+2021 imaging-selected lenses vs held-out real galaxies
+   n = 407 lenses / 226 galaxies
+   ROC AUC          0.421 (+0.026 -0.026)
+   Average precision 0.5812
+   TPR @ 1% FPR     0.002
+   TPR @ 10% FPR    0.061
+   Recall at the validation threshold: 0.002 (+0.004 -0.002)
+   median score 0.254
+
+Report -> C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\reports\evaluation.json
+Figures -> C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\reports
+
+===============================================================================
+  10/12 EINSTEIN RADIUS EVALUATION  (src/analysis/evaluate_regression.py)
+  $ python -m src.analysis.evaluate_regression
+===============================================================================
+  true range      0.70 - 2.80 arcsec
+
+  null model (always predict the mean): RMSE 0.5981 arcsec
+  skill vs null                       : +62.2% (better than ignoring the image)
+
+RMSE vs lens ellipticity (68% bootstrap CIs):
+         e range     n               RMSE (arcsec)      bias
+  0.05 - 0.14   116    0.2596 (+0.0179 -0.0187)   -0.1530
+  0.14 - 0.23   111    0.2172 (+0.0153 -0.0174)   -0.0939
+  0.23 - 0.33   103    0.1588 (+0.0157 -0.0177)   -0.0464
+  0.33 - 0.42   108    0.1993 (+0.0247 -0.0302)   -0.0091
+  0.42 - 0.51   109    0.2107 (+0.0188 -0.0234)   +0.0688
+  0.51 - 0.60   104    0.2850 (+0.0282 -0.0302)   +0.1457
+
+  lowest-e bin  0.2596 arcsec
+  highest-e bin 0.2850 arcsec
+  ratio         1.10x
+  68% intervals overlap -- trend is NOT resolved at this sample size
+
+Uncertainty calibration:
+  std of standardised residual  0.890   (1.00 = perfectly calibrated)
+  median predicted sigma        0.2242 arcsec
+  within 1 sigma:  72.7%   (expect 68.3%)
+  within 2 sigma:  98.3%   (expect 95.4%)
+  within 3 sigma:  99.8%   (expect 99.7%)
+  => well calibrated
+
+Confound check -- is the ellipticity trend real?
+  r(ellipticity, theta_E)  -0.0044   (sampled independently, so this should be ~0)
+  r(residual, theta_E)     -0.4773   (regression to the mean)
+  r(residual, ellipticity) +0.4406   (the effect of interest)
+  joint fit: d(residual)/d(theta_E) = -0.1790, d(residual)/d(ellipticity) = +0.6244
+  bias at low vs high ellipticity, within narrow theta_E bands:
+    theta_E 0.70-1.36": +0.008" (n=105) -> +0.187" (n=78), difference +0.179"
+    theta_E 1.36-2.07": -0.111" (n=98) -> +0.141" (n=79), difference +0.252"
+    theta_E 2.07-2.80": -0.229" (n=100) -> -0.031" (n=71), difference +0.198"
+  => trend SURVIVES controlling for theta_E
+
+Report  -> C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\reports\regression_evaluation.json
+Figures -> C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\reports
+
+===============================================================================
+  11/12 MASS EVALUATION -- THE RQ  (src/analysis/evaluate_mass.py)
+  $ python -m src.analysis.evaluate_mass
+===============================================================================
+  651 held-out simulated systems, checkpoint epoch 66
+  true mass range   0.23 - 36.46 x 10^11 Msun
+  redshifts         real SLACS pairs
+  z_lens            0.06 - 0.51 (median 0.19)
+  z_source          0.20 - 1.19 (median 0.59)
+
+  RMS fractional mass error   0.413 (+0.050 -0.054) (41.3%)
+  mean fractional mass error  0.057 (+0.015 -0.016) (+5.7%)
+  RMS fractional theta error  0.1638 (16.4%)
+
+  error amplification  measured 2.469x, first-order prediction 2.0x
+  ratio of RMS errors  2.522x
+  (mass error is an amplified view of the Einstein-radius error,
+   not an independent measurement -- worth stating explicitly)
+
+Fractional mass error vs lens ellipticity:
+         e range     n    RMS (%)    bias (%)
+  0.05 - 0.14   116       34.8       -11.1
+  0.14 - 0.23   111       34.3        -4.7
+  0.23 - 0.33   103       19.6        -2.2
+  0.33 - 0.42   108       46.7        +7.7
+  0.42 - 0.51   109       42.2       +16.6
+  0.51 - 0.60   104       59.7       +30.1
+
+  precision: 34.8% at e=0.10 -> 59.7% at e=0.55 (1.72x); intervals overlap
+  accuracy:  -11.1% -> +30.1%; intervals separated
+
+  => ellipticity does not measurably degrade mass precision at this sample size
+  => ellipticity DOES introduce a mass bias at this sample size
+
+Report  -> C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\reports\mass_evaluation.json
+Figures -> C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\reports
+
+===============================================================================
+  11b/12 LITERATURE VERIFICATION  (src/analysis/verify_literature.py)
+  $ python -m src.analysis.verify_literature
+===============================================================================
+Verification against published SLACS measurements (Bolton et al. 2008)
+
+Check 1 -- isothermal relation, published dispersions vs published theta_E
+  n = 58 SLACS systems with both measurements
+  correlation                +0.676
+  median theta_E / theta_SIS 1.105 (+0.041 -0.023)
+  fractional scatter         20.6%
+  (SLACS report the two agree to within ~10%, supporting the
+   isothermal model this project's simulator assumes)
+  => cosmology and isothermal assumption CONSISTENT with the literature
+
+Check 2 -- mass conversion against a published system
+  SLACS J0037-0942 (theta_E=1.53", z_l=0.1955, z_s=0.6322)
+  computed M_E = 3.044 x 10^11 Msun
+  Bolton et al. (2008) report a lensing mass of order 3 x 10^11 Msun
+  => conversion AGREES with the literature
+
+Check 3 -- CNN on real images vs published Einstein radii
+  n = 62 SLACS grade-A systems
+  published theta_E  mean 1.197"  std 0.259"  range 0.69-1.78"
+  predicted theta_E  mean 1.377"  std 0.172"  range 1.06-1.75"
+  correlation        +0.188
+  RMSE               0.333 arcsec
+  mean quoted sigma  0.343 arcsec
+  calibration z-std  0.79  (within 1 sigma 76%)
+  fractional mass error, RMS 99.8%, mean +53.1%
+
+  Does the simulated ellipticity bias appear in real lenses?
+    published ellipticity range 0.03-0.49 (median 0.21)
+    r(residual, ellipticity)  +0.211
+    low-e mean residual  +0.147" (n=31)
+    high-e mean residual +0.213" (n=31)
+    difference +0.066" +/- 0.072"  => NOT significant
+
+Report  -> C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\reports\literature_verification.json
+Figure  -> C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\reports
+
+===============================================================================
+  12/12 CANDIDATE SEARCH  (src/analysis/search.py)
+  $ python -m src.analysis.search
+===============================================================================
+Scoring 227 stamps from C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\data\cutouts\search\index.csv
+
+score range 0.1307 - 0.6441
+above threshold:      0
+  rejected as artifact: 1
+  rejected as quasar:   0
+surviving candidates: 0
+
+ranked list -> C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\reports\ranked_candidates.csv
+
+Top 15:
+     name         ra       dec    score  candidate
+gal_05688 139.968696 11.685587 0.644108      False
+gal_05780 141.196317 30.426641 0.575354      False
+gal_03295  42.923844  3.568827 0.573568      False
+gal_05067  19.815466 33.224498 0.572141      False
+gal_04955  19.748411 33.270242 0.567638      False
+gal_03734  20.679743 33.603303 0.566627      False
+gal_01073  33.005319 14.016137 0.566130      False
+gal_02365  15.419857 33.652651 0.558479      False
+gal_05324  13.632102 31.180696 0.540855      False
+gal_00181  46.056978  1.074421 0.524686      False
+gal_05639 125.775430 29.174697 0.515804      False
+gal_05907 154.149186 39.954581 0.503011      False
+gal_02601  16.696845 31.539399 0.487914      False
+gal_03020  29.637956 32.564239 0.467482      False
+gal_05902 120.715865 37.866947 0.453804      False
+contact sheet -> C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\reports\top_candidates.png
+
+===============================================================================
+  12b   PREDICTOR  (src/predict.py)
+  $ python -m src.predict --catalog reports/demo_targets.csv
+===============================================================================
+checkpoint epoch 66  |  TTA on  |  val AUC 0.810  |  val theta_E RMSE 0.230"  |  calibration z-std 0.93
+
+-> reports/demo_results.csv
+      name  probability  theta_e  theta_e_err         mass     mass_err
+J0216-0813     0.329612 1.703181     0.387214 1.087118e+12 4.943074e+11
+J0109+1500     0.307923 1.582059     0.397006 7.113786e+11 3.570304e+11
+J0330-0020     0.278509 1.429419     0.377469 4.389761e+11 2.318421e+11
+J0044+0113     0.268332 1.267024     0.280247 2.389312e+11 1.056960e+11
+J0252+0039     0.254785 1.321998     0.350628 2.965475e+11 1.573038e+11
+J0157-0056     0.245102 1.300379     0.397275 7.215228e+11 4.408603e+11
+J0008-0004     0.226879 1.235577     0.394914 4.139752e+11 2.646286e+11
+J0037-0942     0.199936 1.358795     0.352683 2.400656e+11 1.246206e+11
+J0029-0055     0.189821 1.188666     0.324456 1.907386e+11 1.041273e+11
+J0405-0455     0.184540 1.164302     0.304112 5.720283e+10 2.988236e+10
+
+===============================================================================
+  ALL MODULES COMPLETE
+===============================================================================
+castles_curves.png
+demo_results.csv
+demo_targets.csv
+evaluation.json
+huang_curves.png
+literature_comparison.csv
+literature_verification.json
+literature_verification.png
+mass_error_vs_ellipticity.png
+mass_evaluation.json
+mass_predictions.csv
+mass_recovery.png
+ranked_candidates.csv
+real_curves.png
+regression_evaluation.json
+test_completeness.png
+test_curves.png
+theta_predictions.csv
+theta_recovery.png
+theta_rmse_vs_ellipticity.png
+theta_rmse_vs_other.png
+top_candidates.png
+train_log.txt
+train_log_hetero.txt
+train_log_multitask.txt
+training_history.json

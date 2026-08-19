@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# Never commit
+# ---------------------------------------------------------------------------
+
+# Virtual environment. Platform-specific binaries and absolute paths baked in;
+# useless on any other machine. Recreate with:
+#     python -m venv venv && pip install -r requirements.txt
+venv/
+.venv/
+env/
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---------------------------------------------------------------------------
+# Regenerable data -- about 1 GB, all reproducible from the cached catalogues
+#     python -m src.dataset.download_cutouts --galaxies 1600 --search-set 250
+#     python -m src.dataset.build_dataset --sims-per-galaxy 3
+# ---------------------------------------------------------------------------
+data/cutouts/
+data/simulated/
+data/manifest.csv
+data/raw/
+
+# Superseded datasets from the original pipeline (drawn arcs, blank-sky
+# negatives, mis-pointed "real lens" stamps). Deleted from disk; kept out of
+# history so they are not resurrected by accident.
+data/processed/
+data/splits/
+data/unlabeled/
+data/real_lenses/
+
+# Downscaled duplicates of the figures, rebuilt on demand by
+# src/analysis/build_assessment_page.py
+reports/figures/web_*.png
+
+# ---------------------------------------------------------------------------
+# Committed on purpose
+# ---------------------------------------------------------------------------
+# data/catalogs/  -- ~400 KB. Small, and keeping them makes a run reproducible
+#                    even when VizieR is unreachable.
+# models/*.pt     -- ~2 MB each. The trained checkpoints, so the repository is
+#                    usable without a 40-minute retrain.
+# reports/        -- figures, machine-readable results and per-object
+#                    predictions. These are the findings.
+
+# ---------------------------------------------------------------------------
+# Editors / OS
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

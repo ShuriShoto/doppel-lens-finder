@@ -504,7 +504,22 @@ galaxies because their arcs are not visible at this depth.
   `git rm --cached`, since there is no history worth preserving. Awaiting a
   clear yes; the phrase "I'll remove the Git part" was ambiguous.
 - **`Hypnotize Tabs.pdf`** in `data/raw/castles_*` — personal file, left alone.
-- **Nothing is committed.** All work is uncommitted working-tree changes.
+- **Published to GitHub** (16 Aug 2026):
+  https://github.com/ShuriShoto/GLASS-CNN-Gravitational-Lensing-Candidate-Identifier-
+
+  Two commits, deliberately:
+  `9abfcf0e` the original implementation (39 source files, no virtualenv), then
+  `7e0047d8` the rebuild. The diff between them is the record of what changed.
+
+  88 files, 11.6 MB tracked. The virtualenv (36,798 files) and the ~1 GB of
+  downloaded cutouts and generated stamps are gitignored and were never pushed
+  -- the remote was empty, so clean history cost nothing. The original
+  venv-laden commit `adf6b489` survives only in the local reflog; it is not on
+  the remote and should stay that way.
+
+  Committed on purpose: both trained checkpoints, the catalogues, and
+  everything in `reports/`, so the repository is usable and the findings
+  readable without a re-download or retrain.
 
 ---
 

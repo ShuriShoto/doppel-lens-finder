@@ -1,154 +1,179 @@
-# Gravitational lens finder
+# GLASS — strong gravitational lens finder
 
-A convolutional classifier that searches wide-field survey imaging for strong
-gravitational lenses — foreground galaxies massive enough to bend light from a
-background galaxy into arcs, rings or multiple images.
+GLASS scores cutouts of massive galaxies from the DESI Legacy Imaging Surveys
+and ranks them as strong-lens candidates. It returns a calibrated lens
+probability, the false-positive rate at that score, and an Einstein radius
+with its uncertainty. When redshifts are supplied it also returns a velocity
+dispersion and an enclosed mass.
 
-Trained on ray-traced simulations injected into real sky cutouts, and evaluated
-against the confirmed SLACS lens sample.
+The repository contains two generations of the model:
 
----
+| | **GLASS v2** (`src/glass/`) — use this | **v1 / model S** (`src/model`, `src/dataset`) |
+|---|---|---|
+| Purpose | candidate finding and ranking | the model described as "model S" in the paper and used for the Physics IA |
+| Training data | realistic simulated lenses, real catalogue lenses, plain galaxies, real and procedural look-alikes | simulated lenses and their unlensed-companion twins only |
+| Network | 1.2 M-parameter residual CNN, 17 outputs, 3-seed ensemble | 493,667-parameter residual CNN, 2 checkpoints |
+| Huang+21 lenses vs host-matched galaxies (AUC) | **0.922** | 0.50 |
+| Huang+21 lenses found at 1% false positives | **69.5%** | 2.5% |
+| Calibration error | **0.022** | 0.21 |
 
-## Pipeline
+Full results, and the evidence for every design change: [`docs/GLASS_V2.md`](docs/GLASS_V2.md).
 
-```
-catalogs.py          VizieR: SLACS lens catalogue + matched galaxy sample
-        |
-download_cutouts.py  Legacy Survey cutouts, rejected unless a source is
-        |            actually detected at the centre
-        |
-lens_simulation.py   SIE + external shear + Sersic source, ray-traced,
-        |            PSF-convolved, injected into real stamps
-        |
-build_dataset.py     Grouped split by parent object; matched positive /
-        |            negative pairs; SLACS grade-A held out entirely
-        |
-train.py             AdamW + cosine, early stopping on validation AUC
-        |
-evaluate.py          Simulated test set, real lenses, completeness curves
-        |
-search.py            Rank new cutouts at a calibrated false-positive rate
-        |
-followup.py          Spectroscopic cross-match of surviving candidates
-```
+The default model is **v2.3** (three members, 90 epochs each, point-source look-alikes sampled 3x). Earlier versions are archived and can be selected with `--ensemble models/glass/<version>/ensemble.json`:
+- **v2.2**: 60 epochs. **Use this one to search for lensed quasars:** v2.3 ranks them worse (on 12 CASTLES quasars, AUC 0.870 → 0.794 against plain galaxies).
+- **v2.1**: 40 epochs.
+- **v2.0**: the first release, with half the parent galaxies.
 
-### Running it
+Against v2.2 on the same stamps, v2.3 gains beyond bootstrap noise on the Huang matched AUC (0.914 → 0.922), on SLACS (0.733 → 0.750) and on point sources wrongly flagged (8.4% → 3.5%).
+
+## Score your own targets
 
 ```bash
 pip install -r requirements.txt
 ```
 
 ```bash
-python -m src.dataset.catalogs
+python -m src.glass score --catalog targets.csv --out ranked.csv --top 50 --gallery top.png
+```
+
+Any table with sky coordinates works: CSV, TSV, FITS, VOTable or Parquet. The
+RA/Dec columns are detected automatically, including sexagesimal ones.
+Cutouts are downloaded from the Legacy Surveys service as needed (`--cache dir` keeps them).
+
+```bash
+python -m src.glass score --coords 150.1 2.2
 ```
 
 ```bash
-python -m src.dataset.download_cutouts --galaxies 2600
+python -m src.glass score --files some/folder_of_stamps
+```
+
+Each row of the output carries:
+- **`rank`** and **`score`**: the calibrated P(lens) for equal priors;
+- **`p_lens_sky`**: the same probability at a stated sky prevalence (`--prior`, default 10⁻³);
+- **`fpr_plain`**: the fraction of ordinary massive galaxies that score at least this high;
+- **`band`**: high / candidate / below;
+- **`theta_e ± theta_e_sigma`**: the area-equivalent Einstein radius;
+- **`arc_snr`** and **`configuration`** (ring / arc / single image / lensed quasar);
+- **`artefact`** and **`ood_flag`**: image quality-control and out-of-distribution flags.
+
+`pa_deg` follows the galaxy's light, not the mass. `q`, `ellipticity` and
+`shear` are output but are **not measurable** from ground-based imaging, so do
+not quote them.
+
+Survey profiles: `python -m src.glass surveys`. The available ones are Legacy
+DR9, Legacy DR10, Legacy DR10 with i band, DES DR1 and SDSS. A model scores only
+the survey it was trained on; retrain with `--survey` for another.
+
+## Reproduce GLASS v2
+
+```bash
+python -m src.glass.acquire
 ```
 
 ```bash
-python -m src.dataset.build_dataset
+python -m src.glass.bank --workers 14
 ```
 
 ```bash
-python -m src.training.train
+python -m src.glass.train --seed 1234 --epochs 90 --patience 90 --threads 6 --resume --kind-weight pointsource=3 --out models/glass/glass_s1234_e90ps3.pt
 ```
+
+Repeat the train step with `--seed 7` and `--seed 42` and the matching `--out`
+names. **Run at most two at a time on 16 GB of RAM** (each uses about 4 GB). If
+a run is interrupted, rerun the same command: `--resume` continues exactly
+where it stopped. Then:
+
+```bash
+python -m src.glass.calibrate models/glass/glass_s1234_e90ps3.pt models/glass/glass_s7_e90ps3.pt models/glass/glass_s42_e90ps3.pt
+```
+
+```bash
+python -m src.glass.evaluate
+```
+
+```bash
+python -m src.glass.report
+```
+
+- **Time:** downloads run at about 1 stamp/s (the public service sets the pace), and training the
+  three members, two at a time, takes about 9-11 hours on a CPU.
+- **Size:** the training bank is about 3.5 GB and is not committed.
+- **Not committed but recoverable:** the bank and the downloaded stamps are regenerated by the
+  commands above, from the cached catalogues in `data/catalogs/`.
+
+`python -m src.glass.train --sim-only` trains without any real lens. The
+checkpoint is selected and calibrated on simulations only. This variant tests
+whether simulations alone suffice.
+- **Huang:** matched AUC 0.675, against v1's 0.50.
+- **CASTLES and SLACS:** within the interval of the same 40-epoch recipe trained with real lenses (v2.1).
+
+`python -m src.glass.compare <evalA> <evalB>` compares two evaluations of the
+same stamps with a paired bootstrap.
+
+## Reproducing the paper
+
+The paper source (revision 4) is in `docs/paper_rev4/source/` and its PDF is
+`docs/paper_rev4/GLASS_paper_v4.pdf`. Every model-S result that the earlier draft
+computed with code not in this repository is reproduced by a script in
+`docs/paper_rev4/scripts/` (run from the repository root; results go to `reports/reproduction/`):
+
+| Script | Reproduces |
+|---|---|
+| `reproduce_model_s.py` | catalogue run, invariance probes, calibration error (60 of 60 values agree) |
+| `gradcam_model_s.py` | the Grad-CAM figure (every map agrees, correlation ≥ 0.994) |
+| `reproduce_ablation_g.py` | baseline and model G retrained (simulated AUC 0.943 → 0.988) |
+| `evaluate_g_real_galaxies.py`, `rerun_headline.py`, `regression_g.py` | model G against ordinary galaxies, the headline table, the regression analysis |
+| `gpu_timings.py` | the processing-rate table (needs a CUDA build of PyTorch) |
+| `fig5_roc.py`, `fig_stamps.py` | Figs 5 and 3 |
+
+`reproduce_ablation_g.py` trains four models (about 3 hours on a CPU); the others take minutes.
+
+## v1 (model S) and the Physics IA
 
 ```bash
 python -m src.analysis.evaluate
 ```
 
-Score a single position on the sky:
-
 ```bash
-python -m src.training.predict --ra 9.47171 --dec -9.70558
+python -m src.analysis.evaluate_mass
 ```
 
----
+```bash
+python -m src.analysis.verify_literature
+```
 
-## Design decisions that matter
+v1's checkpoints are `models/lens_cnn_detect.pt` (detection) and
+`models/lens_cnn.pt` (Einstein radius). They carry a known input-normalisation
+defect: a 0.5 noise floor in `src/dataset/transforms.py`. They are kept
+unchanged so that published results reproduce. v1's real-lens AUC of 0.740
+holds only against its own companion-injected negatives: against host-matched
+real galaxies it is 0.50. See [`docs/GLASS_V2.md`](docs/GLASS_V2.md).
 
-**Imaging comes from the DESI Legacy Imaging Surveys, not SDSS.** SDSS seeing
-is ~1.4" FWHM while the SLACS lenses have a median Einstein radius of 1.17",
-so the entire lensed image sits inside one seeing disc — unresolvable in
-principle. Legacy DR9 is ~1.1–1.2" at 0.262"/px and about two magnitudes
-deeper. `config.CUTOUT_LAYER` can be set back to `"sdss"` for a like-for-like
-comparison.
+## Tests
 
-**Stamps are never resampled.** Cutouts are requested at the native pixel
-scale and cropped, not resized. Interpolating an already-lossy 8-bit JPEG
-destroys exactly the low-surface-brightness structure the search depends on.
+```bash
+python -m pytest tests -q
+```
 
-**Positives are ray-traced, not drawn.** A Sersic source is propagated through
-a singular isothermal ellipsoid with external shear via the lens equation
-`β = θ − α(θ)`, supersampled 3×, then convolved with the survey PSF. Arc
-curvature, thickness, parity and counter-image geometry all fall out of the
-physics. Einstein radii follow a lognormal covering the measured SLACS range
-and extending to 2.8", since a spectroscopically selected sample is biased
-toward systems too small for an imaging search to resolve.
+## Main limitations
 
-**Negatives are matched to positives.** Every parent galaxy contributes a pair:
-the same stamp with and without an injected arc, so background, noise,
-neighbours and deflector are identical and only the arc differs. Half the
-negatives additionally receive an *unlensed* blue companion drawn from the same
-colour and brightness distributions as the arcs — the confuser that dominates
-real false-positive lists. This leaves lensing morphology as the only usable
-signal.
+- **Resolution.** At 1.2″ seeing, lenses with θ_E ≲ 1.3″ are blended with their deflector.
+  Spectroscopically selected samples such as SLACS are mostly in this regime.
+- **Compact neighbours.** v2 flags about 8% of point sources and 4% of unlensed companions
+  beside a galaxy, against 1% of ordinary galaxies. These need a human look.
+- **Evaluation sample.** The main real test sample, Huang et al. (2021), and v2's real
+  training lenses were both found by CNN searches of the same imaging.
+- **No discovery yet.** No new candidate has been graded or confirmed.
 
-**Splits are grouped and hash-assigned.** A parent object lands in exactly one
-split, determined by a stable hash of its name, so adding data does not reshuffle
-existing assignments. The 57 SLACS grade-A lenses are held out completely and
-never touched during training, validation, or threshold selection.
+## Data
 
-**Metrics are reported at a fixed false-positive rate.** Sweeping millions of
-galaxies at 10% FPR yields an unreviewable candidate list. `TPR @ 1% FPR` is
-the operationally meaningful number, and completeness is broken out against
-Einstein radius and arc brightness so a single scalar cannot hide the fact that
-0.8" and 1.7" systems behave completely differently.
-
----
-
-## Known limitations
-
-- **8-bit JPEG cutouts are the binding constraint.** Sky sits around 55 DN with
-  a ~20 DN MAD, so the deflector's peak is only ~7.5 sigma above sky and an arc
-  at a realistic 10% of that is ~0.75 sigma — below the noise. The service's own
-  asinh stretch plus 8-bit quantisation has already thrown away the dynamic
-  range a faint-arc search needs. Flux is also *added* in that stretched space,
-  which is not exactly invertible.
-
-  Switching to `fits-cutout` (same host, same parameters, float32 nanomaggies
-  per band) is the single highest-value change remaining. See `docs/REVIEW.md`
-  finding F2.
-
-- **SLACS is the wrong real-world benchmark for an imaging search.** It was
-  selected spectroscopically, from residual emission lines in SDSS fibre
-  spectra, so its selection function is biased toward systems too small and
-  faint to find in imaging — median Einstein radius 1.17" against ~1.2" seeing.
-  Subtracting an axisymmetric model from the largest grade-A systems leaves
-  residuals consistent with noise. An imaging-selected catalogue (Huang et al.
-  2020/2021, Storfer et al. 2022) is the appropriate comparison.
-- **The deflector's mass is not tied to its light.** Einstein radius is drawn
-  independently of the host galaxy's luminosity, so a small number of
-  simulations pair an implausibly large ring with a faint galaxy.
-- **Simulated positives cannot capture every real morphology** — mergers in the
-  source plane, multiple sources, and dust lanes in the deflector are all
-  absent. The real-lens evaluation is what bounds this gap.
-- **Legacy DR9 has coverage gaps.** About 19% of SLACS positions and 25% of
-  galaxy targets are rejected by the central-detection test, mostly from
-  uncovered sky rather than from genuinely absent sources.
-
----
-
-## Data provenance
-
-| Source | Use | Reference |
-|---|---|---|
-| SLACS grade A (57 systems) | Real-lens holdout test set | Bolton et al. 2008, VizieR `J/ApJ/682/964` |
-| SLACS grade X (34 systems) | Hard negatives — candidates imaging refuted | same |
-| SDSS DR16 spectroscopic galaxies, 0.15 < z < 0.35, r < 18.5 | Backgrounds and negatives | VizieR `V/154/sdss16` |
-| Legacy Survey DR9 imagery | All cutouts | legacysurvey.org |
-
-`data/processed/` and `data/unlabeled/` hold the previous dataset. They are
-superseded — see `docs/REVIEW.md` — and nothing in the current pipeline reads
-them.
+| Source | Use |
+|---|---|
+| DESI Legacy Imaging Surveys DR9 (FITS cutouts) | all pixels |
+| SDSS DR16 spectroscopic galaxies (VizieR `V/154`) | parent galaxies and negatives |
+| Huang et al. 2021 (`J/ApJ/909/27`), grade ≥ 3 | real-lens test set (never trained on) |
+| Huang et al. 2020 (`J/ApJ/894/78`), Jacobs et al. 2019 (`J/ApJS/243/17`), Huang+21 grade < 3 | v2 real training lenses, excluding anything within 5″ of a test lens |
+| SLACS, Bolton et al. 2008 (`J/ApJ/682/964`) | real-lens test set (grade A), hard negatives (grade X), physics check |
+| CASTLES | lensed-quasar test set |
+| Galaxy Zoo DECaLS, Walmsley et al. 2022 (`J/MNRAS/509/3966`) | real look-alike negatives |

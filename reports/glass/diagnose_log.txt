@@ -1,0 +1,16 @@
+{
+ "n_companion": 217,
+ "companion_median_score": 0.4617290794849396,
+ "companion_configuration": {
+  "point": 144,
+  "single": 51,
+  "arc": 22
+ },
+ "companion_median_ood_percentile": 0.9905913978494624,
+ "companion_ood_flagged": 93,
+ "companion_excess_g_r": -0.1209614868942163,
+ "companion_excess_r_z": -0.04065707072424629,
+ "same_parents_without_companion_median_score": 0.2234654724597931,
+ "n_same_parents": 204,
+ "slacs_x_median_score": 0.2525513172149658
+}

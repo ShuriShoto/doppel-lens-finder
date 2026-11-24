@@ -1,0 +1,92 @@
+{
+ "sim_galaxy": {
+  "n": 2758,
+  "v22": 0.16098622189992748,
+  "v23": 0.24437998549673676,
+  "diff": 0.08339376359680928,
+  "lo95": 0.049673676577229875,
+  "hi95": 0.10696156635242932
+ },
+ "sim_quasar": {
+  "n": 335,
+  "v22": 0.5044776119402985,
+  "v23": 0.4716417910447761,
+  "diff": -0.032835820895522394,
+  "lo95": -0.09850746268656718,
+  "hi95": 0.014925373134328401
+ },
+ "castles": [
+  {
+   "name": "CASTLES_HE0435",
+   "plain_above_v22": 0.0,
+   "plain_above_v23": 0.0,
+   "config": "point"
+  },
+  {
+   "name": "CASTLES_SDSS1138",
+   "plain_above_v22": 0.0,
+   "plain_above_v23": 0.001002004008016032,
+   "config": "point"
+  },
+  {
+   "name": "CASTLES_B1608",
+   "plain_above_v22": 0.0,
+   "plain_above_v23": 0.0,
+   "config": "arc"
+  },
+  {
+   "name": "CASTLES_HE0230",
+   "plain_above_v22": 0.0,
+   "plain_above_v23": 0.002004008016032064,
+   "config": "point"
+  },
+  {
+   "name": "CASTLES_PG1115",
+   "plain_above_v22": 0.0,
+   "plain_above_v23": 0.002004008016032064,
+   "config": "point"
+  },
+  {
+   "name": "CASTLES_SDSS0924",
+   "plain_above_v22": 0.004008016032064128,
+   "plain_above_v23": 0.004008016032064128,
+   "config": "point"
+  },
+  {
+   "name": "CASTLES_WFI2033",
+   "plain_above_v22": 0.012024048096192385,
+   "plain_above_v23": 0.01002004008016032,
+   "config": "point"
+  },
+  {
+   "name": "CASTLES_CFRS03",
+   "plain_above_v22": 0.03907815631262525,
+   "plain_above_v23": 0.028056112224448898,
+   "config": "single"
+  },
+  {
+   "name": "CASTLES_SBS0909",
+   "plain_above_v22": 0.11823647294589178,
+   "plain_above_v23": 0.2845691382765531,
+   "config": "arc"
+  },
+  {
+   "name": "CASTLES_HE0047",
+   "plain_above_v22": 0.3066132264529058,
+   "plain_above_v23": 0.6422845691382766,
+   "config": "arc"
+  },
+  {
+   "name": "CASTLES_HS0810",
+   "plain_above_v22": 0.531062124248497,
+   "plain_above_v23": 0.9128256513026052,
+   "config": "arc"
+  },
+  {
+   "name": "CASTLES_APM08279",
+   "plain_above_v22": 0.5470941883767535,
+   "plain_above_v23": 0.5821643286573146,
+   "config": "arc"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "baseline": "glass_s1234_e60",
+ "baseline_checkpoint": "models\\glass\\glass_s1234_e60.pt",
+ "split": "val",
+ "tta": "none",
+ "n_boot": 1000,
+ "matched_effective_n": 212.6489910076712,
+ "counts": {
+  "real": 274,
+  "sim": 3228,
+  "plain": 1057,
+  "neg": 5513,
+  "ps": 453,
+  "comp": 1076
+ },
+ "metrics": [
+  "auc_matched_real",
+  "tpr_real",
+  "tpr_sim",
+  "fp_pointsource",
+  "fp_companion"
+ ],
+ "labels": {
+  "auc_matched_real": "Real lenses, matched AUC",
+  "tpr_real": "Real lenses found at 1% FPR (pts)",
+  "tpr_sim": "Simulated lenses found at 1% FPR (pts)",
+  "fp_pointsource": "Point sources flagged (pts; lower better)",
+  "fp_companion": "Companions flagged (pts; lower better)"
+ },
+ "scale": {
+  "auc_matched_real": 1.0,
+  "tpr_real": 100.0,
+  "tpr_sim": 100.0,
+  "fp_pointsource": 100.0,
+  "fp_companion": 100.0
+ },
+ "rows": [
+  {
+   "name": "90 epochs",
+   "checkpoint": "models\\glass\\exp\\glass_s1234_e90.pt",
+   "auc_matched_real": {
+    "baseline": 0.9518588766418812,
+    "variant": 0.9553918284421108,
+    "diff": 0.003532951800229611,
+    "lo95": -0.00456292471601914,
+    "hi95": 0.011880900265734263
+   },
+   "tpr_real": {
+    "baseline": 0.635036496350365,
+    "variant": 0.6934306569343066,
+    "diff": 0.058394160583941646,
+    "lo95": 0.010948905109489093,
+    "hi95": 0.0985401459854014
+   },
+   "tpr_sim": {
+    "baseline": 0.20043370508054523,
+    "variant": 0.23451053283767037,
+    "diff": 0.034076827757125144,
+    "lo95": 0.008983890954151197,
+    "hi95": 0.05793835192069392
+   },
+   "fp_pointsource": {
+    "baseline": 0.0640176600441501,
+    "variant": 0.06181015452538632,
+    "diff": -0.0022075055187637874,
+    "lo95": -0.033167770419426056,
+    "hi95": 0.026545253863134617
+   },
+   "fp_companion": {
+    "baseline": 0.03531598513011153,
+    "variant": 0.027881040892193308,
+    "diff": -0.007434944237918219,
+    "lo95": -0.024186802973977694,
+    "hi95": 0.013940520446096654
+   }
+  },
+  {
+   "name": "3x point-source negatives",
+   "checkpoint": "models\\glass\\exp\\glass_s1234_ps3.pt",
+   "auc_matched_real": {
+    "baseline": 0.9518588766418812,
+    "variant": 0.9564528956830747,
+    "diff": 0.004594019041193498,
+    "lo95": -0.004900919724547423,
+    "hi95": 0.015476196828622306
+   },
+   "tpr_real": {
+    "baseline": 0.635036496350365,
+    "variant": 0.6605839416058394,
+    "diff": 0.025547445255474477,
+    "lo95": -0.014598540145985384,
+    "hi95": 0.06569343065693434
+   },
+   "tpr_sim": {
+    "baseline": 0.20043370508054523,
+    "variant": 0.1892812887236679,
+    "diff": -0.011152416356877332,
+    "lo95": -0.032845415117719955,
+    "hi95": 0.019516728624535323
+   },
+   "fp_pointsource": {
+    "baseline": 0.0640176600441501,
+    "variant": 0.033112582781456956,
+    "diff": -0.030905077262693148,
+    "lo95": -0.06401766004415012,
+    "hi95": -0.008830022075055191
+   },
+   "fp_companion": {
+    "baseline": 0.03531598513011153,
+    "variant": 0.032527881040892194,
+    "diff": -0.002788104089219333,
+    "lo95": -0.024163568773234202,
+    "hi95": 0.01394052044609665
+   }
+  }
+ ]
+}

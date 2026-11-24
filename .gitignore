@@ -24,6 +24,14 @@ data/simulated/
 data/manifest.csv
 data/raw/
 
+# GLASS v2 data: ~1.6 GB training bank plus downloaded stamps, all regenerable
+#     python -m src.glass.acquire && python -m src.glass.bank
+# The bank summary is kept so the composition of the training set is on record.
+data/glass/*
+!data/glass/bank/
+data/glass/bank/*
+!data/glass/bank/summary.json
+
 # Superseded datasets from the original pipeline (drawn arcs, blank-sky
 # negatives, mis-pointed "real lens" stamps). Deleted from disk; kept out of
 # history so they are not resurrected by accident.
@@ -35,6 +43,11 @@ data/real_lenses/
 # Downscaled duplicates of the figures, rebuilt on demand by
 # src/analysis/build_assessment_page.py
 reports/figures/web_*.png
+
+# Resumable training state (optimiser, RNG, live weights; ~19 MB each), written
+# by `src.glass.train --resume` after every epoch. Only the checkpoint ships.
+*.state.pt
+*.state.pt.tmp
 
 # ---------------------------------------------------------------------------
 # Committed on purpose
@@ -54,3 +67,9 @@ reports/figures/web_*.png
 .DS_Store
 Thumbs.db
 *.swp
+
+# Physics IA write-ups (school coursework drafts): kept off the public repository.
+Claude outputs/
+
+# LaTeX build products; the compiled paper is docs/paper_rev4/GLASS_paper_v4.pdf
+docs/paper_rev4/build/

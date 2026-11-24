@@ -222,7 +222,7 @@ def main():
         y = np.concatenate([np.ones(len(real)), np.zeros(len(neg))])
         s = np.concatenate([real_scores, neg_scores])
 
-        rep = _curves(y, s, "real SLACS lenses vs real galaxies", "real")
+        rep = _curves(y, s, "real SLACS lenses vs test negatives (injected companions + SLACS X)", "real")
         rep["tpr_at_fpr_1pct"] = tpr_at_fpr(y, s, 0.01)[0]
         rep["tpr_at_fpr_10pct"] = tpr_at_fpr(y, s, 0.10)[0]
         rep["recall_at_val_threshold"] = float((real_scores >= threshold).mean())
@@ -230,7 +230,7 @@ def main():
         rep["median_score_galaxy"] = float(np.median(neg_scores))
         report["real_lenses"] = rep
 
-        print("2. Real SLACS grade-A lenses vs held-out real galaxies")
+        print("2. Real SLACS grade-A lenses vs held-out test negatives (galaxies with injected companions + SLACS grade X)")
         print(f"   n = {rep['n_pos']} lenses / {rep['n_neg']} galaxies")
         print(f"   ROC AUC          {rep['auc_str']}")
         print(f"   Average precision {rep['ap']:.4f}")
@@ -270,7 +270,7 @@ def main():
         y = np.concatenate([np.ones(len(castles)), np.zeros(len(neg))])
         s = np.concatenate([castles_scores, neg_scores])
 
-        rep = _curves(y, s, "CASTLES lensed quasars vs real galaxies", "castles")
+        rep = _curves(y, s, "CASTLES lensed quasars vs test negatives (injected companions + SLACS X)", "castles")
         rep["tpr_at_fpr_10pct"] = tpr_at_fpr(y, s, 0.10)[0]
         rep["recall_at_val_threshold"] = float((castles_scores >= threshold).mean())
         rep["median_score"] = float(np.median(castles_scores))
@@ -278,7 +278,7 @@ def main():
                              for n, v in zip(castles["name"], castles_scores)}
         report["castles_quasars"] = rep
 
-        print("2b. CASTLES lensed quasars vs held-out real galaxies")
+        print("2b. CASTLES lensed quasars vs held-out test negatives (galaxies with injected companions + SLACS grade X)")
         print(f"   n = {rep['n_pos']} lenses / {rep['n_neg']} galaxies")
         print(f"   ROC AUC          {rep['auc_str']}")
         print(f"   Recall at the validation threshold: "
@@ -304,7 +304,7 @@ def main():
         y = np.concatenate([np.ones(len(huang)), np.zeros(len(neg))])
         s_all = np.concatenate([huang_scores, neg_scores])
 
-        rep = _curves(y, s_all, "Huang+2021 lenses vs real galaxies", "huang")
+        rep = _curves(y, s_all, "Huang+2021 lenses vs test negatives (injected companions + SLACS X)", "huang")
         rep["tpr_at_fpr_1pct"] = tpr_at_fpr(y, s_all, 0.01)[0]
         rep["tpr_at_fpr_10pct"] = tpr_at_fpr(y, s_all, 0.10)[0]
         k = int((huang_scores >= threshold).sum())
@@ -314,7 +314,7 @@ def main():
         rep["median_score"] = float(np.median(huang_scores))
         report["huang_lenses"] = rep
 
-        print("2c. Huang+2021 imaging-selected lenses vs held-out real galaxies")
+        print("2c. Huang+2021 imaging-selected lenses vs held-out test negatives (galaxies with injected companions + SLACS grade X)")
         print(f"   n = {rep['n_pos']} lenses / {rep['n_neg']} galaxies")
         print(f"   ROC AUC          {rep['auc_str']}")
         print(f"   Average precision {rep['ap']:.4f}")

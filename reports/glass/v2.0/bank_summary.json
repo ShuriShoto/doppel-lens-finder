@@ -1,0 +1,35 @@
+{
+  "survey": "legacy_dr9",
+  "n_stamps": 29286,
+  "seconds": 86.7,
+  "by_split_label": {
+    "test/0": 2133,
+    "test/1": 1503,
+    "train/0": 10374,
+    "train/1": 11085,
+    "val/0": 2294,
+    "val/1": 1897
+  },
+  "by_kind": {
+    "sim_galaxy": 11240,
+    "companion": 3467,
+    "plain": 3376,
+    "lenses_train": 1659,
+    "sim_quasar": 1586,
+    "edgeon": 1192,
+    "ring": 1176,
+    "spiral": 1152,
+    "merger": 1145,
+    "artefact": 1129,
+    "tidal": 1126,
+    "contaminants:edgeon": 238,
+    "contaminants:merger": 231,
+    "contaminants:spiral": 230,
+    "contaminants:artifact": 222,
+    "real_artefact": 117
+  },
+  "n_parents": 3493,
+  "skipped": {
+    "non_finite_or_overflow": 14
+  }
+}

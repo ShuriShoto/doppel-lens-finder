@@ -40,6 +40,7 @@ import pandas as pd
 from src import config
 from src.analysis.cosmology import (
     assign_redshifts, assign_redshifts_from_catalog, einstein_mass,
+    einstein_mass_sie,
     verify_error_amplification,
 )
 from src.analysis.evaluate_regression import load_model, predict_theta
@@ -168,10 +169,30 @@ def main():
         df["z_lens"], df["z_source"] = assign_redshifts_from_catalog(df["path"])
         z_source_label = "real SLACS pairs"
 
-    df["mass_true"] = einstein_mass(df["theta_e"], df["z_lens"], df["z_source"])
-    df["mass_pred"] = einstein_mass(df["theta_pred"], df["z_lens"], df["z_source"])
+    # The simulator's theta_e is the SEMI-MINOR axis of the critical curve, so
+    # it must be converted to the area-equivalent radius before the circular
+    # mass formula is applied. Without the conversion both masses below are
+    # low by a factor of q -- -10% at q = 0.9, -50% at q = 0.5.
+    #
+    # Note carefully WHAT this does and does not change. It does NOT change
+    # frac_mass_err: the conversion multiplies theta_pred and theta_e by the
+    # same 1/sqrt(q), which cancels in the ratio. What it changes is whether
+    # "mass_true" is the actual projected mass of the simulated lens or merely
+    # a relabelling of the input angle. Only the corrected version can be
+    # compared with a published SLACS mass, or honestly called a mass at all.
+    df["lens_q"] = 1.0 - df["ellipticity"]
+    df["mass_true"] = einstein_mass_sie(df["theta_e"], df["lens_q"],
+                                        df["z_lens"], df["z_source"])
+    df["mass_pred"] = einstein_mass_sie(df["theta_pred"], df["lens_q"],
+                                        df["z_lens"], df["z_source"])
     df["frac_mass_err"] = (df["mass_pred"] - df["mass_true"]) / df["mass_true"]
     df["frac_theta_err"] = (df["theta_pred"] - df["theta_e"]) / df["theta_e"]
+
+    # Kept for the write-up: the mass you would have reported without the
+    # conversion, so the size of the correction can be stated as a number
+    # rather than asserted.
+    df["mass_true_uncorrected"] = einstein_mass(df["theta_e"], df["z_lens"],
+                                                df["z_source"])
 
     # ---- overall -----------------------------------------------------------
     scatter, s_lo, s_hi = bootstrap_statistic(df["frac_mass_err"], rms)
@@ -254,8 +275,9 @@ def main():
     with open(path, "w") as f:
         json.dump(report, f, indent=2, default=float)
 
-    df[["path", "theta_e", "theta_pred", "ellipticity", "z_lens", "z_source",
-        "mass_true", "mass_pred", "frac_mass_err"]].to_csv(
+    df[["path", "theta_e", "theta_pred", "ellipticity", "lens_q",
+        "z_lens", "z_source", "mass_true", "mass_true_uncorrected",
+        "mass_pred", "frac_mass_err", "frac_theta_err"]].to_csv(
         os.path.join(config.REPORT_DIR, "mass_predictions.csv"), index=False)
 
     print(f"\nReport  -> {path}")

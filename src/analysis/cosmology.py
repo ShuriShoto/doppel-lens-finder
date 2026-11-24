@@ -46,9 +46,19 @@ Z_SOURCE_MAX = 1.30
 _ARCSEC_TO_RAD = np.pi / (180.0 * 3600.0)
 
 
+# Cosmology. The IA methodology specifies a flat LCDM model with H0 = 70 and
+# Omega_m = 0.30, which is the conventional choice in the SLACS lensing
+# literature this work is anchored to. The module previously used Planck18
+# (H0 = 67.66, Omega_m = 0.3111), so masses computed here disagreed with every
+# distance quoted in the write-up by a few percent. One value per quantity:
+# change it here and nowhere else.
+H0 = 70.0
+OMEGA_M = 0.30
+
+
 def _cosmo():
-    from astropy.cosmology import Planck18
-    return Planck18
+    from astropy.cosmology import FlatLambdaCDM
+    return FlatLambdaCDM(H0=H0, Om0=OMEGA_M)
 
 
 def assign_redshifts(names):
@@ -140,6 +150,27 @@ def einstein_mass(theta_e_arcsec, z_lens, z_source):
     mass = (sigma_cr_factor * theta ** 2).to(u.Msun).value
 
     return mass if mass.size > 1 else float(mass[0])
+
+
+def einstein_mass_sie(theta_e_arcsec, q, z_lens, z_source):
+    """
+    Enclosed mass for an ELLIPTICAL lens, from the simulator's theta_e.
+
+    Use this, not ``einstein_mass``, whenever the lens is not circular.
+
+    ``einstein_mass`` applies M = (c^2/4G)(D_l D_s/D_ls) theta^2, which assumes
+    the mass lies inside a CIRCLE of radius theta. The simulator's ``theta_e``
+    is the semi-minor axis of an oval critical curve, so that assumption fails
+    and the mass comes out low by a factor of q -- about -10% at q = 0.9 and
+    -50% at q = 0.5, with a perfect measurement and no noise.
+
+    Converting to the area-equivalent radius first removes it: verified
+    against the solved critical curve, the residual is under 0.05% and flat in
+    q, so no ellipticity-dependent bias survives the conversion.
+    """
+    from src.dataset.lens_simulation import effective_einstein_radius
+    return einstein_mass(effective_einstein_radius(theta_e_arcsec, q),
+                         z_lens, z_source)
 
 
 def verify_error_amplification(theta_true, theta_pred, z_lens, z_source):

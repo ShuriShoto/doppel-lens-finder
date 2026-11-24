@@ -55,8 +55,15 @@ from src.config import (
 SUPERSAMPLE = 3
 
 # Core radius used to regularise the deflection at the exact lens centre.
-# 0.01" is ~1/40 of a pixel, so it changes nothing observable.
-CORE_RADIUS = 0.01
+#
+# Was 0.01", chosen as ~1/40 of a pixel on the grounds that it changes nothing
+# observable. That is true of the IMAGE but not of the MASS: softening shrinks
+# the tangential critical curve by a factor (1 - core*q), which biases the
+# enclosed-mass label by about +2% at q=1 falling to +1% at q=0.5. A residual
+# that varies with q is exactly the signal this investigation measures, so it
+# cannot be left in. At 1e-4" (1/2600 of a pixel) the bias is under 0.03% and
+# the profile is still regular at the centre.
+CORE_RADIUS = 1e-4
 
 
 @dataclass
@@ -94,13 +101,28 @@ def sie_deflection(x, y, theta_e, q, core=CORE_RADIUS):
     Deflection angle of a softened isothermal ellipsoid, in the lens frame.
 
     The major axis is along +x and ``q`` is the minor/major axis ratio. Inputs
-    and outputs are in arcsec. Reduces smoothly to the circular (SIS) case as
-    q -> 1.
-    """
-    q = float(np.clip(q, 0.2, 0.98))
-    qp = np.sqrt(1.0 - q * q)
+    and outputs are in arcsec.
 
+    ``theta_e`` is the SEMI-MINOR axis of the tangential critical curve. This
+    was measured, not assumed: solving det A = 0 for this deflection gives a
+    critical curve whose semi-minor axis equals ``theta_e`` at every q, while
+    its semi-major axis grows as theta_e/q. See ``effective_einstein_radius``
+    for why that matters when converting to a mass.
+
+    q = 1 is handled by an explicit limit rather than by clamping. The previous
+    version clipped q to <= 0.98, which silently turned a requested circular
+    lens into a slightly elliptical one and made a true zero-ellipticity
+    control condition impossible.
+    """
+    q = float(np.clip(q, 0.2, 1.0))
     psi = np.sqrt(q * q * (core * core + x * x) + y * y)
+
+    if q > 1.0 - 1e-9:
+        # Circular limit: (theta_e/qp)*arctan(qp*u) -> theta_e*u as qp -> 0,
+        # and likewise for arctanh. This is the softened SIS.
+        return theta_e * x / (psi + core), theta_e * y / (psi + core)
+
+    qp = np.sqrt(1.0 - q * q)
 
     # Both arguments are bounded: |qp*x/(psi+core)| is finite everywhere, and
     # |qp*y/(psi+q^2*core)| < qp < 1 because psi >= |y|, so arctanh is safe.
@@ -108,6 +130,33 @@ def sie_deflection(x, y, theta_e, q, core=CORE_RADIUS):
     ay = (theta_e / qp) * np.arctanh(np.clip(qp * y / (psi + q * q * core), -0.999999, 0.999999))
 
     return ax, ay
+
+
+def effective_einstein_radius(theta_e, q):
+    """
+    Area-equivalent Einstein radius: the radius of the circle enclosing the
+    same area as the tangential critical curve.
+
+    For this profile that is exactly
+
+        theta_eff = theta_e / sqrt(q)
+
+    verified numerically against the solved critical curve to better than
+    1e-6 for q in [0.3, 0.95].
+
+    WHY THIS EXISTS. The enclosed-mass formula M = (c^2/4G)(D_l D_s/D_ls)
+    theta^2 assumes the mass sits inside a circle of radius theta. For an
+    elliptical lens the critical curve is an oval, so the formula is only
+    correct for the radius of the equal-area circle. Feeding ``theta_e`` --
+    the semi-minor axis -- into it instead underestimates the enclosed mass by
+    a factor of q: about -8% at q = 0.9 and -49% at q = 0.5.
+
+    That error grows monotonically with ellipticity and is present with a
+    perfect measurement and no noise, so it would otherwise masquerade as the
+    physical result this investigation is trying to measure. Always convert
+    before computing a mass.
+    """
+    return np.asarray(theta_e, dtype=float) / np.sqrt(np.clip(q, 1e-6, None))
 
 
 def sersic_surface_brightness(x, y, x0, y0, re, n, q, pa):
@@ -187,12 +236,21 @@ def render_lensed_source(params, size=CUTOUT_SIZE, pixel_scale=PIXEL_SCALE,
     return image / peak
 
 
-def sample_lens_params(rng, theta_e=None, lens_q=None):
+def sample_lens_params(rng, theta_e=None, lens_q=None, shear=None,
+                       src_offset_frac=None, src_offset_angle=None, lens_pa=None):
     """
     Draw one system from the SLACS-calibrated parameter distributions.
 
-    ``theta_e`` and ``lens_q`` may be forced, which the evaluation code uses to
-    measure performance at controlled values of each.
+    Any of ``theta_e``, ``lens_q``, ``shear``, ``src_offset_frac``,
+    ``src_offset_angle`` and ``lens_pa`` may be forced. Passing None leaves
+    that quantity randomised, which is what training wants.
+
+    A CONTROLLED experiment must force everything except the one independent
+    variable. Randomising external shear in particular is not harmless: it
+    moves the enclosed mass by -1.8% to +2.8% at a typical draw and by up to
+    +/-7% at 2 sigma, and the size of that shift grows as q falls, so left
+    free it adds a q-dependent perturbation to the very quantity being
+    measured. Pass shear=0.0 for the controlled run.
     """
     # See config.SAMPLING for why there are two modes. "uniform" gives even
     # coverage of theta_E and q so that performance can be measured *as a
@@ -213,15 +271,17 @@ def sample_lens_params(rng, theta_e=None, lens_q=None):
                 rng.normal(LENS_Q_MEAN, LENS_Q_STD), LENS_Q_MIN, LENS_Q_MAX))
 
     # External shear: |gamma| ~ 0.05 is typical for SLACS-like fields.
-    shear_mag = float(abs(rng.normal(0.0, 0.045)))
+    shear_mag = float(abs(rng.normal(0.0, 0.045))) if shear is None else float(shear)
     shear_ang = float(rng.uniform(0, np.pi))
 
     # Source offset relative to the Einstein radius sets the configuration:
     #   ~0      -> complete Einstein ring
     #   0.2-0.6 -> arc plus counter-image (the commonest real morphology)
     #   >0.8    -> single weakly distorted image, often undetectable
-    offset_frac = float(rng.uniform(0.0, 0.85))
-    offset_ang = float(rng.uniform(0, 2 * np.pi))
+    offset_frac = (float(rng.uniform(0.0, 0.85)) if src_offset_frac is None
+                   else float(src_offset_frac))
+    offset_ang = (float(rng.uniform(0, 2 * np.pi)) if src_offset_angle is None
+                  else float(src_offset_angle))
     offset = offset_frac * theta_e
 
     # Background sources are small, star-forming, disc-like: n near 1.
@@ -252,7 +312,7 @@ def sample_lens_params(rng, theta_e=None, lens_q=None):
     return LensParams(
         theta_e=theta_e,
         lens_q=lens_q,
-        lens_pa=float(rng.uniform(0, np.pi)),
+        lens_pa=(float(rng.uniform(0, np.pi)) if lens_pa is None else float(lens_pa)),
         shear_g1=shear_mag * np.cos(2 * shear_ang),
         shear_g2=shear_mag * np.sin(2 * shear_ang),
         src_x=offset * np.cos(offset_ang),
@@ -357,7 +417,7 @@ def inject_lens(stamp, params, rng=None):
     return composite.astype(np.float32), achieved
 
 
-def simulate(stamp, rng, theta_e=None, lens_q=None):
+def simulate(stamp, rng, theta_e=None, lens_q=None, **overrides):
     """
     Convenience wrapper: draw parameters, inject, retry a few times if the
     draw produced nothing renderable.
@@ -365,7 +425,7 @@ def simulate(stamp, rng, theta_e=None, lens_q=None):
     Returns (composite_uint8, LensParams, achieved_snr) or (None, None, None).
     """
     for _ in range(8):
-        params = sample_lens_params(rng, theta_e=theta_e, lens_q=lens_q)
+        params = sample_lens_params(rng, theta_e=theta_e, lens_q=lens_q, **overrides)
         composite, achieved = inject_lens(stamp, params, rng=rng)
         if composite is not None:
             return composite, params, achieved

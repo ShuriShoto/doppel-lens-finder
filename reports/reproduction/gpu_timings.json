@@ -1,0 +1,16 @@
+{
+ "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "torch": "2.10.0+cu128",
+ "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+ "n_test": 877,
+ "repeats": 5,
+ "S_none_ms_per_stamp": 0.5504783352320863,
+ "S_none_model_only_ms_per_stamp": 0.10584606615159588,
+ "S_d4_ms_per_stamp": 1.0578075256647315,
+ "S_d4_model_only_ms_per_stamp": 0.8865533637330509,
+ "S_crops_ms_per_stamp": 4.718816305599372,
+ "S_end_to_end_objects_per_s": 424.0195653809381,
+ "S_end_to_end_n": 230,
+ "v2_none_ms_per_stamp": 2.876281185839442,
+ "v2_d4_ms_per_stamp": 6.533440478911205
+}

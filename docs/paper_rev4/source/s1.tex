@@ -1,0 +1,132 @@
+\section{Introduction}
+
+Strong gravitational lensing occurs when a massive galaxy lies almost exactly between the observer and a more distant source, so that the source appears as an arc, a ring or several images around the deflector. The angular scale of the system, the Einstein radius $\tE$, measures the projected mass inside it with no assumption about dynamics or stellar populations. Samples of lenses have constrained the near-isothermal total density profiles of massive early-type galaxies (Koopmans et al., 2006; Treu, 2010), detected dark substructure (Vegetti et al., 2012), and measured the Hubble constant from time delays (Refsdal, 1964; Wong et al., 2020). Each of these applications is limited by the number of known systems. Population-level questions need thousands of lenses, not the hundreds that were available until recently.
+
+That number is about to change. The DESI Legacy Imaging Surveys cover $\sim$14,000~deg$^2$ in $g$, $r$ and $z$ at 0.262\as\ per pixel (Dey et al., 2019). \textit{Euclid} will image more than a billion galaxies at 0.1\as\ resolution (Laureijs et al., 2011; Euclid Collaboration et al., 2025), and its first 63~deg$^2$ already yielded 497 galaxy--galaxy lenses (Euclid Collaboration et al., 2026). The Rubin Observatory's LSST began survey operations in 2026 (Ivezi\'c et al., 2019; University of Washington, 2026). Forecasts predict of order $10^5$ detectable lenses in each of \textit{Euclid} and LSST (Collett, 2015). Among more than $10^9$ galaxies, that is roughly one lens in $10^4$; among the massive early-type galaxies that do most of the lensing the fraction is higher, and we adopt $10^{-4}$--$10^{-3}$ for the SDSS-selected targets of this work.
+
+\para{From inspection to learned classifiers.} Most known lenses were found or confirmed by eye. Visual inspection is sensitive but does not scale: the Space Warps project needed about 37,000 volunteers and 11 million classifications to search 160~deg$^2$ (Marshall et al., 2016; More et al., 2016), about 1\% of the \textit{Euclid} wide survey. Early automated methods searched for the geometry of an arc (Lenzen et al., 2004; Seidel and Bartelmann, 2007) or subtracted the deflector and looked for residual blue features (Gavazzi et al., 2014; Joseph et al., 2014; Sonnenfeld et al., 2018). They were designed for large, well-separated arcs and degrade when the arc is about an arcsecond from a bright galaxy, which is the typical galaxy-scale case in ground-based imaging. Feature-based classifiers (Bom et al., 2017; Hartley et al., 2017) were competitive on simulations but only as good as their hand-designed inputs.
+
+Convolutional neural networks (CNNs) now dominate the field. Petrillo et al. (2017, 2019) and Jacobs et al. (2017) trained CNNs on simulated arcs painted onto real survey galaxies. CMU DeepLens (Lanusse et al., 2018) introduced deep residual networks (He et al., 2016) to the problem, and the Strong Gravitational Lens Finding Challenge (Metcalf et al., 2019) showed that the best automated methods outperform human inspection on common simulated data. Large searches followed in DES (Jacobs et al., 2019; Rojas et al., 2022), Pan-STARRS (Ca\~nameras et al., 2020), HSC (Ca\~nameras et al., 2021), the Legacy Surveys (Huang et al., 2020, 2021; Storfer et al., 2024) and \textit{Euclid} Q1 (Euclid Collaboration et al., 2026). CNNs have also been used to estimate lens parameters directly from images (Hezaveh et al., 2017), and self-attention models are competitive with CNNs (Thuruthipilly et al., 2022). Table~\ref{tab:lit} summarises representative searches. In all of them, a network trained largely on simulations produces a ranked shortlist, and human experts make the final grade.
+
+\begin{table}[t]
+\caption{Representative CNN lens searches and the setting of this work. Yields are as reported by each study; they are not directly comparable because surveys, selections and grading differ.}\label{tab:lit}
+\centering\small
+\begin{tabular}{@{}p{3.1cm}p{2.9cm}p{3.4cm}p{6.0cm}@{}}
+\toprule
+\textbf{Study} & \textbf{Imaging} & \textbf{Training data} & \textbf{Reported outcome}\\
+\midrule
+Metcalf et al. (2019) & simulated \textit{Euclid}- and KiDS-like & challenge simulations & best automated methods beat human inspection\\
+Jacobs et al. (2019) & DES & simulated lenses & 399 new probable or definite lenses from 7.9\,M sources\\
+Ca\~nameras et al. (2020) & Pan-STARRS & mock lenses on real LRGs & 330 new high-quality candidates after visual grading\\
+Huang et al. (2021) & Legacy Surveys & real lenses and candidates & $>$1,200 new candidates, human-graded\\
+Euclid Collaboration et al. (2026) & \textit{Euclid} Q1, 63~deg$^2$ & ML ensemble and experts & 497 lenses, 250 grade A\\
+This work & Legacy Surveys DR9, SDSS-selected targets & simulated arcs on real galaxies, matched negatives & AUC on three independent real samples, completeness at fixed FPR, seed and bootstrap uncertainties\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\para{Open problems.} Four difficulties recur in this literature and shaped the present work.
+\begin{enumerate}
+\item \textit{The simulation-to-reality gap.} A network that learns a property of the simulation rather than of lensing can score highly on simulated test data and fail on the sky. An early version of our own pipeline scaled injected arcs to the sky noise instead of to the deflector; it reached an AUC of 0.958 on simulations and 0.325 on real lenses.
+\item \textit{Shortcut learning.} If the negatives are easy (blank sky, isolated galaxies), the network can separate the classes using ``blue light near a red galaxy'', which is exactly what spirals, rings, mergers and chance companions provide in real searches (Jacobs et al., 2019; Ca\~nameras et al., 2020; Wilde et al., 2022).
+\item \textit{Selection functions.} Spectroscopically selected samples such as SLACS (Bolton et al., 2008) favour small, faint systems that are hard to see from the ground. Performance on one real sample does not predict performance on another.
+\item \textit{Metrics and uncertainties.} Accuracy and AUC are dominated by easy cases, while a survey is limited by the false-positive rate at the threshold actually used (Saito and Rehmsmeier, 2015). Few published scores carry error bars or report training-seed variability.
+\end{enumerate}
+
+\para{This work.} We present GLASS, a compact residual CNN that scores $g,r,z$ cutouts of SDSS-selected massive galaxies from the DESI Legacy Surveys and returns a model-estimated lens probability and an Einstein radius with an uncertainty (Fig.~\ref{fig:overview}). Its design responds to each problem above. Lenses are ray-traced and injected into real galaxy images, and every simulated lens is paired with the same galaxy carrying an unlensed companion of matched colour and brightness. Splits are grouped by parent galaxy. Thresholds are fixed on validation data and applied unchanged to three held-out real-lens samples with deliberately different selection functions. Completeness is reported at fixed false-positive rate, with bootstrap intervals and two training seeds. We ask:
+\begin{quote}\itshape
+To what extent can a CNN trained only on simulated lenses injected into real ground-based images identify and rank genuine strong lenses, as measured on independently confirmed lenses never used in training?
+\end{quote}
+Subsidiary questions are how completeness depends on Einstein radius and arc brightness, how simulated performance transfers to samples with different selection functions, and whether the same network can estimate $\tE$ with a calibrated uncertainty. The answer for that first model turns out to depend on what the real lenses are ranked against, and to be negative once they are ranked against ordinary galaxies. We therefore also report a second-generation model, GLASS~v2 (Section~\ref{sec:v2}), which corrects the defects the first one exposed and is evaluated against real galaxies and real look-alikes. This is a validation study: it measures what transfers and what does not, and it does not yet report new candidates (Section~\ref{sec:limits}).
+
+The paper is organised as follows. Section~\ref{sec:bg} sets out the lensing and statistical background on which later sections rely. Section~\ref{sec:data} describes the imaging, the simulations and the matched negatives, and Section~\ref{sec:net} the network and its training. Section~\ref{sec:proto} defines the evaluation protocol and Section~\ref{sec:res} reports the results. Section~\ref{sec:learned} tests what the network has learned, Section~\ref{sec:v2} presents GLASS~v2, Section~\ref{sec:scale} considers survey-scale use, Section~\ref{sec:disc} discusses limitations and Section~\ref{sec:concl} concludes.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figs/fig1.png}
+\caption{Overview of GLASS. Catalogue positions select targets, cutouts are quality-gated, and simulated lenses and their unlensed twins are injected into real stamps before a hash-based split. The network is trained on the training split; checkpoints and operating thresholds are chosen on validation only; the frozen model is then applied once to the simulated test split and to three real-lens samples, and finally to new catalogues.}\label{fig:overview}
+\end{figure}
+
+\section{Strong lensing and statistical background}\label{sec:bg}
+
+Four ideas underlie everything this paper measures: the lens equation, which tells us where a lensed image appears (Section~\ref{sec:lenseq}); the Einstein radius, with an ambiguity in its definition and a dependence on flattening that turn out to matter (Section~\ref{sec:thetaE}); the conversion from that angle to a mass (Section~\ref{sec:mass}); and two statistical frameworks, one for detection and one for regression, that determine which numbers are worth quoting (Section~\ref{sec:stats}).
+
+\subsection{How a gravitational lens forms an image}\label{sec:lenseq}
+
+\para{The lens equation.} Light from a background source passing through the gravitational field of a foreground galaxy is bent, so the source no longer appears where it actually sits. If the alignment is near perfect the images merge into a closed ring; more often we see a bright, stretched arc on one side of the galaxy and a fainter counter-image on the other. In the thin-lens approximation, which projects the deflector's mass onto a single plane, the true angular position of the source $\boldsymbol\beta$ and the observed position of an image $\boldsymbol\theta$ are related by
+\begin{equation}\label{eq:lens}
+\boldsymbol\beta=\boldsymbol\theta-\boldsymbol\alpha(\boldsymbol\theta),
+\end{equation}
+where $\boldsymbol\alpha$ is the deflection produced by the projected mass (Schneider et al., 1992; Narayan and Bartelmann, 1996). The deflection depends on where the light passes, so equation~(\ref{eq:lens}) is non-linear and one source position can satisfy it at several $\boldsymbol\theta$; those solutions are the multiple images. Multiple imaging requires the projected surface density to exceed a critical value somewhere, conventionally expressed through the convergence
+\begin{equation}\label{eq:kappa}
+\kappa(\boldsymbol\theta)=\frac{\Sigma(\boldsymbol\theta)}{\Sigma_{\rm cr}},\qquad \Sigma_{\rm cr}=\frac{c^2}{4\pi G}\,\frac{D_{\rm s}}{D_{\rm l}D_{\rm ls}},
+\end{equation}
+where $D_{\rm l}$, $D_{\rm s}$ and $D_{\rm ls}$ are the angular-diameter distances to the lens, to the source and between them. Strong lensing requires $\kappa>1$ somewhere in the lens plane, which in practice confines galaxy-scale lensing to the most massive early-type galaxies that happen to lie close to the line of sight to a background source. Such alignments are rare, which is why a search is worth automating at all.
+
+\para{The deflector model.} Every simulated deflector is a singular isothermal ellipsoid (SIE; Kormann et al. 1994; Keeton 2001) with external shear. Lensing and stellar dynamics agree that the total density profiles of massive early-type galaxies are close to isothermal inside the Einstein radius (Koopmans et al., 2006; Treu, 2010), and the SIE is the simplest model with that property that also allows flattening. For axis ratio $q$, no core and the major axis along $x$,
+\begin{equation}\label{eq:sie}
+\kappa(x,y)=\frac{\tE}{2\sqrt{q^2x^2+y^2}},
+\end{equation}
+and the deflection follows analytically,
+\begin{equation}\label{eq:alpha}
+\alpha_x=\frac{\tE}{\sqrt{1-q^2}}\arctan\!\left(\frac{\sqrt{1-q^2}\,x}{\psi}\right),\qquad
+\alpha_y=\frac{\tE}{\sqrt{1-q^2}}\,{\rm arctanh}\!\left(\frac{\sqrt{1-q^2}\,y}{\psi}\right),
+\end{equation}
+with $\psi=\sqrt{q^2x^2+y^2}$; these are the expressions implemented in the simulator of model~\textsf{S}. As $q\to1$ both reduce to $|\boldsymbol\alpha|=\tE$, and our unit tests check the ray tracer against exactly this limit (Section~\ref{sec:sims}). Neighbouring galaxies and line-of-sight structure are folded in as an external shear with modulus $|\gamma|\sim|\mathcal N(0,0.045)|$ at a random position angle. Substructure inside the deflector is not modelled; Section~\ref{sec:limits} returns to what that omission costs.
+
+\subsection{The Einstein radius, its definition, and what flattening does to it}\label{sec:thetaE}
+
+For a round deflector with the source exactly behind it, the image is a ring of angular radius
+\begin{equation}\label{eq:thetaE}
+\tE=\left[\frac{4GM(<\tE)}{c^2}\,\frac{D_{\rm ls}}{D_{\rm l}D_{\rm s}}\right]^{1/2}.
+\end{equation}
+It depends only on the enclosed mass and on distances, and it is small: for the massive early-type galaxies that dominate known samples it is about an arcsecond. SLACS quotes a median of 1.17\as\ over 0.69--1.78\as\ for its secure systems (Bolton et al., 2008). That number does more work in this paper than any other, because an arcsecond is also roughly the width of the atmospheric blur in ground-based imaging (Section~\ref{sec:seeing}).
+
+\para{Convention.} Once the deflector is flattened there is no ring to measure: the critical curve is an ellipse, and $\tE$ becomes a matter of convention. With the normalisation of equation~(\ref{eq:sie}) the tangential critical curve has semi-minor axis $\tE$ and semi-major axis $\tE/q$, so the label our simulator writes is the \textit{semi-minor} axis. Two other choices are in common use. The area-equivalent, or intermediate-axis, radius is the radius of the circle with the same area as the critical curve,
+\begin{equation}\label{eq:conv}
+\theta_{\rm E}^{\rm eff}=\tE/\sqrt q=\tE/\sqrt{1-e},
+\end{equation}
+where $e\equiv1-q$ is the ellipticity used throughout; the major-axis radius is $\tE/q$. At the flattest axis ratio in our training distribution ($q=0.40$) these exceed the label by factors of 1.58 and 2.5. The distinction has two consequences. The mass formula of Section~\ref{sec:mass} assumes a circle and is correct only for $\theta_{\rm E}^{\rm eff}$; given the semi-minor axis it underestimates the enclosed mass by a factor $q$. And a network reproduces the convention of its training labels, so its output must be converted before it is compared with radii quoted in another convention, as the published SLACS radii are. A convention cannot, however, produce an error on our simulated test lenses, because their labels are written by the same simulator as the training labels. GLASS~v2 (Section~\ref{sec:v2}) is trained on the area-equivalent radius.
+
+\para{Partial knowledge of the axis ratio.} What can produce an ellipticity-dependent error on simulations is that the image constrains $q$ only weakly. The angular size of the lensed images follows the critical curve, whose area-equivalent radius is $\tE/\sqrt q$. A network that measured that size well but could not determine $q$ at all would have to assume an average flattening and return $\hat\theta_{\rm E}=(\tE/\sqrt q)\,\langle\sqrt q\rangle$; one that determined $q$ exactly would return $\tE$. Writing $\lambda\in[0,1]$ for the fraction of the axis-ratio information that is missing, the fractional bias is
+\begin{equation}\label{eq:shrink}
+b(q)=\lambda\left(\frac{\langle\sqrt q\rangle}{\sqrt q}-1\right).
+\end{equation}
+For our training distribution, $q\sim\mathcal U(0.40,0.95)$, $\langle\sqrt q\rangle=0.82$. Equation~(\ref{eq:shrink}) therefore predicts a bias that is negative for round deflectors, changes sign at $q=0.67$ ($e=0.33$) and is positive for flattened ones, reaching $-14\lambda$ per cent at $e=0.1$ and $+22\lambda$ per cent at $e=0.55$. This is regression towards the mean of a partly observed nuisance parameter. More training data of the same kind does not remove it; information about $q$ does. Section~\ref{sec:regres} fits $\lambda$ to the measured residuals.
+
+\subsection{From an angle to a mass}\label{sec:mass}
+
+Rearranging equation~(\ref{eq:thetaE}) gives the projected mass inside the Einstein radius,
+\begin{equation}\label{eq:ME}
+M_{\rm E}=\frac{c^2}{4G}\,\frac{D_{\rm l}D_{\rm s}}{D_{\rm ls}}\,\tE^2,
+\end{equation}
+which we evaluate with Planck18 parameters (Planck Collaboration, 2020).\pend{17} It needs a geometry and a deflection angle, and no assumption about stellar orbits or about how light traces mass. The square also sets the price of an error in $\tE$. For a fractional error $\varepsilon$,
+\begin{equation}\label{eq:dM}
+\Delta M_{\rm E}/M_{\rm E}=(1+\varepsilon)^2-1=2\varepsilon+\varepsilon^2,
+\end{equation}
+so to first order the mass error is twice the angle error. That factor of two is exact to first order, but it is not the ratio of RMS values, which is what we report. For zero-mean Gaussian $\varepsilon$ of dispersion $\sigma$,
+\begin{equation}\label{eq:rms}
+{\rm RMS}(\Delta M_{\rm E}/M_{\rm E})/\sigma=\sqrt{4+3\sigma^2}.
+\end{equation}
+At the dispersion we measure ($\sigma=0.164$, Section~\ref{sec:regres}) this predicts 2.02; we observe 2.52. A squared statistic is dominated by its tail, and our residuals have a pronounced positive one. The same tail lifts the least-squares slope through the origin of the mass error against the angle error to 2.47: for $\Delta M_{\rm E}/M_{\rm E}=2\varepsilon+\varepsilon^2$ that slope is $2+\sum\varepsilon^3/\sum\varepsilon^2$, which exceeds 2 when the positive errors dominate. Equations~(\ref{eq:dM}) and (\ref{eq:rms}) are therefore best read as a diagnostic: the factor of two holds to first order, while the RMS ratio and the fitted slope both measure the shape of the error distribution.
+
+\subsection{What the atmosphere does to an arcsecond}\label{sec:seeing}
+
+The Legacy Surveys deliver a point spread function of about 1.2\as\ FWHM, sampled at 0.262\as\ per pixel. A ring with $\tE=1.2$\as\ has a radius equal to one seeing FWHM, so the whole system is about two resolution elements across. Convolution leaves not a ring but a faintly brightened annulus pressed against the galaxy's own light; an arc and counter-image at the same radius become two smeared enhancements flanking a bright centre, with their curvature largely washed out. Below roughly $\tE\approx1.3$\as\ the lensed images lie within about one FWHM of the deflector centroid, and no method can recover what the atmosphere has already mixed. This is a property of the data, not of any method. It predicts two things we go on to measure: the shape of the completeness curve (Section~\ref{sec:fn}) and the network's behaviour on SLACS, whose radii have a median of 1.17\as\ and reach only 1.78\as.
+
+\subsection{Two statistical frameworks}\label{sec:stats}
+
+\para{Detection is a ranking problem.} With prevalence $\pi$ of lenses in the target population, the purity of a candidate list is
+\begin{equation}\label{eq:purity}
+P=\frac{{\rm TPR}\,\pi}{{\rm TPR}\,\pi+{\rm FPR}\,(1-\pi)}.
+\end{equation}
+Purity measured on a balanced test split therefore says nothing about a search on the sky. At ${\rm TPR}=0.86$ and ${\rm FPR}=0.01$, equation~(\ref{eq:purity}) gives $P\simeq0.08$ for $\pi=10^{-3}$ and $P\simeq0.009$ for $\pi=10^{-4}$: even an excellent classifier returns a list that is overwhelmingly false positives. Human inspection is therefore part of the instrument, and Section~\ref{sec:human} designs for it. Two reporting conventions follow. We always quote completeness at a stated false-positive rate; and we use accuracy, precision and F1 to select nothing, since each inherits the prevalence of the set it was computed on. We also report the area under the ROC curve, ${\rm AUC}=P(s_{\rm lens}>s_{\text{non-lens}})$, which needs no threshold and measures ranking quality directly (Hanley and McNeil, 1982; Fawcett, 2006), alongside completeness rather than instead of it, since AUC weights every false-positive rate equally, including rates at which nobody would run a search (Saito and Rehmsmeier, 2015). That caveat applies to our own headline numbers, and Section~\ref{sec:real} shows that it bites. A classifier trained on a re-weighted sample does not emit a calibrated posterior for the sky, so we call its output a \textit{model-estimated lens probability} and treat it as a ranking statistic.
+
+\para{Regression needs an error bar that varies.} Measuring $\tE$ is easy for a bright, well-separated ring and close to impossible for a faint arc blended into its deflector, so a regression with one error scale is the wrong model. The network predicts a mean $\mu$ and a variance $s^2$ for each system and is trained under the Gaussian negative log-likelihood (Nix and Weigend, 1994),
+\begin{equation}\label{eq:nll}
+\mathcal L_\theta=\frac12\left[\frac{(\mu-t)^2}{s^2}+\ln s^2\right],
+\end{equation}
+against a target $t$. The first term rewards the right answer; the second punishes claiming a large uncertainty to escape the first. At the optimum $s^2$ matches the squared residual the network cannot remove. If the variances are honest, the standardised residual
+\begin{equation}\label{eq:z}
+z=(\theta_{\rm pred}-\theta_{\rm true})/\sigma_{\rm pred}
+\end{equation}
+has unit dispersion, and 68.3, 95.4 and 99.7 per cent of systems fall within 1, 2 and $3\sigma$. A more demanding practical test is that discarding the systems the network flags as uncertain should improve the precision of those that remain. Section~\ref{sec:regres} measures all three.

@@ -1,0 +1,119 @@
+\section{GLASS v2: real negatives, realistic arcs and an ensemble}\label{sec:v2}
+
+Sections~\ref{sec:res} and \ref{sec:learned} identify three defects in model~\mS: the input normalisation, a negative class with no ordinary galaxy in it, and simulated arcs whose colour and brightness do not match real ones. Ablation~\mG\ corrects the first. This section reports a second model, GLASS~v2, that addresses all three, together with an evaluation set built to measure what the first one could not. It is a separate model answering a different question, because it is trained partly on real catalogue lenses, and its results must not be read as a continuation of the simulation-only experiment. The results are for release v2.3 unless another release is named, and are generated from the evaluation records of the repository (\texttt{reports/glass/}); model~\mS\ is re-scored on identical stamps with its own preprocessing and appears as ``v1'' in the figures.
+
+\subsection{What changed}
+
+\para{Simulation realism.} Measuring the non-axisymmetric excess light at 1--4\as\ in the same way on real and simulated stamps shows how far the first simulations were from real lenses. The 407 Huang et al. (2021) lenses have median excess colours $g-r=+1.11$ and $r-z=+0.86$ at a median significance of 51; the simulations behind model~\mS\ have $-0.11$, $+0.04$ and 195. The arcs that model~\mS\ learned from were bluer than any real arc and about four times too prominent, and the injected companions shared those colours. The v2 simulations draw source colours and contrasts to match the measured distributions ($+1.10$, $+0.78$, 79), simulate lensed quasars as well as galaxies, and cover area-equivalent Einstein radii of 0.5--3.5\as.
+
+\para{Parents.} The 1,501 parents of model~\mS\ were 70 per cent at right ascension 0--$30^\circ$, with none above $180^\circ$, which suggests that the catalogue query returned its first rows rather than a random sample. v2 queries in right-ascension slices across the sky and adds luminous red galaxies to $z\sim0.5$ and $r\sim20.5$, for 7,054 parents.
+
+\para{Negatives and positives.} The training bank of 63,458 stamps contains plain galaxies with nothing injected, unlensed companions whose colours can differ from the arcs', seven procedural look-alikes (spiral, ring, tidal feature, edge-on disc, merger with a real galaxy, saturated star, point source) and real Galaxy Zoo DECaLS spirals, edge-on discs, mergers and artefacts. Positives are simulated lenses plus 1,659 real candidates from Huang et al. (2020), Jacobs et al. (2019) and the grade $<3$ part of Huang et al. (2021), weighted by grade, after removing anything within 5\as\ of an evaluation lens. Parent-derived stamps are re-weighted so that their deflectors match those of the real training lenses.
+
+\para{Network and training.} The network is a residual CNN with anti-aliased downsampling and squeeze-and-excitation, 1,204,313 parameters and 17 outputs: the lens logit, the area-equivalent Einstein radius, axis ratio, ellipticity and shear components, arc signal-to-noise and a four-way configuration class, each regression with its own uncertainty. The input stretch has no absolute floor, so scaling any band's flux leaves the input exactly unchanged. Three seeds (1234, 7, 42) are trained for 90 epochs on a CPU with exponential weight averaging, and point-source look-alikes are sampled three times as often as the other procedural classes. Each member is selected on validation data, by the mean of the deflector-matched real-lens AUC and the completeness at 1 per cent false positives for all and for real lenses (selected epochs 89, 76 and 89), and the three outputs are averaged. Scores are Platt-scaled on validation data, and thresholds are set on 5,513 validation negatives, against 241 for model~\mS.
+
+\para{Releases and model choice.} Release v2.1 trained each member for 40 epochs and selected them at the end of that budget. Retraining one seed for 60 epochs raised its matched Huang AUC on the test stamps from 0.889 to 0.911 (paired 95\% interval of the difference $+0.015$ to $+0.030$), and v2.2 trained all three for 60. Two further changes were then tried on one seed and judged on validation data only: 90 epochs raised the fraction of real lenses found at 1 per cent false positives by 5.8 percentage points (95\% interval 1.1--9.9), and sampling point sources three times as often lowered the fraction of them flagged by 3.1 points (0.9--6.4). A wider network was tried and abandoned. Release v2.3 uses both changes. The rule for adopting it was fixed before its test results were seen: at least one headline measure better beyond noise and none worse. Against v2.2 on the same test stamps its matched AUC is higher by 0.007 (0.001--0.014) for the Huang lenses and by 0.017 (0.003--0.031) for SLACS, and it flags 4.9 points fewer point sources (1.8--10.8). It has a cost that the rule did not cover. The AUC of the 12 quasars against plain galaxies falls by 0.076 (0.005--0.163), and their matched AUC by 0.060 ($-0.004$ to 0.140). The same six quasars are found by both at 1 per cent false positives and the loss is among those both miss, but lensed quasars are point sources, and suppressing point-source look-alikes plausibly suppresses some of them: on 2,758 simulated galaxy--galaxy lenses completeness rises by 8.3 points (5.0--10.7), while on 335 simulated quasars it changes by $-3.3$ ($-9.9$ to $+1.5$). For a search aimed at lensed quasars v2.2 is the better release. The test stamps have now been used to evaluate several releases, and the result at 60 epochs motivated trying 90, so the test intervals quoted here do not include the effect of that reuse.
+
+\subsection{Real lenses against real galaxies}
+
+The test split has 8,379 stamps: 3,093 simulated lenses and 5,286 negatives, of which 998 are plain galaxies. Real-lens AUC is reported against several negative sets, because the choice changes the answer (Table~\ref{tab:v2head}, Figs~\ref{fig:v2neg} and \ref{fig:v2roc}). \textit{Plain} negatives are real massive galaxies as observed. \textit{Matched} negatives are the same galaxies re-weighted so that their deflectors (core brightness, two colours, significance) match the lens sample's, which removes whatever separation comes from the lenses sitting on a different galaxy population. A logistic model that sees only those deflector descriptors, and no arc, separates the Huang lenses from plain galaxies with AUC 0.834 and from the 226 negatives of Section~\ref{sec:proto} with AUC 0.900, so on this sample a large part of any unmatched AUC is free.
+
+\begin{table}[t]
+\caption{Real lenses ranked against real galaxies of the v2 test split, with $D_4$ averaging. AUC with 68\% bootstrap intervals. ``Section 5 negatives'' are the 226 test negatives used for model~\mS\ in Section~\ref{sec:res}; \textit{plain} and \textit{matched} are defined in the text. Completeness is at the threshold that flags 1 per cent of plain test galaxies.}\label{tab:v2head}
+\centering\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Model \mS, AUC}} & \multicolumn{2}{c}{\textbf{GLASS v2, AUC}} & \multicolumn{2}{c}{\textbf{Compl. @1\%}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\textbf{Lens sample} & Sec.\,5 neg. & plain & matched & plain & matched & \mS & v2\\
+\midrule
+Huang et al. (2021), 407 & 0.737 & 0.518 & $0.500^{+0.024}_{-0.023}$ & 0.930 & $0.922^{+0.010}_{-0.009}$ & 2.5\% & 69.5\%\\
+CASTLES quasars, 12 & 0.656 & 0.430 & $0.486^{+0.084}_{-0.088}$ & 0.794 & $0.781^{+0.088}_{-0.097}$ & 0.0\% & 50.0\%\\
+SLACS grade A, 68 & 0.553 & 0.289 & $0.442^{+0.036}_{-0.031}$ & 0.725 & $0.750^{+0.030}_{-0.028}$ & 0.0\% & 10.3\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figs/v2_auc.png}
+\caption{ROC AUC of GLASS~v2 and model~\mS\ (``v1'') for each real-lens sample against five negative sets. The green dashed line is the AUC of a model that sees only the deflector, against plain galaxies. The 226 negatives of Section~\ref{sec:proto} carry synthetic companions bluer than any real galaxy; they favour model~\mS\ and are the only set on which it overtakes v2 for any sample (SLACS)}\label{fig:v2neg}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figs/v2_roc.png}
+\caption{Completeness against false-positive rate on plain test galaxies (logarithmic axis) for the three real-lens samples.}\label{fig:v2roc}
+\end{figure}
+
+Two results follow. The first closes the question raised in Section~\ref{sec:real}. Against plain galaxies model~\mS\ ranks the Huang lenses with AUC 0.518, and against deflector-matched galaxies with 0.500 (0.477--0.524). Its AUC of 0.74 on the negatives of Section~\ref{sec:proto} was not lens finding. Part of it was the host-galaxy population, which a deflector-only model exploits better than model~\mS\ does (0.900), and part was the synthetic companions, which the network had learned to reject and which no real galaxy resembles. For SLACS the plain AUC is 0.289, below chance, because SLACS deflectors differ from ordinary galaxies in the opposite direction; matching brings it to 0.442.
+
+The second is that v2 finds real lenses. Against deflector-matched galaxies its AUC is 0.922 on the Huang lenses, 0.781 on the lensed quasars and 0.750 on SLACS, and at the threshold that flags 1 per cent of plain galaxies it recovers 69.5 per cent of the Huang lenses and 6 of the 12 quasars. SLACS completeness is 10.3 per cent (7 of 68) at that threshold and 37 per cent at a 10 per cent false-positive rate. It remains far below the Huang completeness through every change to the model, as the resolution limit of Section~\ref{sec:seeing} predicts. The three ensemble members alone give Huang AUCs of 0.929, 0.923 and 0.931 against plain galaxies (seed SD 0.004), so the seed variability that dominated model~\mS's real-lens results (Section~\ref{sec:abl}) is now small beside the effect being measured.
+
+The 226 negatives of Section~\ref{sec:proto} are not a valid test of v2, but they show a real caveat. On them v2 ranks the Huang lenses with AUC 0.859 (model~\mS: 0.737) and SLACS with 0.527, slightly below model~\mS's 0.553. It gives the very blue, compact synthetic companions in that set a median score of 0.46 and classifies 144 of 217 as point sources, while the same parent galaxies without the companion score 0.22.
+
+A non-deep baseline shows what the CNN adds. Logistic regression on hand-crafted features of the excess light (colour, significance and extent after removing the deflector with an azimuthal median, in the manner of RingFinder) plus the deflector descriptors reaches a matched AUC of 0.703 on the Huang lenses and 0.615 on SLACS, against 0.922 and 0.750 for v2. On the 12 lensed quasars the order reverses: the features reach 0.846 and recover 8 of the 12 at 1 per cent false positives on plain galaxies, against 0.781 and 6 for v2. For bright point-like images the network adds nothing over simple features, and in this release is, if anything, worse.
+
+\subsection{Operating points, look-alikes and matched pairs}
+
+\begin{table}[t]
+\caption{GLASS~v2 operating thresholds, set on validation and applied unchanged. ``Hard'' negatives are all 5,286 test negatives, look-alikes included.}\label{tab:v2thr}
+\centering\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Band} & \textbf{Val. FPR} & \textbf{Threshold} & \textbf{Test FPR, plain} & \textbf{Test FPR, hard} & \textbf{Huang} & \textbf{CASTLES} & \textbf{SLACS}\\
+\midrule
+Candidate & 10\% & 0.681 & 4.9\% & 8.6\% & 80.8\% & 66.7\% & 22.1\%\\
+High & 1\% & 0.895 & 0.6\% & 0.9\% & 66.6\% & 50.0\% & 5.9\%\\
+Very high & 0.1\% & 0.965 & 0.2\% & 0.2\% & 49.1\% & 25.0\% & 2.9\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.92\textwidth]{figs/v2_fp.png}
+\caption{Fraction of each look-alike class flagged as a lens at the threshold that flags 1 per cent of plain galaxies, for GLASS~v2 and model~\mS\ (``v1''). ``GZ'' classes are real Galaxy Zoo DECaLS objects; the others are procedural.}\label{fig:v2fp}
+\end{figure}
+
+Thresholds fixed on validation transfer to the test split (Table~\ref{tab:v2thr}): the 1 per cent threshold realises 0.9 per cent on all hard test negatives and 0.6 per cent on plain galaxies. The 0.1 per cent band is listed for completeness but rests on fewer than ten validation negatives and should not be relied on. The expected calibration error on a class-balanced test sample is 0.022 after Platt scaling, against 0.214 for model~\mS\ on the same stamps.
+
+The evaluation set also measures the contaminants that Section~\ref{sec:fp} could only discuss (Fig.~\ref{fig:v2fp}). At the plain-galaxy 1 per cent threshold, model~\mS\ flags 20 per cent of procedural rings, 9.4 per cent of real mergers and 8.3 per cent of real spirals; v2 flags 0.9, 0 and 0 per cent of the same objects (the real merger and spiral samples have only 32 and 24 objects). v2 is not better everywhere. Its most frequent false positive is now the procedural spiral, at 6.2 per cent (model~\mS\ 7.9). It flags 3.5 per cent of point sources beside a galaxy (1.5), 2.9 per cent of unlensed companions (1.4) and 2 of the 42 SLACS grade-X systems (none), against 0.9 per cent of plain galaxies. These are the classes that look most like a small arc or a lensed quasar at 1.2\as\ seeing, and they are where human inspection or a colour check is still needed.
+
+Matched pairs, rebuilt on realistic stamps, give a more sober figure than the 94.2 per cent of Section~\ref{sec:pairs}. A simulated lens outscores its own plain parent in 92.8 per cent of pairs for v2 (72.8 for model~\mS), but outscores its unlensed-companion twin in 78.3 per cent (59.4). When the companion has a realistic colour and brightness, a small arc and a blob beside the galaxy are often not distinguishable in this imaging. For the same reason the simulated completeness is low against the full set of hard negatives: 26.9 per cent at a 1 per cent false-positive rate (AUC 0.868), rising from 13 per cent at $\tE<0.9$\as\ to 42 per cent above 2.5\as, and from 6 per cent for arcs below a signal-to-noise of 5 to 53 per cent above 80. Simulated lensed quasars are recovered more often than simulated galaxy arcs (47.2 against 24.4 per cent). These numbers are not comparable with Fig.~\ref{fig:compl}, whose lenses were several times brighter and whose negatives were easier.
+
+The invariance probes of Section~\ref{sec:probes}, repeated on the same stamps, close the chain that began there. Scaling flux by a factor of two or changing the colour balance by a factor of 1.5 moves a typical model-\mS\ score by 0.08--0.11 and a v2 score by zero to floating-point precision ($<10^{-5}$), as the floor-free stretch requires.
+
+\subsection{Physical parameters}
+
+On the 3,093 simulated test lenses v2 recovers the area-equivalent Einstein radius with an RMS error of 0.373\as\ ($r=0.857$; always predicting the mean gives 0.723\as) and approximately honest error bars (standardised-residual dispersion 0.90; 76.5 and 97.0 per cent within 1 and $2\sigma$). The error is larger than model~\mS's 0.226\as\ because the task is harder: the radius range is wider, the arcs are fainter and redder, and model~\mS\ evaluated on these stamps reaches only 0.608\as\ ($r=0.452$). The arc signal-to-noise is recovered to 0.17~dex ($r=0.95$). The mass axis ratio is not measured ($r=0.34$, RMS error 0.158 against 0.169 for always guessing the mean), nor are the mass ellipticity or the external shear, and the predicted position angle follows the deflector's light rather than its mass. That the axis ratio is so weakly constrained at this resolution is independent support for the explanation of the ellipticity bias in Section~\ref{sec:regres}. On the 62 SLACS lenses with published radii neither model measures the Einstein radius ($r=0.20$ and RMS error 0.43\as\ for v2, 0.19 and 0.33\as\ for model~\mS).
+
+\subsection{Simulations alone}\label{sec:v2sim}
+
+v2 is trained partly on real lenses, so its results do not answer the question this paper set out to ask. To answer it, the same pipeline was run with every real lens removed: no real lens among the training positives, no re-weighting of negatives towards the real lenses' deflectors, checkpoint selection on simulated validation lenses only, and calibration without real lenses. Two seeds (1234 and 7) were trained with the 40-epoch recipe of release v2.1; both runs stopped after 35 epochs and are used as they stand. They are compared with v2.1, the three-member 40-epoch model trained with real lenses, and not with v2.3, so that the real lenses are the main difference (besides ensemble size and the five missing epochs) (Table~\ref{tab:v2sim}). Everything is scored on the same test stamps.
+
+\begin{table}[t]
+\caption{Simulation-only v2 against model~\mS\ and the 40-epoch v2 trained with real lenses, on the same test stamps with $D_4$ averaging. AUC against deflector-matched galaxies with 68\% bootstrap intervals; completeness at the threshold that flags 1 per cent of plain test galaxies.}\label{tab:v2sim}
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Matched AUC}} & \multicolumn{3}{c}{\textbf{Compl. @1\%}}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Lens sample} & \mS & sim-only v2 & v2, 40 ep. & \mS & sim-only & v2, 40 ep.\\
+\midrule
+Huang et al. (2021), 407 & $0.500^{+0.024}_{-0.023}$ & $0.675^{+0.020}_{-0.022}$ & $0.898\pm0.012$ & 2.5\% & 15.0\% & 58.5\%\\
+CASTLES quasars, 12 & $0.486^{+0.084}_{-0.088}$ & $0.831\pm0.075$ & $0.837^{+0.066}_{-0.069}$ & 0.0\% & 50.0\% & 50.0\%\\
+SLACS grade A, 68 & $0.442^{+0.036}_{-0.031}$ & $0.708^{+0.036}_{-0.030}$ & $0.724^{+0.033}_{-0.030}$ & 0.0\% & 2.9\% & 2.9\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With realistic simulations and ordinary galaxies among the negatives, a network that has never seen a real lens finds them. The simulation-only model ranks the Huang lenses with matched AUC 0.675, against 0.500 for model~\mS, and recovers 15 per cent of them at the plain-galaxy 1 per cent threshold, against 2.5 per cent; on every sample it is above model~\mS\ with intervals that do not overlap. On the lensed quasars (0.831) and on SLACS (0.708) it is within the interval of the model trained with real lenses. The real training lenses make their difference on the Huang sample, which is the one whose selection is closest to theirs: both were found by CNN searches of DECam imaging, so part of that gain may be learning the selection of those searches rather than lens finding in general. Training on real lenses also lowers the over-scoring of compact neighbours: the simulation-only model flags 15.9 per cent of point sources and 9.8 per cent of unlensed companions at the plain 1 per cent threshold, against 9.1 and 7.0 per cent for the 40-epoch model with real lenses.
+
+Checkpoint selection is the weak point of training on simulations alone. The matched AUC on real validation lenses, logged during training but never used, peaked at epoch 19 (0.824 and 0.830 for the two seeds) and had fallen to 0.80 and 0.79 by the selected epoch, while the simulated selection score was still rising. Once the simulations are learned, further progress on them no longer tracks progress on real lenses, and a simulation-only search has no data from which to see this.
+
+\subsection{Blind search}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.90\textwidth]{figs/v2_search.png}
+\caption{The twelve highest-ranked of the 227 held-out SDSS galaxies under GLASS~v2. The first eleven exceed the candidate threshold and none the high-confidence threshold. None has been graded; most show a compact neighbour or blended blob beside the galaxy, configurations that v2 is known to over-score}\label{fig:v2search}
+\end{figure}
+
+Applied to the 227 held-out galaxies of Section~\ref{sec:cat}, v2 places 11 above the candidate threshold and none above the high-confidence threshold (Fig.~\ref{fig:v2search}). The candidate threshold flags 4.9 per cent of plain test galaxies, so about 11 of 227 are expected by chance and the result is consistent with a sample containing no lens. The artefact flag built into the v2 pipeline marks SLACS~J0808+4706, the bleed-trail contaminant of Section~\ref{sec:fp}.

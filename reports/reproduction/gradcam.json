@@ -1,0 +1,92 @@
+{
+ "published_panels": [
+  {
+   "row": "Correct lens",
+   "col": 0,
+   "stamp": "data/simulated/gal_02111_sim2.npy",
+   "label": "simulated lens",
+   "image_corr": 0.995,
+   "score_no_tta": 0.984,
+   "theta_e": 1.3442,
+   "map_corr": 0.998,
+   "origin_lower": true
+  },
+  {
+   "row": "Correct lens",
+   "col": 1,
+   "stamp": "data/cutouts/huang/H21_031.7778-27.4457.npy",
+   "label": "Huang+21 DESI-031.7778-27.4457",
+   "image_corr": 0.979,
+   "score_no_tta": 0.994,
+   "theta_e": null,
+   "map_corr": 0.999,
+   "origin_lower": true
+  },
+  {
+   "row": "Correct non-lens",
+   "col": 0,
+   "stamp": "data/simulated/gal_04340_companion.npy",
+   "label": "companion negative",
+   "image_corr": 0.985,
+   "score_no_tta": 0.026,
+   "theta_e": null,
+   "map_corr": 0.999,
+   "origin_lower": true
+  },
+  {
+   "row": "Correct non-lens",
+   "col": 1,
+   "stamp": "data/simulated/gal_02111_companion.npy",
+   "label": "companion negative",
+   "image_corr": 0.993,
+   "score_no_tta": 0.04,
+   "theta_e": null,
+   "map_corr": 0.999,
+   "origin_lower": true
+  },
+  {
+   "row": "False positive",
+   "col": 0,
+   "stamp": "data/simulated/gal_05590_companion.npy",
+   "label": "companion negative",
+   "image_corr": 0.994,
+   "score_no_tta": 0.748,
+   "theta_e": null,
+   "map_corr": 0.999,
+   "origin_lower": true
+  },
+  {
+   "row": "False positive",
+   "col": 1,
+   "stamp": "data/cutouts/slacs/X_J2225+1259.npy",
+   "label": "SLACS grade X J2225+1259",
+   "image_corr": 0.978,
+   "score_no_tta": 0.667,
+   "theta_e": null,
+   "map_corr": 0.999,
+   "origin_lower": true
+  },
+  {
+   "row": "False negative",
+   "col": 0,
+   "stamp": "data/simulated/gal_01246_sim2.npy",
+   "label": "simulated lens",
+   "image_corr": 0.993,
+   "score_no_tta": 0.206,
+   "theta_e": 1.1828,
+   "map_corr": 0.998,
+   "origin_lower": true
+  },
+  {
+   "row": "False negative",
+   "col": 1,
+   "stamp": "data/cutouts/slacs/A_J0946+1006.npy",
+   "label": "SLACS grade A J0946+1006",
+   "image_corr": 0.977,
+   "score_no_tta": 0.216,
+   "theta_e": null,
+   "map_corr": 0.994,
+   "origin_lower": true
+  }
+ ]
+}

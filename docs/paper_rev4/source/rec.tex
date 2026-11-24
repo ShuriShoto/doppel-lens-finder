@@ -1,0 +1,77 @@
+\clearpage
+\section*{Revision record (remove before submission)}
+\small
+A red marker \textcolor{red!75!black}{\textsf{\scriptsize[P$n$]}} in the text points to an open item at the end of this record.
+
+\subsection*{Revision 4}
+Every quantitative claim of revision 3 was checked against the repository: against its stored results, by recomputation from the shipped checkpoints, and by re-running \texttt{analysis.py} (report: \texttt{docs/paper\_rev3/VERIFICATION\_v3.md}). The model-\mS\ and v2 numbers that the repository can produce were correct apart from the errors below. The catalogue run, all nine invariance probes and the calibration figures of model~\mS\ were then reproduced from the repository (60 of 60 printed or plotted values agree; \texttt{docs/paper\_rev4/scripts/reproduce\_model\_s.py}). The ablation runs, saliency maps and GPU timings have no code or run records in the repository (P16). The v2 model was retrained; nothing else was.
+
+\para{Changes that alter what the paper claims (both authors to approve).}
+\begin{enumerate}[label=R\arabic*.,leftmargin=2.4em,itemsep=2pt]
+\item \textbf{GLASS~v2 numbers now describe release v2.3} (Section~\ref{sec:v2}, abstract, discussion, conclusions, Tables~\ref{tab:v2head} and \ref{tab:v2thr}, Figs~\ref{fig:v2neg}--\ref{fig:v2search}). Revision 3 reported v2.1 (three members trained for 40 epochs). 63 of the 117 checked values change, and four statements change with them: (a) on lensed quasars v2 is no longer level with simple features but below them, a cost of suppressing point sources; (b) the leading false positive is now the procedural spiral, not the compact neighbour; (c) SLACS completeness rises from 2.9 to 10.3 per cent, still far below the imaging-selected lenses; (d) v2 no longer does worse than model~\mS\ on the Huang lenses against the negatives of Section~\ref{sec:proto}. The releases, the rule for choosing between them and the reuse of the test stamps are stated in Section~\ref{sec:v2}.
+\item \textbf{A simulation-only v2 is added} (Section~\ref{sec:v2sim}, Table~\ref{tab:v2sim}). It answers the paper's original question with the corrected simulations: trained without any real lens, it ranks the Huang lenses with matched AUC 0.675 (model~\mS: 0.500) and is level with the model trained on real lenses for quasars and SLACS. Future work and limitations are revised to match.
+\item \textbf{The RMS amplification is 2.52, not 2.47} (Sections~2.3 and 6.4). 2.47 is the least-squares slope through the origin, which for $\Delta M/M=2\epsilon+\epsilon^2$ equals $2+\sum\epsilon^3/\sum\epsilon^2$ and exceeds 2 because of the positive tail; the RMS ratio is $0.4132/0.1638=2.52$ against 2.02 predicted. The conclusion (a heavy positive tail) is unchanged.
+\end{enumerate}
+
+\para{Corrections.}
+\begin{enumerate}[label=R\arabic*.,leftmargin=2.4em,itemsep=2pt,start=4]
+\item Network radii on SLACS: RMSE 0.33\as, not 0.36\as\ (\texttt{reports/literature\_verification.json}); converting the semi-minor output to the published convention gives $r=0.13$ and RMSE 0.52\as.
+\item Parents: 1,600 of the 6,000 catalogue galaxies were sampled and downloaded and 1,501 passed the gates (94 per cent); 250 further galaxies were downloaded for the search set and 227 passed.
+\item SLACS radii: 63 of the 70 grade-A systems have published SIE radii, and 62 of the 68 in the test set.
+\item Table~\ref{tab:settings}: the regression checkpoint used a 70-epoch budget with patience 18, seed 1234.
+\item The no-TTA 1 per cent threshold is 0.792 (0.79173), not 0.791, in four places.
+\item GLASS~v2 has seven procedural look-alikes, not six.
+\item Deflector brightness against score: $|\rho|\le0.11$, not significant ($p\approx0.1$).
+\item Fig.~\ref{fig:rec} caption: the left panel plots the RMS, which includes the bias.
+\item Sections~3.4 and 4.1 now say which code stores and checks the preprocessing: GLASS~v2 stores every constant and refuses a mismatch; the model-\mS\ code checks only the image size and hard-codes the stretch floor.
+\item Fig.~\ref{fig:roc} regenerated with correct panel titles (``vs the 226 test negatives''); its AUCs reproduce exactly (0.9510, 0.7399, 0.5636). Script: \texttt{docs/paper\_rev4/scripts/fig5\_roc.py}.
+\item Blind search with model~\mS: the top score is 0.719 without TTA (0.722 with $D_4$); SLACS~J2225+1259 was a training negative.
+\item Data availability now gives the repository URL and is narrowed to what the repository contains.
+\item \textbf{Model \mG\ re-run and evaluated against ordinary galaxies} (Sections~\ref{sec:real} and \ref{sec:abl}, abstract, conclusions). The baseline and \mG\ were retrained from the repository, changing only the floor. The simulated result reproduces ($0.943\to0.988$ against the published $0.945\to0.989$). Against deflector-matched plain galaxies, \mG\ ranks the Huang lenses with AUC $0.662\pm0.049$ (model~\mS: 0.500). This answers a question revision~3 left open, and it changes the claim: the floor correction improves real-lens ranking against ordinary galaxies, not only against synthetic companions. The real-sample AUCs of the re-run differ from the per-run values of Table~\ref{tab:runs} by up to 0.18.
+\item The definition of \mG\ in Section~\ref{sec:opt} contradicted Table~\ref{tab:abl} (``identical except for the floor'' against ``A + floor''). It now follows the table.
+\item The catalogue subset (the first 120 rows of the Huang cutout index) and the probe definitions (colour factors 1.3 and 0.7, shifts along both axes) were unstated; they were recovered by reproducing the results and are now given in Section~\ref{sec:learned} and beside Table~\ref{tab:cat}.
+\item Two statements about software that is not in the repository are removed: a web application, and occlusion mapping in the inference interface.
+\item \textbf{The Grad-CAM figure is reproduced} from the shipped checkpoint (\texttt{gradcam\_model\_s.py}); all eight stamps were identified and every map agrees with the draft's (correlation $\ge0.994$). The maps come from the fourth residual block before its pooling, not the ``third residual stage'' the text said.
+\item \textbf{Processing rates re-measured} on an RTX 4060 (Table~\ref{tab:thru}): the draft's RTX 4050 timings and its application job have no record. The five-crop mode, which the model-\mS\ code lacks, uses GLASS~v2's definition.
+\item A row of Huang et al. lenses is added to Fig.~\ref{fig:stamps}, chosen by the rule used for SLACS (\texttt{fig\_stamps.py}).
+\item The 10 per cent SLACS offset is analysed (text beside Fig.~\ref{fig:slacs}): not cosmology, convention or noise; the aperture correction removes 1.5 points. The published mass of J0037$-$0942 (Auger et al., 2009) is quoted; the pipeline reproduces it to 0.3 per cent in the same cosmology.
+\item \textbf{Model-\mG\ values in the text and Table~\ref{tab:head} now come from the re-run}, which is reproducible; the original runs stay beside it in Tables~\ref{tab:ablres} and \ref{tab:runs}. The dashes of Table~\ref{tab:head} are filled, and \mG's regression analysis is added (Section~\ref{sec:abl}).
+\item The test-above-validation AUC of model~\mS\ and the baseline that does not reproduce it are explained by split size and run-to-run variation (Sections~\ref{sec:simres}, \ref{sec:abl}).
+\item Acknowledgements and references completed (SDSS, VizieR, Galaxy Zoo DECaLS, software); the two standard survey texts are marked for pasting.
+\end{enumerate}
+
+\subsection*{Revision 3}
+This revision was made from the v2 PDF and the project repository. No model was retrained. New numbers come from three places, and each is traceable: the repository's generated v2 evaluation (\texttt{docs/GLASS\_V2.md}, \texttt{reports/glass/evaluation.json}); the saved per-lens predictions of model~\mS\ (\texttt{reports/theta\_predictions.csv}, \texttt{mass\_predictions.csv}), from which Fig.~\ref{fig:calib} and Fig.~\ref{fig:shrink} were computed for this revision; and arithmetic on numbers already in the v2 PDF. Model-\mG\ entries are carried over unchanged, because the ablation run records are not in the repository folder.
+
+\para{Changes that alter what the paper claims.}
+\begin{enumerate}[label=C\arabic*.,leftmargin=2.4em,itemsep=2pt]
+\item \textbf{The headline real-lens result is withdrawn for model~\mS.} Its AUC of 0.740 on the Huang lenses is against companion-injected negatives. Against plain test galaxies it is 0.518, and against deflector-matched galaxies 0.500; a deflector-only model scores 0.900 on the original negatives. The abstract, Sections 5, 6.2, 10 and the conclusions now say so.
+\item \textbf{GLASS~v2 is added as a new Section 8}, with three tables and four figures from the repository. The v2 PDF did not mention it. It is presented as a separate model because it is trained partly on real lenses. Sections after it are renumbered.
+\item \textbf{The simulations of model~\mS\ are stated to be unrealistic} (Sections 3.3, 7.1, 8.1): arcs 1.2 mag too blue in $g-r$ and four times too prominent; parents 70 per cent at RA 0--$30^\circ$.
+\item \textbf{The Einstein-radius convention is corrected} (Section 2.1--2.2). The simulator's label is the semi-minor axis of the critical curve, and equations (3)--(4) are now those in \texttt{lens\_simulation.py}; the v2 PDF's equations carried an extra $\sqrt q$ and described the label as intermediate-axis.
+\item \textbf{The ellipticity bias is re-explained and fitted} (Sections 2.2, 6.4). A convention mismatch cannot bias simulated test lenses. A shrinkage model, equation (7), fits the per-lens residuals with $\lambda=0.52\pm0.06$ and predicts the observed sign change.
+\item \textbf{Completeness definitions are separated} (Section 5); the simulated completeness of model~\mS\ at the validation-fixed threshold is 0.644, not the ROC-read 0.69 the v2 abstract quoted.
+\end{enumerate}
+
+\para{Other changes.}
+\begin{enumerate}[label=C\arabic*.,leftmargin=2.4em,itemsep=2pt,start=7]
+\item Retention test run and passed (0.123, 0.155, 0.186, 0.226\as\ at 25, 50, 80, 100 per cent retained); Q--Q plot of mass residuals added; Fig.~\ref{fig:calib} regenerated from the saved predictions, so its annotations now agree with the text.
+\item Controlled comparison used throughout: $0.945\to0.989$ (baseline to \mG), not $0.951\to0.989$.
+\item \mG's detection-selected checkpoints (0.16--0.17\as) beat \mS's regression checkpoint (0.226\as); stated in Sections 4.4 and 6.3.
+\item The legacy stretch floor is explained more fully: it also compressed a $10\sigma$ feature to 0.005--0.05 of the input range.
+\item Corrected: the factor between conventions at $q=0.40$ (1.58, not ``about a quarter''); a $\tE=1.2$\as\ ring has a radius, not a diameter, of one FWHM; SLACS radii are not ``almost entirely'' below 1.3\as; the receptive field after stage 1 is 7 pixels; \mG's purity at its realised operating point is about 3 per cent; the 300~MB figure states what it counts; lens-rate wording is consistent.
+\item Citations: the Pan-STARRS search is Ca\~nameras et al. (2020, HOLISMOKES II; 330 new high-quality candidates); the v2 PDF cited the HSC paper. The reason for using Legacy Surveys pixels is depth and sampling, not seeing.
+\item Contaminant rates that Section 7.4 could only discuss are now measured (Fig.~\ref{fig:v2fp}); the invariance-probe chain is closed by the v2 result; the catalogue run is no longer called held out; Fig.~\ref{fig:slacs}a is described as agreement to 10 per cent with an unexplained offset.
+\item Discussion, limitations, future work and conclusions rewritten around the three-model sequence. Author names expanded from the earlier report.
+\end{enumerate}
+
+\subsection*{Open items}
+\para{Closed in revision 4.} P1, P2, P4 (R24), P5, P6 (the two missing stamps are named), P7 (R25), P8, P9, P12 (R21, R22; download rate stated), P13 (R23); P3, P10 and P16 in part.
+\begin{enumerate}[label=P\arabic*.,leftmargin=2.4em,itemsep=2pt,start=3]
+\item \hypertarget{P3}{}Original ablation runs: their Sim.\ TPR@1\% definition is not recorded. Keep both blocks of Table~\ref{tab:ablres}, or drop the original block if its records cannot be found.
+\item[P10.] \hypertarget{P10}{}The C2 seed-1234 regression divergence exists only in the original records and cannot be investigated without them.
+\item[P14.] \hypertarget{P14}{}Grade the top candidates of a real search independently and report agreement. Nothing in the paper can be called a candidate until this is done.
+\item[P15.] \hypertarget{P15}{}Authors (confirmed: the two named): add affiliations; confirm the title (the paper reports no new candidates); paste the two standard survey acknowledgements where marked; choose a licence for the repository.
+\item[P16.] \hypertarget{P16}{}Ablation runs A--C2 have no code or records in the repository. Find their records, re-run them, or remove them; the baseline and \mG\ rows stand on the re-run.
+\item[P17.] \hypertarget{P17}{}Cosmology: the paper uses Planck18 (J0037$-$0942: $3.04\times10^{11}\,\Msun$); the working copy of \texttt{src/analysis/cosmology.py} uses $H_0=70$, $\Omega_m=0.3$, which reproduces the SLACS literature value ($2.94$ against $2.95\times10^{11}\,\Msun$). The released code and the paper must state the same one.
+\end{enumerate}

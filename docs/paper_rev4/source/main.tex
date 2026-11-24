@@ -1,0 +1,48 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{txfonts}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,array,enumitem,xcolor,caption,titlesec,microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.0ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.5ex}{0.5ex}
+\setlength{\parskip}{0pt}\setlength{\parindent}{1.2em}
+\setlist{nosep,leftmargin=1.6em}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.8}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\newcommand{\as}{$^{\prime\prime}$}
+\newcommand{\tE}{\theta_{\rm E}}
+\newcommand{\mS}{\textsf{S}}
+\newcommand{\mG}{\textsf{G}}
+\newcommand{\Msun}{M_\odot}
+\DeclareRobustCommand{\pend}[1]{\textsuperscript{\hyperlink{P#1}{\textcolor{red!75!black}{\textsf{\scriptsize[P#1]}}}}}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Automated Identification of Strong Gravitational Lens Candidates among SDSS Galaxies Using Deep Learning\par}
+\medskip
+{\large GLASS: a compact residual network for lens finding and Einstein-radius estimation in DESI Legacy Surveys imaging\par}
+\medskip
+{\large Vihaan Kshirsagar and Manan Mathur Chakravarty\pend{15}\par}
+\smallskip
+November 2026 \quad$\cdot$\quad Revision 4 (see the revision record on the last pages)
+\end{center}
+
+\begin{abstract}
+\noindent Strong gravitational lenses are rare, roughly one galaxy in $10^4$ in wide imaging surveys, so a useful automated search must rank candidates at a controlled false-positive rate rather than maximise accuracy. We present GLASS, a residual convolutional network that scores $64\times64$-pixel $g,r,z$ cutouts of SDSS-selected massive galaxies from the DESI Legacy Imaging Surveys and returns a model-estimated lens probability with an Einstein radius and its uncertainty, and we report three models. The first (493,667 parameters) is trained only on simulations, lenses ray-traced through isothermal ellipsoids and injected into real galaxy images, each paired with the same galaxy carrying an unlensed companion. It reaches a ROC AUC of 0.951 on simulated test lenses and 0.740 on 407 imaging-selected Legacy Surveys lenses when ranked against its own companion-injected negatives. Ranked against real galaxies whose deflectors match the lens sample, the same model scores 0.50: its apparent success came from the host-galaxy population and from synthetic companions bluer than any real galaxy, and its simulated arcs were 1.2 magnitudes too blue and four times too prominent. A perturbation probe traced a further sensitivity to flux and colour to a unit-conversion defect in the input normalisation; an ablation that corrects it raises simulated AUC from 0.945 to $0.989\pm0.001$, and the deflector-matched AUC on the imaging-selected lenses from 0.50 to 0.66. The third model, GLASS~v2, removes that defect, matches simulated arcs to measured colours and brightness, adds ordinary galaxies and real and procedural look-alikes as negatives and lower-grade catalogue lenses as positives, and averages three seeds. Against deflector-matched real galaxies it reaches AUC 0.922 on the imaging-selected lenses, 0.750 on 68 spectroscopically selected SLACS lenses and 0.781 on 12 lensed quasars, where it is no better than simple hand-crafted features, and recovers 69.5, 10.3 and 50 per cent of them at a 1 per cent false-positive rate. An earlier version of the same pipeline trained with no real lens at all reaches 0.675, 0.708 and 0.831 on these samples, so realistic simulations alone do find real lenses. The low SLACS completeness is consistent with a resolution limit: below an Einstein radius of about 1.3\as\ lensed light lies within one seeing disc of the deflector. The main remaining false positives are spiral-arm look-alikes, of which v2 flags 6 per cent, and compact neighbours, of which it flags 3--4 per cent. Einstein radii are recovered on resolved simulated systems (RMS 0.23\as\ for the first model) and not on SLACS images, and the mass axis ratio is not measurable at this resolution. No new candidate is reported. The principal result is methodological: a real-lens AUC is only as meaningful as its negatives, and should be quoted against ordinary galaxies with a deflector-only baseline beside it.
+\end{abstract}
+
+\input{s1}
+\input{s2}
+\input{s3}
+\input{s4}
+\input{s5b}
+\input{back}
+\input{rec}
+\end{document}

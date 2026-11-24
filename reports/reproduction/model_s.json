@@ -1,0 +1,429 @@
+{
+ "n_huang": 120,
+ "n_slacs_a": 68,
+ "n_slacs_x": 42,
+ "n_agree": 60,
+ "n_checks": 60,
+ "checks": [
+  {
+   "group": "catalogue",
+   "quantity": "Huang median score",
+   "paper": 0.24,
+   "here": 0.23822207748889923,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "SLACS A median score",
+   "paper": 0.17,
+   "here": 0.16528423130512238,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "SLACS X median score",
+   "paper": 0.16,
+   "here": 0.1595933735370636,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "Huang above candidate threshold",
+   "paper": 8,
+   "here": 8.0,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "SLACS A above candidate threshold",
+   "paper": 2,
+   "here": 2.0,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "SLACS X above candidate threshold",
+   "paper": 1,
+   "here": 1.0,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "031.7778-27.4457 score",
+   "paper": 0.995,
+   "here": 0.9947386980056763,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "031.7778-27.4457 theta_E",
+   "paper": 2.93,
+   "here": 2.933169364929199,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "031.7778-27.4457 theta_E error",
+   "paper": 0.36,
+   "here": 0.36145779490470886,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "151.1424+41.2121 score",
+   "paper": 0.7,
+   "here": 0.699926495552063,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "151.1424+41.2121 theta_E",
+   "paper": 2.37,
+   "here": 2.373042583465576,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "151.1424+41.2121 theta_E error",
+   "paper": 0.49,
+   "here": 0.4874473810195923,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "J2225+1259 score",
+   "paper": 0.686,
+   "here": 0.6861357688903809,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "J2225+1259 theta_E",
+   "paper": 2.06,
+   "here": 2.0586495399475098,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "J2225+1259 theta_E error",
+   "paper": 0.4,
+   "here": 0.3970789909362793,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "073.5286-10.2227 score",
+   "paper": 0.685,
+   "here": 0.6849514245986938,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "073.5286-10.2227 theta_E",
+   "paper": 2.14,
+   "here": 2.1445693969726562,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "073.5286-10.2227 theta_E error",
+   "paper": 0.45,
+   "here": 0.45033103227615356,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "043.6660-04.3071 score",
+   "paper": 0.681,
+   "here": 0.6812653541564941,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "043.6660-04.3071 theta_E",
+   "paper": 2.09,
+   "here": 2.0928690433502197,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "043.6660-04.3071 theta_E error",
+   "paper": 0.37,
+   "here": 0.37148818373680115,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "055.7976-28.4777 score",
+   "paper": 0.678,
+   "here": 0.6775640845298767,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "055.7976-28.4777 theta_E",
+   "paper": 1.69,
+   "here": 1.6932166814804077,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "055.7976-28.4777 theta_E error",
+   "paper": 0.34,
+   "here": 0.3380284905433655,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "032.4765-35.7990 score",
+   "paper": 0.649,
+   "here": 0.6486114859580994,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "032.4765-35.7990 theta_E",
+   "paper": 1.94,
+   "here": 1.9414916038513184,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "032.4765-35.7990 theta_E error",
+   "paper": 0.42,
+   "here": 0.41956010460853577,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "J0808+4706 score",
+   "paper": 0.626,
+   "here": 0.6262479424476624,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "J0808+4706 theta_E",
+   "paper": 1.68,
+   "here": 1.683262586593628,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "J0808+4706 theta_E error",
+   "paper": 0.14,
+   "here": 0.14001330733299255,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "J0955+0101 score",
+   "paper": 0.613,
+   "here": 0.6132990717887878,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "J0955+0101 theta_E",
+   "paper": 1.72,
+   "here": 1.7195026874542236,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "J0955+0101 theta_E error",
+   "paper": 0.3,
+   "here": 0.2999308407306671,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "025.9952+12.9370 score",
+   "paper": 0.577,
+   "here": 0.5772694945335388,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "025.9952+12.9370 theta_E",
+   "paper": 2.03,
+   "here": 2.0284838676452637,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "025.9952+12.9370 theta_E error",
+   "paper": 0.41,
+   "here": 0.40603214502334595,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "060.9953-26.0348 score",
+   "paper": 0.577,
+   "here": 0.577276349067688,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "060.9953-26.0348 theta_E",
+   "paper": 1.79,
+   "here": 1.7934987545013428,
+   "agrees": true
+  },
+  {
+   "group": "catalogue",
+   "quantity": "060.9953-26.0348 theta_E error",
+   "paper": 0.38,
+   "here": 0.37595608830451965,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "unperturbed AUC",
+   "paper": 0.951,
+   "here": 0.9510147764501176,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "brightness x0.5: change in AUC",
+   "paper": -0.018,
+   "here": -0.01823606976333214,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "brightness x0.5: mean |change in score|",
+   "paper": 0.098,
+   "here": 0.09831754863262177,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "brightness x2: change in AUC",
+   "paper": -0.016,
+   "here": -0.01578918749915026,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "brightness x2: mean |change in score|",
+   "paper": 0.101,
+   "here": 0.1012277826666832,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "redden colours: change in AUC",
+   "paper": -0.073,
+   "here": -0.07301224800511119,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "redden colours: mean |change in score|",
+   "paper": 0.161,
+   "here": 0.1612568348646164,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "bluen colours: change in AUC",
+   "paper": -0.033,
+   "here": -0.03322322363144514,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "bluen colours: mean |change in score|",
+   "paper": 0.122,
+   "here": 0.12228237092494965,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "noise +0.5 sigma: change in AUC",
+   "paper": 0.0,
+   "here": 6.117205660460812e-05,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "noise +0.5 sigma: mean |change in score|",
+   "paper": 0.003,
+   "here": 0.003030814230442047,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "noise +1 sigma: change in AUC",
+   "paper": 0.0,
+   "here": -0.00014953169392217802,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "noise +1 sigma: mean |change in score|",
+   "paper": 0.008,
+   "here": 0.00756287993863225,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "sky pedestal +2 sigma: change in AUC",
+   "paper": 0.0,
+   "here": 0.0,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "sky pedestal +2 sigma: mean |change in score|",
+   "paper": 0.0,
+   "here": 4.894487659612423e-08,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "shift 3 px: change in AUC",
+   "paper": -0.002,
+   "here": -0.0017943803270664693,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "shift 3 px: mean |change in score|",
+   "paper": 0.03,
+   "here": 0.029539966955780983,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "shift 6 px: change in AUC",
+   "paper": -0.002,
+   "here": -0.0018215679077796532,
+   "agrees": true
+  },
+  {
+   "group": "probes",
+   "quantity": "shift 6 px: mean |change in score|",
+   "paper": 0.043,
+   "here": 0.043382678180933,
+   "agrees": true
+  },
+  {
+   "group": "calibration",
+   "quantity": "expected calibration error",
+   "paper": 0.12,
+   "here": 0.11969964831489793,
+   "agrees": true
+  },
+  {
+   "group": "calibration",
+   "quantity": "lens fraction in the 0.3-0.4 bin",
+   "paper": 0.57,
+   "here": 0.5681818181818182,
+   "agrees": true
+  }
+ ]
+}

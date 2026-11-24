@@ -186,7 +186,7 @@ touches.
 |---|---|
 | Systems with both measurements | 58 |
 | Correlation | +0.676 |
-| Median θ_E / θ_SIS | **1.105** (+0.041 −0.023) |
+| Median θ_E / θ_SIS | **1.102** (+0.041 −0.023) |
 | Fractional scatter | 20.6 % |
 
 A 10.5 % offset, consistent with the ≈10 % agreement SLACS themselves report.

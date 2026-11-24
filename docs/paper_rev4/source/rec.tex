@@ -34,10 +34,11 @@ Every quantitative claim of revision 3 was checked against the repository: again
 \item \textbf{The Grad-CAM figure is reproduced} from the shipped checkpoint (\texttt{gradcam\_model\_s.py}); all eight stamps were identified and every map agrees with the draft's (correlation $\ge0.994$). The maps come from the fourth residual block before its pooling, not the ``third residual stage'' the text said.
 \item \textbf{Processing rates re-measured} on an RTX 4060 (Table~\ref{tab:thru}): the draft's RTX 4050 timings and its application job have no record. The five-crop mode, which the model-\mS\ code lacks, uses GLASS~v2's definition.
 \item A row of Huang et al. lenses is added to Fig.~\ref{fig:stamps}, chosen by the rule used for SLACS (\texttt{fig\_stamps.py}).
-\item The 10 per cent SLACS offset is analysed (text beside Fig.~\ref{fig:slacs}): not cosmology, convention or noise; the aperture correction removes 1.5 points. The published mass of J0037$-$0942 (Auger et al., 2009) is quoted; the pipeline reproduces it to 0.3 per cent in the same cosmology.
+\item The 10 per cent SLACS offset is analysed (text beside Fig.~\ref{fig:slacs}): not cosmology, convention or noise; the aperture correction removes 1.7 points. The published mass of J0037$-$0942 (Auger et al., 2009) is quoted; the pipeline reproduces it to 0.3 per cent in the same cosmology.
 \item \textbf{Model-\mG\ values in the text and Table~\ref{tab:head} now come from the re-run}, which is reproducible; the original runs stay beside it in Tables~\ref{tab:ablres} and \ref{tab:runs}. The dashes of Table~\ref{tab:head} are filled, and \mG's regression analysis is added (Section~\ref{sec:abl}).
 \item The test-above-validation AUC of model~\mS\ and the baseline that does not reproduce it are explained by split size and run-to-run variation (Sections~\ref{sec:simres}, \ref{sec:abl}).
 \item Acknowledgements and references completed (SDSS, VizieR, Galaxy Zoo DECaLS, software); the two standard survey texts are marked for pasting.
+\item \textbf{Cosmology} (authors' decision): flat $\Lambda$CDM with $H_0=70$, $\Omega_m=0.3$ replaces Planck18 throughout, matching the SLACS papers, the Physics IA and the released code. Only absolute masses change: J0037$-$0942 is $2.94$ (was 3.04) $\times10^{11}\,\Msun$, against the published 2.95. The SLACS median ratio becomes 1.102 (was 1.105).
 \end{enumerate}
 
 \subsection*{Revision 3}
@@ -66,12 +67,11 @@ This revision was made from the v2 PDF and the project repository. No model was 
 \end{enumerate}
 
 \subsection*{Open items}
-\para{Closed in revision 4.} P1, P2, P4 (R24), P5, P6 (the two missing stamps are named), P7 (R25), P8, P9, P12 (R21, R22; download rate stated), P13 (R23); P3, P10 and P16 in part.
+\para{Closed in revision 4.} P1, P2, P4 (R24), P5, P6 (the two missing stamps are named), P7 (R25), P8, P9, P12 (R21, R22; download rate stated), P13 (R23), P17 (R27); P3, P10 and P16 in part.
 \begin{enumerate}[label=P\arabic*.,leftmargin=2.4em,itemsep=2pt,start=3]
 \item \hypertarget{P3}{}Original ablation runs: their Sim.\ TPR@1\% definition is not recorded. Keep both blocks of Table~\ref{tab:ablres}, or drop the original block if its records cannot be found.
 \item[P10.] \hypertarget{P10}{}The C2 seed-1234 regression divergence exists only in the original records and cannot be investigated without them.
 \item[P14.] \hypertarget{P14}{}Grade the top candidates of a real search independently and report agreement. Nothing in the paper can be called a candidate until this is done.
 \item[P15.] \hypertarget{P15}{}Authors (confirmed: the two named): add affiliations; confirm the title (the paper reports no new candidates); paste the two standard survey acknowledgements where marked; choose a licence for the repository.
 \item[P16.] \hypertarget{P16}{}Ablation runs A--C2 have no code or records in the repository. Find their records, re-run them, or remove them; the baseline and \mG\ rows stand on the re-run.
-\item[P17.] \hypertarget{P17}{}Cosmology: the paper uses Planck18 (J0037$-$0942: $3.04\times10^{11}\,\Msun$); the working copy of \texttt{src/analysis/cosmology.py} uses $H_0=70$, $\Omega_m=0.3$, which reproduces the SLACS literature value ($2.94$ against $2.95\times10^{11}\,\Msun$). The released code and the paper must state the same one.
 \end{enumerate}

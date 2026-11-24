@@ -60,16 +60,19 @@ def theta_e_from_dispersion(sigma_v, z_lens, z_source):
 
     ``sigma_v`` in km/s; returns arcsec. Uses only the distance *ratio*, so it
     is independent of H0 -- which makes it a clean test of the geometry rather
-    than of the assumed cosmology's absolute scale.
+    than of the assumed cosmology's absolute scale. Distances use the project
+    cosmology (src.analysis.cosmology: flat LCDM, H0 = 70, Omega_m = 0.30),
+    the same one the masses use.
     """
-    from astropy.cosmology import Planck18
+    from src.analysis.cosmology import _cosmo
 
+    cosmo = _cosmo()
     zl = np.atleast_1d(np.asarray(z_lens, dtype=float))
     zs = np.atleast_1d(np.asarray(z_source, dtype=float))
     sv = np.atleast_1d(np.asarray(sigma_v, dtype=float))
 
-    d_s = Planck18.angular_diameter_distance(zs)
-    d_ls = Planck18.angular_diameter_distance_z1z2(zl, zs)
+    d_s = cosmo.angular_diameter_distance(zs)
+    d_ls = cosmo.angular_diameter_distance_z1z2(zl, zs)
 
     theta_rad = 4.0 * np.pi * (sv / C_KM_S) ** 2 * (d_ls / d_s).value
     theta_arcsec = theta_rad * (180.0 * 3600.0 / np.pi)
@@ -113,7 +116,8 @@ def check_published_mass():
     print("Check 2 -- mass conversion against a published system")
     print(f"  SLACS J0037-0942 (theta_E=1.53\", z_l=0.1955, z_s=0.6322)")
     print(f"  computed M_E = {mass / 1e11:.3f} x 10^11 Msun")
-    print(f"  Bolton et al. (2008) report a lensing mass of order 3 x 10^11 Msun")
+    print(f"  Auger et al. (2009) report log10 M_Ein = 11.47 (2.95 x 10^11 Msun),")
+    print(f"  for the same flat LCDM cosmology (H0 = 70, Omega_m = 0.3)")
     print(f"  => conversion {'AGREES' if ok else 'DISAGREES'} with the literature\n")
 
     return {"system": "J0037-0942", "mass_computed": float(mass), "agrees": bool(ok)}

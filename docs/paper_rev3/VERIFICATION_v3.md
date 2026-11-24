@@ -10,6 +10,10 @@
 >   in the repository. This says nothing about whether they were run, only that they cannot
 >   currently be traced.
 >
+> **Cosmology settled, 24 Nov 2026 (error 11):** the authors chose flat ΛCDM with H0 = 70,
+> Ωm = 0.3 for the paper, the IA and the code. J0037−0942 is now 2.94 × 10¹¹ M☉ (published
+> 2.95 × 10¹¹, Auger et al. 2009, same cosmology); the SLACS median ratio is 1.102.
+>
 > **Update, 22 Nov 2026, evening:** the default is now **GLASS v2.3** and paper revision 4
 > reports it (`docs/paper_rev4/SECTION8_v2.3_CHANGES.md`). The v2.2 note below is history.
 >

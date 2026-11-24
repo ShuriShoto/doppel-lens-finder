@@ -80,7 +80,7 @@ isothermal lens θ_E = 4π(σ_v/c)²·D_ls/D_s links them.
 |---|---|
 | n | 58 systems with both measurements |
 | correlation | +0.676 |
-| median θ_E / θ_SIS | 1.105 (+0.041 −0.023) |
+| median θ_E / θ_SIS | 1.102 (+0.041 −0.023) |
 | fractional scatter | 20.6% |
 
 A 10.5% offset, consistent with the ~10% agreement SLACS themselves report.
@@ -188,7 +188,7 @@ Concrete steps:
 
 - [ ] Add `z_lens`, `z_source` to `LensParams`, sample them, record in manifest
 - [ ] New `src/analysis/cosmology.py` — angular diameter distances (use
-      `astropy.cosmology.Planck18`, already installed) and θ_E → M_E
+      flat ΛCDM, H0 = 70, Ωm = 0.3 via `astropy.cosmology` (Planck18 until 24 Nov 2026) and θ_E → M_E
 - [ ] Extend `evaluate_regression.py` to report recovered vs true mass, and
       fractional mass error binned by ellipticity
 - [ ] Verify the 2× error-amplification holds empirically — a good consistency

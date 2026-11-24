@@ -131,7 +131,7 @@ def einstein_mass(theta_e_arcsec, z_lens, z_source):
     """
     Projected mass within the Einstein radius, in solar masses.
 
-    Accepts scalars or arrays. Distances use Planck18.
+    Accepts scalars or arrays. Distances use the module cosmology (H0, OMEGA_M above).
     """
     from astropy import units as u
     from astropy.constants import c, G

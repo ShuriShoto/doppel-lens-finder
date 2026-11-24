@@ -259,7 +259,7 @@ The projected mass enclosed within the Einstein radius is
 ```
 
 with θ_E in radians and D_l, D_s, D_ls the angular diameter distances to lens,
-to source, and between them (Planck18 cosmology, via `astropy.cosmology`).
+to source, and between them (flat ΛCDM with H0 = 70 and Ωm = 0.3, via `astropy.cosmology`).
 
 **Validation.** For SLACS J0037-0942 (θ_E = 1.53″, z_l = 0.1955, z_s = 0.6322)
 this gives **M_E = 3.04 × 10¹¹ M☉**, consistent with the published lensing mass

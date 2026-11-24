@@ -1,0 +1,263 @@
+<title>GLASS Lens Grading</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a light-table console — one large stamp with its grade controls, the whole set as a contact strip below. */
+:root {
+  --bg: #eef1f4; --panel: #ffffff; --ink: #14202b; --ink2: #4b5966; --line: #d3dae1;
+  --accent: #b2342b; --accent-ink: #ffffff; --sky: #070b10;
+  --gA: #b2342b; --gB: #d97a2b; --gC: #c9a227; --gX: #6b7785; --focus: #1f6fd1;
+  --font: "Source Sans 3", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1218; --panel: #151c25; --ink: #e7edf3; --ink2: #9aa8b6; --line: #273240;
+  --accent: #e05a4f; --accent-ink: #0d1218; --sky: #000000;
+  --gA: #e05a4f; --gB: #eb9a52; --gC: #dfc04d; --gX: #8796a6; --focus: #6ea8ff; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1218; --panel: #151c25; --ink: #e7edf3; --ink2: #9aa8b6; --line: #273240;
+  --accent: #e05a4f; --accent-ink: #0d1218; --sky: #000000;
+  --gA: #e05a4f; --gB: #eb9a52; --gC: #dfc04d; --gX: #8796a6; --focus: #6ea8ff; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font); margin: 0 }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 18px }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px }
+h1 { font-size: 1.6rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance }
+.sub { color: var(--ink2); margin: 2px 0 0 }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-variant-numeric: tabular-nums }
+.pill { font: 600 0.8rem/1 var(--mono); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink2) }
+.pill.ok { color: var(--ink) } .pill.warn { border-color: var(--gB); color: var(--ink) }
+details.guide { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px }
+details.guide summary { cursor: pointer; font-weight: 600 }
+.scale { display: grid; gap: 8px; margin: 12px 0 4px; padding: 0; list-style: none }
+.scale li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 10px; align-items: start; max-width: 72ch }
+.chip { font: 700 0.95rem/1 var(--mono); width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 6px; color: #fff }
+.cA { background: var(--gA) } .cB { background: var(--gB) } .cC { background: var(--gC); color: #1b1b1b } .cX { background: var(--gX) }
+.guide p { max-width: 72ch; margin: 8px 0 0; color: var(--ink2) }
+.banner { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--gB); background: var(--panel) }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 18px; align-items: start }
+.viewer { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 10px }
+.views { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.view { display: grid; gap: 4px; min-width: 0 }
+.view img { width: 100%; aspect-ratio: 1; max-width: 100%; image-rendering: pixelated; background: var(--sky); border-radius: 6px; display: block }
+.cap { font: 500 0.75rem var(--mono); color: var(--ink2); letter-spacing: 0.03em }
+.objline { display: flex; justify-content: space-between; align-items: baseline; gap: 10px }
+.objid { font: 700 1.4rem var(--mono) }
+.scalebar { font: 500 0.75rem var(--mono); color: var(--ink2) }
+.controls { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 12px }
+.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px }
+.gbtn { font: 700 1.25rem var(--mono); padding: 14px 0; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer }
+.gbtn small { display: block; font: 600 0.7rem var(--font); color: var(--ink2); margin-top: 2px }
+.gbtn[aria-pressed="true"].A { background: var(--gA); border-color: var(--gA); color: #fff }
+.gbtn[aria-pressed="true"].B { background: var(--gB); border-color: var(--gB); color: #fff }
+.gbtn[aria-pressed="true"].C { background: var(--gC); border-color: var(--gC); color: #1b1b1b }
+.gbtn[aria-pressed="true"].X { background: var(--gX); border-color: var(--gX); color: #fff }
+.gbtn[aria-pressed="true"] small { color: inherit }
+button:focus-visible, textarea:focus-visible, .thumb:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+label { font-weight: 600; font-size: 0.9rem }
+textarea { width: 100%; min-height: 72px; font: 0.95rem/1.4 var(--font); padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); resize: vertical }
+.nav { display: flex; gap: 8px }
+.nav button, .act { flex: 1; font: 600 0.95rem var(--font); padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer }
+.act.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) }
+.keys { font: 500 0.78rem var(--mono); color: var(--ink2); margin: 0 }
+.strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px }
+.thumb { position: relative; padding: 0; border: 2px solid transparent; border-radius: 8px; background: var(--sky); cursor: pointer; overflow: hidden }
+.thumb img { width: 100%; aspect-ratio: 1; display: block; image-rendering: pixelated; opacity: 0.92 }
+.thumb.cur { border-color: var(--focus) }
+.thumb .tid { position: absolute; left: 4px; top: 3px; font: 700 0.7rem var(--mono); color: #fff; text-shadow: 0 1px 2px #000 }
+.thumb .tg { position: absolute; right: 4px; bottom: 4px; font: 700 0.75rem/1 var(--mono); padding: 4px 6px; border-radius: 4px; color: #fff }
+.foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between }
+.foot p { margin: 0; color: var(--ink2); max-width: 70ch }
+@media (max-width: 760px) { .stage { grid-template-columns: 1fr } .views { grid-template-columns: 1fr 1fr } }
+@media (prefers-reduced-motion: no-preference) { .thumb, .gbtn { transition: border-color .12s, background-color .12s } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Lens grading, round 1</h1>
+      <p class="sub">40 Legacy Surveys stamps, 25.2″ across. Grade each one on its own, without discussing it.</p>
+    </div>
+    <div class="meta">
+      <span class="pill" id="who">Loading…</span>
+      <span class="pill ok" id="progress">0 / 40 graded</span>
+      <span class="pill" id="save">Not saved yet</span>
+    </div>
+  </header>
+
+  <div class="banner" id="localNote" hidden>Your grades are saved in this browser only. When you finish, use <b>Export grades (CSV)</b> and send the file to Manan.</div>
+
+  <details class="guide" id="guide" open>
+    <summary>How to grade</summary>
+    <ul class="scale">
+      <li><span class="chip cA">A</span><span><b>Definitely a lens.</b> Clear arc, ring or multiple images whose shape and colour fit lensing by the central galaxy.</span></li>
+      <li><span class="chip cB">B</span><span><b>Probably a lens.</b> Lens-like features, but one thing is uncertain (faint, one image only, odd colour).</span></li>
+      <li><span class="chip cC">C</span><span><b>Possibly a lens.</b> Something consistent with lensing that could equally be a companion, spiral arm, tidal feature or artefact.</span></li>
+      <li><span class="chip cX">X</span><span><b>Not a lens.</b> Nothing lens-like, or clearly something else.</span></li>
+    </ul>
+    <p>Each object is shown twice: the standard stretch used in the paper, and a harder stretch that brings up faint features. North and east follow the survey images. Some stamps are there as checks, so do not expect any particular number of lenses. Grade from the image alone, and do not compare grades with your co-author until you have both finished.</p>
+  </details>
+
+  <section class="stage" aria-label="Current object">
+    <div class="viewer">
+      <div class="objline"><span class="objid" id="oid">G01</span><span class="scalebar">96 px = 25.2″ · g, r, z</span></div>
+      <div class="views">
+        <div class="view"><img id="imgStd" alt="Standard stretch"><span class="cap">Standard (28σ)</span></div>
+        <div class="view"><img id="imgFaint" alt="Faint-feature stretch"><span class="cap">Faint features (8σ)</span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="grades" role="group" aria-label="Grade">
+        <button class="gbtn A" id="gA" data-g="A" aria-pressed="false">A<small>definite</small></button>
+        <button class="gbtn B" id="gB" data-g="B" aria-pressed="false">B<small>probable</small></button>
+        <button class="gbtn C" id="gC" data-g="C" aria-pressed="false">C<small>possible</small></button>
+        <button class="gbtn X" id="gX" data-g="X" aria-pressed="false">X<small>not a lens</small></button>
+      </div>
+      <div>
+        <label for="note">Note (optional)</label>
+        <textarea id="note" placeholder="What you see, e.g. blue arc 2″ to the NE"></textarea>
+      </div>
+      <div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+      <p class="keys">Keys: A B C X to grade · ← → to move · N next ungraded</p>
+    </div>
+  </section>
+
+  <section aria-label="All objects">
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <div class="foot">
+    <p id="status">Grades save automatically as you go.</p>
+    <button class="act primary" id="export" style="flex:0 0 auto">Export grades (CSV)</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const IDS = Array.from({ length: 40 }, (_, i) => "G" + String(i + 1).padStart(2, "0"));
+  const LS = "glass-grading-round1";
+  const state = { cur: 0, grades: {}, notes: {} };
+  let db = null, ref = null, uid = null, mode = "starting", saveTimer = null, saving = false, dirty = false, loadTimer = null;
+  const $ = (id) => document.getElementById(id);
+
+  function loadLocal() { try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s) { state.grades = s.grades || {}; state.notes = s.notes || {}; } } catch (e) {} }
+  function saveLocal() { try { localStorage.setItem(LS, JSON.stringify({ grades: state.grades, notes: state.notes })); } catch (e) {} }
+
+  function setSave(text, cls) { const el = $("save"); el.textContent = text; el.className = "pill " + (cls || ""); }
+
+  function render() {
+    const id = IDS[state.cur];
+    $("oid").textContent = id;
+    $("imgStd").src = "stamps/" + id + "_std.png";
+    $("imgFaint").src = "stamps/" + id + "_faint.png";
+    for (const g of ["A", "B", "C", "X"]) $("g" + g).setAttribute("aria-pressed", String(state.grades[id] === g));
+    if (document.activeElement !== $("note")) $("note").value = state.notes[id] || "";
+    const n = IDS.filter((k) => state.grades[k]).length;
+    $("progress").textContent = n + " / 40 graded";
+    $("status").textContent = n === 40 ? "All 40 graded. Thank you. Your grades are saved; you can still change any of them."
+      : "Grades save automatically as you go. " + (40 - n) + " left.";
+    document.querySelectorAll(".thumb").forEach((t, i) => {
+      t.classList.toggle("cur", i === state.cur);
+      const g = state.grades[IDS[i]], tag = t.querySelector(".tg");
+      tag.hidden = !g; tag.textContent = g || "";
+      tag.className = "tg" + (g ? " c" + g : "");
+      t.setAttribute("aria-label", IDS[i] + (g ? ", graded " + g : ", not graded"));
+    });
+  }
+
+  function buildStrip() {
+    const strip = $("strip");
+    IDS.forEach((id, i) => {
+      const b = document.createElement("button");
+      b.className = "thumb"; b.type = "button";
+      const img = document.createElement("img"); img.src = "stamps/" + id + "_std.png"; img.alt = ""; img.loading = "lazy";
+      const t = document.createElement("span"); t.className = "tid"; t.textContent = id;
+      const g = document.createElement("span"); g.className = "tg"; g.hidden = true;
+      b.append(img, t, g);
+      b.addEventListener("click", () => { state.cur = i; render(); });
+      strip.append(b);
+    });
+  }
+
+  function schedule() {
+    saveLocal();
+    if (mode !== "db") { setSave("Saved in this browser", "warn"); return; }
+    dirty = true; setSave("Saving…");
+    clearTimeout(saveTimer); saveTimer = setTimeout(flush, 700);
+  }
+  async function flush() {
+    if (saving || !dirty || !ref) return;
+    saving = true; dirty = false;
+    try {
+      await ref.set({ grades: { ...state.grades }, notes: { ...state.notes }, updated: new Date().toISOString(), version: 1 });
+      setSave("Saved", "ok");
+    } catch (e) {
+      if (e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted")) {
+        mode = "local"; $("localNote").hidden = false; setSave("Saved in this browser", "warn");
+      } else { dirty = true; setSave("Not saved, retrying", "warn"); setTimeout(flush, 2500 + Math.random() * 1500); }
+    } finally { saving = false; if (dirty && mode === "db") { clearTimeout(saveTimer); saveTimer = setTimeout(flush, 400); } }
+  }
+
+  function grade(g) { const id = IDS[state.cur]; state.grades[id] = state.grades[id] === g ? undefined : g; if (!state.grades[id]) delete state.grades[id]; render(); schedule(); }
+  function move(d) { state.cur = (state.cur + d + IDS.length) % IDS.length; render(); }
+  function nextUngraded() { for (let k = 1; k <= IDS.length; k++) { const i = (state.cur + k) % IDS.length; if (!state.grades[IDS[i]]) { state.cur = i; break; } } render(); }
+
+  ["A", "B", "C", "X"].forEach((g) => $("g" + g).addEventListener("click", () => grade(g)));
+  $("prev").addEventListener("click", () => move(-1));
+  $("next").addEventListener("click", () => move(1));
+  let noteTimer = null;
+  $("note").addEventListener("input", () => {
+    const id = IDS[state.cur], v = $("note").value;
+    if (v) state.notes[id] = v; else delete state.notes[id];
+    clearTimeout(noteTimer); noteTimer = setTimeout(schedule, 600);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target && (e.target.tagName === "TEXTAREA" || e.ctrlKey || e.metaKey || e.altKey)) return;
+    const k = e.key.toUpperCase();
+    if (["A", "B", "C", "X"].includes(k)) { grade(k); e.preventDefault(); }
+    else if (e.key === "ArrowRight") { move(1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { move(-1); e.preventDefault(); }
+    else if (k === "N") { nextUngraded(); e.preventDefault(); }
+  });
+
+  $("export").addEventListener("click", async () => {
+    const esc = (s) => '"' + String(s || "").replace(/"/g, '""') + '"';
+    const csv = "id,grade,note\n" + IDS.map((id) => [id, state.grades[id] || "", esc(state.notes[id])].join(",")).join("\n") + "\n";
+    try {
+      const dl = await window.claude?.use?.("downloads");
+      if (!dl) throw { code: "unavailable" };
+      await dl.save({ filename: "glass-grades-round1.csv", data: csv });
+      $("status").textContent = "Exported glass-grades-round1.csv.";
+    } catch (e) {
+      if (e && e.code === "declined") return;
+      try { await navigator.clipboard.writeText(csv); $("status").textContent = "Saving files is not available here, so the CSV was copied to your clipboard. Paste it into a message to Manan."; }
+      catch (e2) { $("status").textContent = "Export is not available here. Your grades are still saved."; }
+    }
+  });
+
+  buildStrip(); loadLocal(); render();
+
+  (async () => {
+    const user = await window.claude?.use?.("user");
+    const me = user ? await user.me() : null;
+    $("who").textContent = me && me.name ? "Grading as " + me.name : "Grading";
+    db = await window.claude?.use?.("db");
+    uid = user ? await user.id() : null;
+    if (!db || !uid) { mode = "local"; $("localNote").hidden = false; setSave(Object.keys(state.grades).length ? "Saved in this browser" : "Not saved yet", "warn"); return; }
+    ref = db.doc("grades/" + uid);
+    loadTimer = setTimeout(() => setSave("Can't reach saved grades yet", "warn"), 10000);
+    let first = true;
+    ref.onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) clearTimeout(loadTimer);
+      if (first) {
+        first = false; mode = "db";
+        const d = snap.exists ? snap.data() : null;
+        if (d) { state.grades = { ...(d.grades || {}), ...state.grades }; state.notes = { ...(d.notes || {}), ...state.notes }; }
+        render(); setSave(d ? "Saved" : "Not saved yet", d ? "ok" : "");
+        if (Object.keys(state.grades).length && (!d || JSON.stringify(d.grades || {}) !== JSON.stringify(state.grades))) { dirty = true; flush(); }
+      }
+    }, (e) => { clearTimeout(loadTimer); mode = "local"; $("localNote").hidden = false; setSave("Saved in this browser", "warn"); });
+  })();
+})();
+</script>

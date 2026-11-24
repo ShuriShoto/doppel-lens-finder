@@ -75,7 +75,7 @@ Model~\mG\ is the first configuration for which transfer holds where it matters.
 \subsection{Ablation and training variability}\label{sec:abl}
 
 \begin{table}[t]
-\caption{Ablation results on the evaluation sets: mean $\pm$ SD over seeds 1234 and 7, no TTA. Upper block: the original runs of the earlier draft, whose records are not in the repository;\pend{16} the baseline's seed-1234 run predates the restored Huang set, so its Huang entry has one seed, and whether its Sim.\ TPR@1\% column is ROC-read or validation-fixed is not recorded.\pend{3} Lower block: the re-run of this revision with the repository code (floor only; ROC-read TPR; the 407 Huang lenses of this repository). Per-run values are in Appendix~\ref{app:runs}.}\label{tab:ablres}
+\caption{Ablation results on the evaluation sets: mean $\pm$ SD over seeds 1234 and 7, no TTA. Upper block: the original runs of the earlier draft, twelve runs on an RTX 4050 laptop GPU with PyTorch 2.11, on exactly this repository's dataset (manifest SHA-256 beginning \texttt{aa3390517274}); the records are not yet in the repository.\pend{16} the baseline's seed-1234 run predates the restored Huang set, so its Huang entry has one seed, and whether its Sim.\ TPR@1\% column is ROC-read or validation-fixed is not recorded.\pend{3} Lower block: the re-run of this revision with the repository code (floor only; ROC-read TPR; the 407 Huang lenses of this repository). Per-run values are in Appendix~\ref{app:runs}.}\label{tab:ablres}
 \centering\small
 \begin{tabular}{@{}lccccc@{}}
 \toprule

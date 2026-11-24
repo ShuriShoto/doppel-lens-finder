@@ -1,0 +1,35 @@
+scoring 9015 validation stamps with 3 member(s), tta=d4
+{
+ "platt": {
+  "a": 0.9386635839172179,
+  "b": 0.33091681323951805
+ },
+ "thresholds": {
+  "candidate": {
+   "fpr": 0.1,
+   "score": 0.68827223777771,
+   "resolvable": true,
+   "fpr_plain_at_threshold": 0.046357615894039736,
+   "completeness_sim": 0.5291201982651796,
+   "completeness_real": 0.8905109489051095
+  },
+  "high": {
+   "fpr": 0.01,
+   "score": 0.894661009311676,
+   "resolvable": true,
+   "fpr_plain_at_threshold": 0.003784295175023652,
+   "completeness_sim": 0.1895910780669145,
+   "completeness_real": 0.6605839416058394
+  },
+  "very_high": {
+   "fpr": 0.001,
+   "score": 0.9475967884063721,
+   "resolvable": false,
+   "fpr_plain_at_threshold": 0.0,
+   "completeness_sim": 0.0811648079306072,
+   "completeness_real": 0.45985401459854014
+  }
+ },
+ "ece_raw": 0.055033690788768276,
+ "ece_calibrated": 0.012496325536802728
+}

@@ -1,0 +1,102 @@
+{
+  "huang2021_real": {
+    "n_measured": 404,
+    "n_total": 407,
+    "detected_fraction": 0.993,
+    "g_r": {
+      "median": 1.111,
+      "p16": 0.429,
+      "p84": 1.698
+    },
+    "r_z": {
+      "median": 0.864,
+      "p16": 0.473,
+      "p84": 1.354
+    },
+    "excess_snr": {
+      "median": 51.157,
+      "p16": 22.932,
+      "p84": 120.564
+    },
+    "excess_px": {
+      "median": 77.5,
+      "p16": 27.0,
+      "p84": 145.52
+    }
+  },
+  "plain_galaxies": {
+    "n_measured": 385,
+    "n_total": 400,
+    "detected_fraction": 0.963,
+    "g_r": {
+      "median": 1.315,
+      "p16": 1.084,
+      "p84": 1.562
+    },
+    "r_z": {
+      "median": 0.76,
+      "p16": 0.602,
+      "p84": 0.941
+    },
+    "excess_snr": {
+      "median": 49.465,
+      "p16": 28.868,
+      "p84": 99.256
+    },
+    "excess_px": {
+      "median": 86.0,
+      "p16": 37.0,
+      "p84": 185.0
+    }
+  },
+  "v1_simulations": {
+    "n_measured": 398,
+    "n_total": 400,
+    "detected_fraction": 0.995,
+    "g_r": {
+      "median": -0.106,
+      "p16": -0.288,
+      "p84": 0.471
+    },
+    "r_z": {
+      "median": 0.036,
+      "p16": -0.366,
+      "p84": 0.492
+    },
+    "excess_snr": {
+      "median": 194.953,
+      "p16": 88.983,
+      "p84": 527.828
+    },
+    "excess_px": {
+      "median": 183.0,
+      "p16": 110.52,
+      "p84": 267.48
+    }
+  },
+  "v2_simulations": {
+    "n_measured": 394,
+    "n_total": 400,
+    "detected_fraction": 0.985,
+    "g_r": {
+      "median": 1.099,
+      "p16": 0.674,
+      "p84": 1.381
+    },
+    "r_z": {
+      "median": 0.775,
+      "p16": 0.555,
+      "p84": 0.963
+    },
+    "excess_snr": {
+      "median": 79.235,
+      "p16": 40.663,
+      "p84": 170.249
+    },
+    "excess_px": {
+      "median": 129.0,
+      "p16": 62.76,
+      "p84": 217.12
+    }
+  }
+}

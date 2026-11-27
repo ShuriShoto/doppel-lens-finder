@@ -1,0 +1,25 @@
+{
+  "title": "Doppel: a residual-network lens finder for DESI Legacy Surveys imaging",
+  "upload_type": "software",
+  "version": "2.3",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Chakravarthy, Manan Mathur",
+      "affiliation": "Heritage International Xperiential School, Gurugram, Haryana, India"
+    },
+    {
+      "name": "Kshirsagar, Vihaan",
+      "affiliation": "Heritage International Xperiential School, Gurugram, Haryana, India"
+    }
+  ],
+  "description": "Code, trained checkpoints and evaluation outputs for the paper 'Simulation-to-Real Transfer and Evaluation Bias in Automated Strong Gravitational Lens Identification' (title provisional). The paper uses release v2.3 (models/glass/ensemble.json). Scripts in docs/paper_rev4/scripts/ and docs/paper_rev5/scripts/ reproduce its numbers; the pre-specified protocols and the decision log are in docs/paper_rev5/.",
+  "keywords": [
+    "strong gravitational lensing",
+    "convolutional neural networks",
+    "simulation-based training",
+    "model evaluation",
+    "selection effects",
+    "DESI Legacy Imaging Surveys"
+  ]
+}

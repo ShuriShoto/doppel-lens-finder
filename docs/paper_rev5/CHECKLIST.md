@@ -95,3 +95,7 @@ HST source library, quasar specialist, survey-scale conformal FDR (D-02).
 | C-56 | Number check of the manuscript against the repository | done: 123/123 (`number_check.py`, D-32) |
 | C-57 | Citation/reference cross-check | done: 0 missing (`check_citations.py`, D-32) |
 | C-58 | Approval build and clean preview | done: `paper_rev5_draft_day5.pdf`, `paper_rev5_clean_preview.pdf` |
+| C-59 | Commit identity: history rewritten to the GitHub no-reply address; local user.email set | done (D-33) |
+| C-60 | First commit of this week's work on `paper-rev5` | done: `8d3f6a2` (D-33); not pushed |
+| C-61 | Review rounds 4–6: D2, D3, D4, D6, D7, D8, D10 | done (D-33); changes not yet committed |
+| C-62 | Release files (LICENSE, CITATION.cff, .zenodo.json) | prepared; **release and making public: authors** |

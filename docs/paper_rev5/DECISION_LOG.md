@@ -578,3 +578,71 @@ model run.
   * `paper_rev5_clean_preview.pdf`: preview without the record and markers, 26 pages. The red
     author placeholders stay until the authors fill them.
 * Guards: `tests/test_frozen.py` 3/3.
+
+### D-33 (27 Nov, 16:30–18:20): round 6 — commit identity, history rewrite, first commit, D-items
+**Decisions (Manan, this session):**
+* commit e-mail: the GitHub no-reply `309096330+ShuriShoto@users.noreply.github.com`;
+* `.claude/` left untracked and git-ignored;
+* licence MIT, with both authors as copyright holders;
+* corresponding author Manan (manan.m.chakravarthy@gmail.com);
+* the title stays provisional ([P15]).
+
+**History rewrite.**
+* **Backups:** `.git` zipped to `C:\Users\Manan Mathur.000\repo_backups\` (551 MB, testzip
+  clean), with a patch of the uncommitted tracked changes.
+* **Method:** `git filter-repo` 2.47.0 (PyPI), run with a one-line mailmap on a fresh
+  `--no-local` mirror clone outside OneDrive. It was not run in place, because it ends with a
+  hard reset that would have discarded this week's uncommitted edits.
+* **What was rewritten:** all 20 commits on `main` and `glass-v2` and all four annotated tags
+  (v2.0–v2.3), including the taggers. Every tree hash is unchanged.
+* **Brought back:** the rewritten refs were fetched into the working repository. The status of
+  all 60 changed files was unchanged.
+* **Remote:** `origin` was removed and re-added (same URL, not fetched).
+* **Clean-up:** reflogs expired and gc pruned, so `.git` went from 532 MB to 150 MB.
+* **Check:** `git log --all --format='%ae %ce' | sort -u` returns only the no-reply address. No
+  commit or tag object contains the personal address, and no tracked file ever did.
+* **Local identity:** `user.email` set locally to the no-reply; the global setting is unchanged.
+
+**First commit.**
+* `8d3f6a2` on the new branch `paper-rev5`: this week's work, 458 files, 145 MB, no file over
+  7.7 MB, text stored with LF endings.
+* The large data stays ignored. Scanned before staging: no personal address, no credentials.
+* Nothing pushed.
+
+**D-items (left uncommitted until Manan says):**
+* **D2:** a Methods subsection "Software and AI assistance" (§5.x). It names the models recorded
+  in this project's session logs: Claude Opus 5 (`claude-opus-5`), sessions from 7 to 18 August
+  2026, and Claude Opus 5.5 (`claude-opus-5-5`), November 2026. The declaration points to it.
+  The logs do not cover the October v2 releases, so the extent of earlier AI use is a [P15]
+  item.
+* **D3:** highlight 5 replaced (82 characters).
+* **D4:** `src/glass/figures.py` gains a label switch (`set_labels`) and
+  `--paper-figures <dir>`.
+  * The default labels reproduce `v2_auc.png` and `v2_fp.png` pixel for pixel.
+  * The paper now uses `figs/paper_labels/` ("Doppel (v2.3)", "model S"; "companion negatives
+    (226)").
+  * The ROC figure is also drawn, but the paper no longer includes it.
+* **D6:** "pre-registered" becomes "pre-specified" in 11 places, plus a §5 paragraph saying the
+  protocols were not deposited with a timestamping registry. **Session logs (an external
+  record, local to this machine)** show the order (IST):
+  * `PROTOCOL_controlled.md` first written at 12:13:53 on 25 Nov; the queue launched at
+    12:14:10; the first run's history file appeared at 12:16:40.
+  * `PROTOCOL_search.md` written at 12:14:32; the search was scored at about 14:13. The 24 Nov
+    runs only built targets and downloaded cutouts.
+  * `PROTOCOL_independent.md` written at 15:05; BELLS scored at 15:09.
+
+  File-system creation times are not usable: a rewrite resets them (14:46 for the controlled
+  protocol). The authors decide whether to cite the logs.
+* **D7:** Gunn+06, Eisenstein+11, Dawson+13 and Smee+13 checked on Crossref and cited for the
+  targets, BELLS and the candidates' spectra.
+* **D8:**
+  * `LICENSE` (MIT), `CITATION.cff` and `.zenodo.json`, all with the byline spelling; the name
+    split in CITATION.cff is to be confirmed;
+  * a README section on how to cite and reproduce, naming the v2.3 checkpoint;
+  * `.gitignore` confirmed for `.claude/`, `data/raw/` and the cutouts;
+  * data availability with red URL and DOI placeholders;
+  * PDF metadata (title, authors).
+* **Backlog:** `REVISION_BACKLOG.md` holds the symmetrised-stamp test (not run), the outside
+  grader, the hotspot injection, SLED, `elsarticle`, and C-20/C-21.
+* **D10:** `paper_rev5_draft_round6.pdf` (30 pages) and `paper_rev5_clean_preview.pdf`
+  (28 pages). `number_check` 123/123; `check_citations` 0 missing; `test_frozen` 3/3.

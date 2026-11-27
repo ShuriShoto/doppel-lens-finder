@@ -16,6 +16,15 @@ from src import config
 
 REPORT = os.path.join(config.REPORT_DIR, "glass")
 V2, V1, REF = "#2a78d6", "#eb6834", "#1baf7a"
+# Series labels. The default reproduces the historical figures exactly; set_labels("paper")
+# switches to the names used in the revision-5 manuscript (review round 4, item D4).
+LABELS = {"v2": "v2", "v1": "v1"}
+PAPER_LABELS = {"v2": "Doppel (v2.3)", "v1": "model S"}
+
+
+def set_labels(style="default"):
+    LABELS.clear()
+    LABELS.update(PAPER_LABELS if style == "paper" else {"v2": "v2", "v1": "v1"})
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 
 
@@ -39,7 +48,7 @@ def roc(y, s):
     return f, t
 
 
-def fig_real_roc(res, scores, tm, plt):
+def fig_real_roc(res, scores, tm, plt, out_dir=REPORT):
     plain = tm["group"].to_numpy() == "plain"
     fig, ax = plt.subplots(1, 3, figsize=(13.5, 4.3))
     for a, (k, title) in zip(ax, (("huang", "Huang+21 lenses (n=%d)"),
@@ -50,7 +59,7 @@ def fig_real_roc(res, scores, tm, plt):
             y = np.r_[np.ones(len(ps)), np.zeros(len(ns))]
             f, t = roc(y, np.r_[ps, ns])
             auc = res["real_lenses"][k][model]["plain"]["auc"]
-            a.plot(f, t, color=col, label=f"{model}  AUC {auc:.3f}")
+            a.plot(f, t, color=col, label=f"{LABELS[model]}  AUC {auc:.3f}")
         a.plot([0, 1], [0, 1], color=INK2, lw=1, ls=":")
         a.set_xscale("log")
         a.set_xlim(1e-3, 1)
@@ -61,15 +70,17 @@ def fig_real_roc(res, scores, tm, plt):
     ax[0].set_ylabel("completeness")
     fig.suptitle("Real lenses ranked against real massive galaxies (test split)", color=INK)
     fig.tight_layout()
-    fig.savefig(os.path.join(REPORT, "fig_real_roc.png"), dpi=150)
+    fig.savefig(os.path.join(out_dir, "fig_real_roc.png"), dpi=150)
     plt.close(fig)
 
 
-def fig_auc_table(res, plt):
+def fig_auc_table(res, plt, out_dir=REPORT):
     """AUC of each model against five negative sets, with the deflector-only reference."""
     sets = ["plain", "matched", "hard", "v1style", "v1paper"]
     labels = ["plain\ngalaxies", "deflector-\nmatched", "all hard\nnegatives",
               "companions\n+ SLACS X", "paper's 226\nnegatives"]
+    if LABELS["v1"] != "v1":
+        labels[-1] = "companion\nnegatives (226)"
     fig, ax = plt.subplots(1, 3, figsize=(14.5, 4.6), sharey=True)
     handles = None
     for a, k in zip(ax, ("huang", "castles", "slacs_a")):
@@ -80,7 +91,7 @@ def fig_auc_table(res, plt):
             v = np.array([blk[s]["auc"] for s in sets])
             lo = np.array([blk[s].get("auc_lo", np.nan) for s in sets])
             hi = np.array([blk[s].get("auc_hi", np.nan) for s in sets])
-            bars.append(a.bar(x + off, v, width=0.34, color=col, label=model,
+            bars.append(a.bar(x + off, v, width=0.34, color=col, label=LABELS[model],
                               edgecolor=SURF, linewidth=2))
             a.errorbar(x + off, v, yerr=[v - lo, hi - v], fmt="none", ecolor=INK2,
                        elinewidth=1, capsize=2)
@@ -97,12 +108,17 @@ def fig_auc_table(res, plt):
         a.set_ylim(0.0, 1.02)
         a.set_title({"huang": "Huang+21", "castles": "CASTLES", "slacs_a": "SLACS A"}[k])
     ax[0].set_ylabel("ROC AUC (68% bootstrap)")
-    fig.legend(handles, ["v2", "v1"], loc="upper right", ncol=2, frameon=False)
-    fig.text(0.01, 0.01, "Dotted line: chance. The paper's 226 negatives carry v1's synthetic "
-             "companions, which are bluer than any real galaxy: that set favours v1 and "
-             "penalises v2 (see docs/GLASS_V2.md).", fontsize=8, color=INK2)
+    fig.legend(handles, [LABELS["v2"], LABELS["v1"]], loc="upper right", ncol=2, frameon=False)
+    if LABELS["v1"] == "v1":
+        note = ("Dotted line: chance. The paper's 226 negatives carry v1's synthetic "
+                "companions, which are bluer than any real galaxy: that set favours v1 and "
+                "penalises v2 (see docs/GLASS_V2.md).")
+    else:
+        note = (f"Dotted line: chance. The 226 companion negatives carry {LABELS['v1']}'s synthetic "
+                f"companions, which are bluer than any real galaxy: that set favours {LABELS['v1']}.")
+    fig.text(0.01, 0.01, note, fontsize=8, color=INK2)
     fig.tight_layout(rect=(0, 0.04, 1, 0.95))
-    fig.savefig(os.path.join(REPORT, "fig_auc_by_negative_set.png"), dpi=150)
+    fig.savefig(os.path.join(out_dir, "fig_auc_by_negative_set.png"), dpi=150)
     plt.close(fig)
 
 
@@ -131,7 +147,7 @@ def fig_completeness(res, plt):
     plt.close(fig)
 
 
-def fig_false_positives(res, plt):
+def fig_false_positives(res, plt, out_dir=REPORT):
     fp = res["false_positives_by_class"]
     kinds = [k for k in fp["v2"] if k != "plain"]
     order = sorted(kinds, key=lambda k: -fp["v1"].get(k, {}).get("fp_rate_at_plain1pct", 0))
@@ -139,7 +155,7 @@ def fig_false_positives(res, plt):
     x = np.arange(len(order))
     for off, model, col in ((-0.2, "v2", V2), (0.2, "v1", V1)):
         v = [fp[model][k]["fp_rate_at_plain1pct"] for k in order]
-        ax.bar(x + off, v, width=0.38, color=col, label=model, edgecolor=SURF, linewidth=2)
+        ax.bar(x + off, v, width=0.38, color=col, label=LABELS[model], edgecolor=SURF, linewidth=2)
     ax.axhline(0.01, color=INK2, lw=1, ls=":")
     ax.text(len(order) - 0.5, 0.012, "plain-galaxy rate (1%)", ha="right", va="bottom",
             color=INK2, fontsize=8)
@@ -154,7 +170,7 @@ def fig_false_positives(res, plt):
     ax.set_title("Look-alikes flagged as lenses, at each model's 1%-FPR threshold on plain galaxies")
     ax.legend()
     fig.tight_layout()
-    fig.savefig(os.path.join(REPORT, "fig_false_positives.png"), dpi=150)
+    fig.savefig(os.path.join(out_dir, "fig_false_positives.png"), dpi=150)
     plt.close(fig)
 
 
@@ -284,6 +300,37 @@ def rebuild_galleries():
         print(f"gallery_{k}.png")
 
 
+def rebuild_paper_figures(out_dir):
+    """The three figures of the revision-5 manuscript (AUC by negative set, look-alikes, ROC on
+    plain galaxies) with the paper's model names, from stored outputs only:
+    reports/glass/evaluation.json and the per-stamp scores in reports/glass/scored_*.csv.
+    Writes to out_dir; the historical figures in reports/glass/ are left untouched."""
+    import json
+    import pandas as pd
+    plt = _style()
+    set_labels("paper")
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(REPORT, "evaluation.json"), encoding="utf-8") as f:
+            res = json.load(f)
+        st = pd.read_csv(os.path.join(REPORT, "scored_test.csv"))
+        scores = {"v2": {"test": st["v2_score"].to_numpy()}, "v1": {"test": st["v1_score"].to_numpy()}}
+        for k in ("huang", "castles", "slacs_a"):
+            d = pd.read_csv(os.path.join(REPORT, f"scored_{k}.csv"))
+            scores["v2"][k] = d["score"].to_numpy()
+            scores["v1"][k] = d["v1_score"].to_numpy()
+        fig_auc_table(res, plt, out_dir)
+        fig_false_positives(res, plt, out_dir)
+        fig_real_roc(res, scores, st, plt, out_dir)
+    finally:
+        set_labels("default")
+    print("paper figures written to", out_dir)
+
+
 if __name__ == "__main__":
-    rebuild_result_figures()
-    rebuild_galleries()
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "--paper-figures":
+        rebuild_paper_figures(sys.argv[2])
+    else:
+        rebuild_result_figures()
+        rebuild_galleries()

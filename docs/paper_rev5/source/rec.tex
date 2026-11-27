@@ -7,7 +7,7 @@ A red marker \textcolor{red!75!black}{\textsf{\scriptsize[P$n$]}} in the text po
 \para{Text fixes (Day 3, from \texttt{docs/paper\_rev5/BLOCKERS.md}).}
 \begin{enumerate}[label=V\arabic*.,leftmargin=2.4em,itemsep=2pt]
 \item \textbf{Operational numbers replace ROC-read ones} (SB-3): 66.6, 5.9 and 50 per cent at the validation-fixed threshold, which flags 0.60 per cent of plain and 0.91 per cent of all test negatives; revision 4 quoted 69.5, 10.3 and 50 per cent read on the test ROC curve. Every remaining ROC-read value is labelled, and the headline table has 95 per cent intervals.
-\item \textbf{The simulation-only section is replaced by the pre-registered controlled experiment} (SB-1, SB-2, MJ-7, MJ-8; Section~\ref{sec:rqb}). The revision-4 comparison is described as confounded, and the calibration of the simulator on the evaluation sample is disclosed with the four conditions.
+\item \textbf{The simulation-only section is replaced by the pre-specified controlled experiment} (SB-1, SB-2, MJ-7, MJ-8; Section~\ref{sec:rqb}). The revision-4 comparison is described as confounded, and the calibration of the simulator on the evaluation sample is disclosed with the four conditions.
 \item \textbf{Test reuse, shared selection, the duplicated lens, lenses among the negatives and the calibration population are stated in Section~\ref{sec:proto}} (SB-4, MJ-9); the research question is replaced by RQ-A, RQ-B and RQ-C.
 \item \textbf{An independent sample of 24 BELLS lenses is added.}
 \item \textbf{Physics wording} (MJ-2, MJ-3): $\kappa>1$ is sufficient, not necessary; the critical curve is an ellipse only without shear; the 1.3\as\ scale is a practical, method-dependent limit; $\lambda$ is a phenomenological shrinkage coefficient; the view-to-view variance is not called epistemic.
@@ -33,8 +33,18 @@ A red marker \textcolor{red!75!black}{\textsf{\scriptsize[P$n$]}} in the text po
 \item \textbf{Journal sections} added: keywords, CRediT, funding, competing interests, data availability and the generative-AI declaration (drafts for the authors; highlights are in \texttt{docs/paper\_rev5/highlights.txt}). The abstract is 239 words.
 \end{enumerate}
 
+\para{Review rounds 4--6 (27 Nov).}
+\begin{enumerate}[label=V\arabic*.,leftmargin=2.4em,itemsep=2pt,start=18]
+\item \textbf{Edited by the reviewer on the authors' instruction} (kept exactly): the byline (Manan Mathur Chakravarthy and Vihaan Kshirsagar) with both e-mail addresses; the corresponding author; CRediT; funding and competing interests; the acknowledgement to the authors' physics teacher; the official Legacy Surveys and SDSS acknowledgement texts and the Legacy Surveys image credit.
+\item \textbf{AI use described in the Methods} (Section~\ref{sec:ai}), as Elsevier's policy of 18 August 2026 requires, with the models named from the project's session logs; the declaration points to it (D2).
+\item \textbf{``Pre-registered'' becomes ``pre-specified''} throughout, and Section~\ref{sec:proto} says the protocols were not deposited with a timestamping registry (D6).
+\item \textbf{SDSS data papers cited}: Gunn et al. (2006), Eisenstein et al. (2011), Dawson et al. (2013), Smee et al. (2013) (D7).
+\item \textbf{The two figures that labelled the models ``v2'' and ``v1'' are redrawn} with the paper's names, behind a switch whose default reproduces the old figures pixel for pixel (D4). Highlight 5 reworded (D3).
+\item \textbf{Release files prepared, not released}: MIT licence, \texttt{CITATION.cff}, \texttt{.zenodo.json}, a README section on citing and reproducing; data availability drafted with URL and DOI placeholders (D8). The commit history uses the authors' GitHub no-reply address.
+\end{enumerate}
+
 \subsection*{Open items}
 \begin{enumerate}[label=P\arabic*.,leftmargin=2.4em,itemsep=2pt,start=14]
 \item[P14.] \hypertarget{P14}{}SLED requires a login and has not been checked for the three candidates or the other search galaxies. Sign in and check, or record the check as not done.
-\item[P15.] \hypertarget{P15}{}Authors' decisions: the title and corresponding author; CRediT roles, funding and competing interests; the code release (repository public at submission, persistent identifier, licence) or a statement; the two survey acknowledgement texts; approval of the generative-AI declaration against the journal's current policy; confirmation that Vihaan graded R33 and R34 without seeing anyone's results.
+\item[P15.] \hypertarget{P15}{}Authors' decisions still open: the title; the repository URL and Zenodo DOI for the data-availability statement (the repository is to be made public by the authors); approval of the generative-AI declaration and of the Methods paragraph (Section~\ref{sec:ai}), including whether earlier stages of the project used other AI tools or sessions than the two models named; confirmation that Vihaan graded R33 and R34 without seeing anyone's results.
 \end{enumerate}

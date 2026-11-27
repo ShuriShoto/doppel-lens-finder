@@ -1,0 +1,39 @@
+# Citation metadata for the Doppel lens finder (formerly GLASS).
+# The paper title is provisional. Add the repository URL, the Zenodo DOI and the
+# release date when the repository is made public (the authors do this).
+# Name split to confirm: given "Manan Mathur", family "Chakravarthy".
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+type: software
+title: "Doppel: a residual-network lens finder for DESI Legacy Surveys imaging"
+version: "2.3"
+license: MIT
+authors:
+  - given-names: Manan Mathur
+    family-names: Chakravarthy
+    affiliation: "Heritage International Xperiential School, Gurugram, Haryana, India"
+  - given-names: Vihaan
+    family-names: Kshirsagar
+    affiliation: "Heritage International Xperiential School, Gurugram, Haryana, India"
+keywords:
+  - strong gravitational lensing
+  - convolutional neural networks
+  - simulation-based training
+  - model evaluation
+  - selection effects
+  - DESI Legacy Imaging Surveys
+abstract: >-
+  Doppel is a residual convolutional network that ranks SDSS-selected galaxies in
+  DESI Legacy Surveys DR9 imaging as strong-lens candidates and estimates their
+  Einstein radii. The paper that uses it (release v2.3, models/glass/ensemble.json)
+  studies how a lens finder's performance on real lenses should be measured.
+preferred-citation:
+  type: article
+  title: "Simulation-to-Real Transfer and Evaluation Bias in Automated Strong Gravitational Lens Identification"
+  authors:
+    - given-names: Manan Mathur
+      family-names: Chakravarthy
+    - given-names: Vihaan
+      family-names: Kshirsagar
+  year: 2026
+  notes: "Title provisional; manuscript in preparation for Astronomy and Computing."

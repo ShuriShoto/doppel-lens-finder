@@ -108,7 +108,7 @@ python -m src.glass.report
 
 `python -m src.glass.train --sim-only` trains without any real lens. The
 checkpoint is selected and calibrated on simulations only. The paper's
-pre-registered controlled experiment (`docs/paper_rev5/PROTOCOL_controlled.md`,
+pre-specified controlled experiment (`docs/paper_rev5/PROTOCOL_controlled.md`,
 switches `--no-real-lenses`, `--no-match`, `--select`) supersedes the earlier
 comparison: realistic simulations alone beat a deflector-only baseline on SLACS
 but not on the Huang or BELLS samples, and real training lenses help mainly on
@@ -117,14 +117,43 @@ the Huang sample, whose selection they share.
 `python -m src.glass.compare <evalA> <evalB>` compares two evaluations of the
 same stamps with a paired bootstrap.
 
+## How to cite
+
+Manan Mathur Chakravarthy and Vihaan Kshirsagar, *Simulation-to-Real Transfer and Evaluation
+Bias in Automated Strong Gravitational Lens Identification* (title provisional; in preparation
+for Astronomy and Computing). Machine-readable metadata: [`CITATION.cff`](CITATION.cff). A DOI
+will be added when the code is archived.
+
+Licence: [MIT](LICENSE), copyright 2026 Manan Mathur Chakravarthy and Vihaan Kshirsagar.
+
 ## Reproducing the paper
 
+**The paper uses release v2.3**, `models/glass/ensemble.json` (members
+`glass_s1234_e90ps3.pt`, `glass_s7_e90ps3.pt`, `glass_s42_e90ps3.pt`). The hashes of every
+frozen file are in `docs/paper_rev5/FROZEN_MANIFEST.csv`, and `python -m pytest tests -q`
+checks them and re-scores part of the test split against the stored scores.
+
 The current paper source (revision 5, draft for author approval) is in
-`docs/paper_rev5/source/` (PDF `docs/paper_rev5/paper_rev5_draft_day4.pdf`); its scripts,
-protocols and decision log are in `docs/paper_rev5/`. Revision 4 is in
-`docs/paper_rev4/source/` and its PDF is `docs/paper_rev4/GLASS_paper_v4.pdf`. Every model-S result that the earlier draft
-computed with code not in this repository is reproduced by a script in
-`docs/paper_rev4/scripts/` (run from the repository root; results go to `reports/reproduction/`):
+`docs/paper_rev5/source/` (PDF `docs/paper_rev5/paper_rev5_draft_day5.pdf`). The
+pre-specified protocols (`PROTOCOL_*.md`) and the decision log are in `docs/paper_rev5/`.
+Scripts in `docs/paper_rev5/scripts/` (run from the repository root) reproduce the revision-5
+results from stored outputs:
+
+| Script | Reproduces |
+|---|---|
+| `eval_controlled.py`, `controlled_vs_deflector.py`, `fig_trajectories.py` | the controlled experiment (Section 7 of the paper); needs the per-epoch snapshots, which are not committed (re-train with `run_controlled.sh`) |
+| `headline_ci95.py`, `deflector_only_matched.py`, `matching_diagnostics.py`, `deflector_arc_leakage.py` | the real-lens table with 95% intervals, the deflector-only baselines and the matching checks |
+| `score_independent.py`, `build_independent_set.py` | the independent BELLS sample |
+| `hotspot_diagnosis.py`, `crossmatch_lenscat.py`, `grading_round2.py` | the search flag rates, the hotspot, known-lens recovery and the grading |
+| `number_check.py`, `check_citations.py` | every quoted number against the stored outputs (123 checks), and citations against references |
+
+The two relabelled figures of the paper are drawn with
+`python -m src.glass.figures --paper-figures docs/paper_rev5/source/figs/paper_labels`.
+
+Revision 4 is in `docs/paper_rev4/source/` and its PDF is
+`docs/paper_rev4/GLASS_paper_v4.pdf`. Every model-S result that the earlier draft computed
+with code not in this repository is reproduced by a script in `docs/paper_rev4/scripts/`
+(results go to `reports/reproduction/`):
 
 | Script | Reproduces |
 |---|---|

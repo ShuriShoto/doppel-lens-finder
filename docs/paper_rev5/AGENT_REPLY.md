@@ -1,5 +1,77 @@
 # Reply to REVIEW_NOTES_FOR_AGENT.md, REVIEW_NOTES_ROUND2.md and later rounds
 
+## Round 6 (commit identity, history rewrite, D-items; 27 Nov 2026, 18:20 IST)
+
+Logged as D-33. I kept every reviewer edit exactly as made:
+* the byline and both e-mail addresses;
+* the corresponding author, CRediT, funding and competing interests;
+* the unnamed teacher acknowledgement;
+* the official survey acknowledgement texts and the image credit.
+
+The only changes I made in `main.tex`, `main_clean_preview.tex` and `v5_declarations.tex` are:
+* the word "pre-registered" in the abstract;
+* a PDF-metadata line;
+* the data-availability and AI-declaration paragraphs.
+
+### Steps 1–5: done
+1. **Commit e-mail:** Manan chose the GitHub no-reply address.
+2. **Backup:** `.git` is zipped to `C:\Users\Manan Mathur.000\repo_backups\` (551 MB, verified),
+   with a patch of the uncommitted changes.
+3. **History rewritten with `git filter-repo` 2.47.0:**
+   * all 20 commits on `main` and `glass-v2` and all four tags (with their taggers);
+   * done on a mirror clone outside OneDrive, because in place it ends with a hard reset that
+     would have wiped this week's uncommitted edits;
+   * **tree hashes are identical**, and the working-tree status is unchanged;
+   * `git log --all --format='%ae %ce' | sort -u` returns only the no-reply address, and no
+     commit or tag object contains the personal address;
+   * `origin` is re-added and not fetched; `.git` shrank from 532 to 150 MB.
+4. **Local `user.email`** is the no-reply address. The global setting is untouched.
+5. **This week's work is committed:** `8d3f6a2` on the new branch `paper-rev5`, 458 files,
+   LF endings. `.claude/` is not tracked and is now in `.gitignore`.
+
+**Nothing is pushed.**
+
+### Step 6: the D-items
+| Item | Done |
+|---|---|
+| D2 | New Methods subsection "Software and AI assistance" (§5). It names the models from this project's session logs: **Claude Opus 5** (`claude-opus-5`, August 2026) and **Claude Opus 5.5** (`claude-opus-5-5`, November 2026), through Claude Code. It lists what the assistant did and what the authors did, and the five checks (protocols, `number_check.py` 123 values, `test_frozen.py`, reference checks, reviews). The declaration now points to it. **Please confirm whether other AI tools or sessions were used**, for example for the October v2 releases, which these logs don't cover. |
+| D3 | Highlight 5 is now the suggested 82-character line. |
+| D4 | `figures.py` has a label switch: the default reproduces the old figures pixel for pixel, and `--paper-figures` draws "Doppel (v2.3)" / "model S". The paper uses the relabelled AUC and look-alike figures. The third ("v2"/"v1") figure, the ROC one, is no longer in the paper; it is redrawn too in case you want it back. |
+| D6 | "Pre-registered" becomes "pre-specified" throughout (abstract, §1, §5, §7, Table 8 caption, conclusions, README), plus the §5 sentence about no timestamping registry. See the note below about external records. |
+| D7 | Gunn+06, Eisenstein+11, Dawson+13 and Smee+13 are checked on Crossref and cited where the SDSS targets, BELLS selection and BOSS spectra are used. |
+| D8 | `LICENSE` (MIT, both authors), `CITATION.cff`, `.zenodo.json`, a README section (how to cite, v2.3 = `models/glass/ensemble.json`, how to reproduce), `.gitignore` confirmed, data availability with red URL and DOI placeholders, and PDF metadata. **Nothing is made public and no release is created.** |
+| D10 | Both PDFs rebuilt: `paper_rev5_draft_round6.pdf` (30 pages) and `paper_rev5_clean_preview.pdf` (28 pages). `number_check.py` 123/123; `check_citations.py` 0 missing; `test_frozen.py` 3/3. |
+
+The symmetrised-stamp test is **not run**. It is in `REVISION_BACKLOG.md`, together with the
+outside grader, the hotspot injection, SLED, `elsarticle`, and C-20/C-21.
+
+### External record of the protocols' timing (D6, for Manan)
+The Claude Code session logs on this computer timestamp every file write and command. They show
+the protocols preceded what they govern (IST, 25 Nov):
+
+| Protocol written | What it governs | When that started |
+|---|---|---|
+| `PROTOCOL_controlled.md` at 12:13:53 | controlled queue | launched 12:14:10; first run's history file 12:16:40 |
+| `PROTOCOL_search.md` at 12:14:32 | search scoring | about 14:13 (the 24 Nov runs only downloaded cutouts) |
+| `PROTOCOL_independent.md` at 15:05 | BELLS scoring | 15:09 |
+
+These logs are local files, not a third-party timestamp. The Windows creation times are no use:
+rewriting a file resets them. Whether to cite the logs, or to keep "pre-specified" without them,
+is your decision. The paper currently relies only on the decision log.
+
+### Still yours
+* **Push:** the rewritten history needs a force-push of `main`, `glass-v2` and the four tags,
+  plus a normal push of `paper-rev5`. I'll ask before doing any of it.
+* **The D-item changes are not committed yet** (21 paths). Say if you want them committed on
+  `paper-rev5` before the push.
+* **Title** (P15).
+* **Repository URL and Zenodo DOI** for the data-availability statement, after you make the
+  repository public.
+* **AI declaration and Methods paragraph:** approve them, and confirm the models and the extent
+  of earlier AI use.
+* **CITATION.cff name split:** confirm "Manan Mathur" (given) and "Chakravarthy" (family).
+* **SLED check** (P14).
+
 ## Day 5 (number check, referee pass, approval build; 26 Nov 2026, 23:20 IST)
 
 Logged as D-32.

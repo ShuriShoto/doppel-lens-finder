@@ -646,3 +646,27 @@ model run.
   grader, the hotspot injection, SLED, `elsarticle`, and C-20/C-21.
 * **D10:** `paper_rev5_draft_round6.pdf` (30 pages) and `paper_rev5_clean_preview.pdf`
   (28 pages). `number_check` 123/123; `check_citations` 0 missing; `test_frozen` 3/3.
+
+### D-34 (27 Nov, 19:30): reviewer's AI texts kept; backups moved; push verified
+* The reviewer's rewrites of §5.1 and the AI declaration are kept word for word. They name only
+  Claude Opus 5.5 and drop the [P15] marker. The CITATION.cff name split is confirmed.
+* The five `*.before_*.tex` backups were moved to
+  `C:\Users\Manan Mathur.000\repo_backups\reviewer_tex_backups\`. Each copy was checked byte for
+  byte before the original was deleted. `*.before_*.tex` is now git-ignored.
+* Both PDFs rebuilt with no errors and no undefined references (30 and 28 pages).
+  number_check 123/123; check_citations 0 missing.
+* Commit `75969fa` on `paper-rev5`.
+* **Push, as instructed by Manan:**
+  * force-pushed `main` (3ce07ee), `glass-v2` (f6a21ab) and tags v2.0–v2.3;
+  * pushed `paper-rev5` (75969fa) normally, with upstream set.
+* **Verification:**
+  * `git ls-remote` matches local for every branch and tag, peeled tag targets included, and the
+    remote has no other branch or tag;
+  * after a fetch, every commit and tag across all refs uses the no-reply address;
+  * `gh` reports the repository PRIVATE.
+* **Open privacy point:** GitHub still serves the pre-rewrite commits by hash (e.g. `ff68831`,
+  author at gmail.com), reachable through PR #1 (`glass-v2` → `main`, open), whose timeline
+  records the force-push. This is harmless while the repository is private. Before making it
+  public, the authors should either ask GitHub Support to remove the cached views and the PR
+  references to the old commits (GitHub's documented step after a history rewrite), or publish a
+  fresh repository containing only the rewritten history. Their decision.

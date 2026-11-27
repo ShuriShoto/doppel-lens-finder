@@ -72,6 +72,28 @@ is your decision. The paper currently relies only on the decision log.
 * **CITATION.cff name split:** confirm "Manan Mathur" (given) and "Chakravarthy" (family).
 * **SLED check** (P14).
 
+
+### Round 6 addendum (19:30): reviewer's AI texts, backups, push
+* §5.1 and the AI declaration are kept exactly as the reviewer rewrote them.
+* Backups:
+  * the five `*.before_*.tex` files are moved to `repo_backups\reviewer_tex_backups\`;
+  * `*.before_*.tex` is git-ignored.
+* Both PDFs compile cleanly. Committed as `75969fa` on `paper-rev5`.
+* Pushes:
+  * `main`, `glass-v2` and tags v2.0–v2.3 were force-pushed;
+  * `paper-rev5` was pushed normally.
+* **Verified:**
+  * the remote matches local for every branch and tag, and has nothing else;
+  * every commit and tag uses only the no-reply address;
+  * the repository is **still private**.
+* **Before making it public:** GitHub still serves the old pre-rewrite commits by hash (they show
+  the gmail address), reachable through open PR #1's force-push history. Either ask GitHub Support
+  to remove the cached views and PR references, or publish a fresh repository with only the
+  rewritten history. Your decision; nothing has been done about it.
+* One factual note on the reviewer's AI texts, which I have kept as written: this project's
+  session logs also record Claude Opus 5 sessions in August 2026. If code or text from those
+  sessions is in the paper, Elsevier's policy would expect them to be named as well.
+
 ## Day 5 (number check, referee pass, approval build; 26 Nov 2026, 23:20 IST)
 
 Logged as D-32.

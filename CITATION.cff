@@ -1,13 +1,14 @@
 # Citation metadata for the Doppel lens finder (formerly GLASS).
-# The paper title is provisional. Add the repository URL, the Zenodo DOI and the
-# release date when the repository is made public (the authors do this).
-# Name split to confirm: given "Manan Mathur", family "Chakravarthy".
+# Add the Zenodo DOI and the release date when the repository is made public
+# (the authors do this).
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 type: software
 title: "Doppel: a residual-network lens finder for DESI Legacy Surveys imaging"
 version: "2.3"
 license: MIT
+repository-code: "https://github.com/ShuriShoto/doppel-lens-finder"
+url: "https://github.com/ShuriShoto/doppel-lens-finder"
 authors:
   - given-names: Manan Mathur
     family-names: Chakravarthy
@@ -29,11 +30,11 @@ abstract: >-
   studies how a lens finder's performance on real lenses should be measured.
 preferred-citation:
   type: article
-  title: "Simulation-to-Real Transfer and Evaluation Bias in Automated Strong Gravitational Lens Identification"
+  title: "Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it"
   authors:
     - given-names: Manan Mathur
       family-names: Chakravarthy
     - given-names: Vihaan
       family-names: Kshirsagar
   year: 2026
-  notes: "Title provisional; manuscript in preparation for Astronomy and Computing."
+  notes: "Manuscript in preparation for Astronomy and Computing."

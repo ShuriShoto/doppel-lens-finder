@@ -119,10 +119,10 @@ same stamps with a paired bootstrap.
 
 ## How to cite
 
-Manan Mathur Chakravarthy and Vihaan Kshirsagar, *Simulation-to-Real Transfer and Evaluation
-Bias in Automated Strong Gravitational Lens Identification* (title provisional; in preparation
-for Astronomy and Computing). Machine-readable metadata: [`CITATION.cff`](CITATION.cff). A DOI
-will be added when the code is archived.
+Manan Mathur Chakravarthy and Vihaan Kshirsagar, *Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it*
+(in preparation for Astronomy and Computing). Code: <https://github.com/ShuriShoto/doppel-lens-finder>.
+Machine-readable metadata: [`CITATION.cff`](CITATION.cff). A DOI will be added when the code is
+archived.
 
 Licence: [MIT](LICENSE), copyright 2026 Manan Mathur Chakravarthy and Vihaan Kshirsagar.
 
@@ -134,7 +134,7 @@ frozen file are in `docs/paper_rev5/FROZEN_MANIFEST.csv`, and `python -m pytest 
 checks them and re-scores part of the test split against the stored scores.
 
 The current paper source (revision 5, draft for author approval) is in
-`docs/paper_rev5/source/` (PDF `docs/paper_rev5/paper_rev5_draft_day5.pdf`). The
+`docs/paper_rev5/source/` (PDF `docs/paper_rev5/paper_rev5_draft_round7.pdf`). The
 pre-specified protocols (`PROTOCOL_*.md`) and the decision log are in `docs/paper_rev5/`.
 Scripts in `docs/paper_rev5/scripts/` (run from the repository root) reproduce the revision-5
 results from stored outputs:

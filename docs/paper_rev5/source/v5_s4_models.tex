@@ -1,0 +1,21 @@
+\section{Models}\label{sec:models}
+
+\subsection{Model \mS: the simulation-only baseline}\label{sec:modelS}
+
+Model~\mS\ is a compact residual CNN with 493,667 parameters (Appendix~\ref{app:net}). A $3\times3$ stem lifts the stretched $(z,r,g)$ stamp to 32 channels, four residual stages (He et al., 2016) of width 32, 64, 96 and 128 each end in $2\times2$ max-pooling, and global average pooling feeds two linear heads: a lens logit, and a mean and log-variance for the Einstein radius. Training minimises a class-weighted cross-entropy plus the likelihood of equation~(\ref{eq:nll}) over the positives, with AdamW (Loshchilov and Hutter, 2019), a cosine schedule and a 70-epoch budget. The production system keeps two checkpoints from one seed: one selected on validation AUC for detection and one selected on validation $\tE$ error for regression. At inference each cutout is scored in all eight $D_4$ orientations and the scores are averaged. Thresholds are set on the 241 validation negatives: 0.517 and 0.739 for 10 and 1 per cent false positives with $D_4$ averaging (0.792 at 1 per cent without it). With so few negatives the 1 per cent threshold is fixed by roughly the third-highest negative score.
+
+\para{Model \mG.} Model~\mG\ is an ablation of model~\mS\ that changes only the stretch floor, from 0.5 to $10^{-6}$ (Section~\ref{sec:prep}). It is trained twice (seeds 1234 and 7) with the repository code. It is part of an ablation of six configurations whose other arms changed nothing beyond the seed spread (Appendix~\ref{app:abl}).
+
+\subsection{Doppel}\label{sec:doppel}
+
+Doppel is a residual CNN with anti-aliased downsampling (Zhang, 2019) and squeeze-and-excitation, 1,204,313 parameters and 17 outputs: the lens logit; the area-equivalent Einstein radius, axis ratio, ellipticity and shear components and arc signal-to-noise, each with its own uncertainty; and a four-way configuration class. Three members (seeds 1234, 7 and 42) are trained for 90 epochs with exponential weight averaging, and point-source look-alikes are sampled three times as often as the other procedural classes. Each member is selected on validation data by the mean of the deflector-matched AUC of the real validation lenses and the completeness at 1 per cent false positives for all and for real lenses (selected epochs 89, 76 and 89), and the three outputs are averaged. Scores are Platt-scaled on validation data. Thresholds are set on the 5,513 validation negatives: 0.681, 0.895 and 0.965 for 10, 1 and 0.1 per cent false positives, called the candidate, high and very-high bands.
+
+\para{Releases and model choice.} The principal model is release v2.3. Earlier releases trained for 40 and 60 epochs. Two changes were then tried on one seed and judged on validation data only: 90 epochs, and sampling point sources three times as often. Release v2.3 uses both. The rule for adopting it was fixed before its test results were seen (at least one headline measure better beyond noise and none worse), but it was applied to the same test stamps that had judged the earlier releases, and an earlier test result had motivated trying 90 epochs (Section~\ref{sec:proto}). v2.3 improved the matched AUC on the Huang and SLACS samples and rejected more point-source look-alikes; it ranked the twelve lensed quasars somewhat worse, a cost the rule did not cover, plausibly because suppressing point-like look-alikes also suppresses lensed quasars. The controlled experiment of Section~\ref{sec:rqb} retrains the 40-epoch recipe of an earlier release, so that its arms can be compared with that release's historical simulation-only variant.
+
+\subsection{Uncertainty on the Einstein radius}
+
+For the Einstein radius the two components of uncertainty are kept separate and then combined,
+\begin{equation}\label{eq:unc}
+\sigma^2_{\tE}=\frac1{N_v}\sum_{i=1}^{N_v}s_i^2+{\rm Var}_i(\mu_i),
+\end{equation}
+the first term being the network's own heteroscedastic (aleatoric) estimate and the second the scatter of the predicted mean across the $N_v$ test-time views. The second term measures sensitivity to the test-time transformations; it is not a complete epistemic uncertainty, because it omits the variation between independently trained networks, which can be large on real lenses (Section~\ref{sec:rqb}).

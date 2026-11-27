@@ -177,7 +177,18 @@ def _work(job):
 
 
 def build(survey="legacy_dr9", workers=10, seed=config.RANDOM_SEED, pos_train=4, pos_eval=3,
-          proc_train=3, proc_eval=3, limit=None):
+          proc_train=3, proc_eval=3, limit=None, out_dir=None, source_gr_mean=None,
+          source_rz_mean=None):
+    """``out_dir`` (default data/glass/bank) and the source colour prior
+    (``simulate.source_colour_means``) can be changed to build a variant bank; with the
+    same seed every other draw (parents, splits, geometry, negatives) is identical."""
+    global BANK_DIR
+    BANK_DIR = out_dir or BANK_DIR
+    if source_gr_mean is not None:
+        os.environ["GLASS_SOURCE_GR_MEAN"] = str(source_gr_mean)   # inherited by workers
+    if source_rz_mean is not None:
+        os.environ["GLASS_SOURCE_RZ_MEAN"] = str(source_rz_mean)
+    from src.glass.simulate import source_colour_means
     profile = get_profile(survey)
     os.makedirs(BANK_DIR, exist_ok=True)
     parents = collect_parents()
@@ -262,7 +273,8 @@ def build(survey="legacy_dr9", workers=10, seed=config.RANDOM_SEED, pos_train=4,
                "by_split_label": {f"{k[0]}/{k[1]}": int(v) for k, v in
                                   meta.groupby(["split", "label"]).size().items()},
                "by_kind": meta["kind"].value_counts().to_dict(),
-               "n_parents": int(len(parents)), "skipped": skipped}
+               "n_parents": int(len(parents)), "skipped": skipped,
+               "source_colour_means": list(source_colour_means()), "seed": int(seed)}
     with open(os.path.join(BANK_DIR, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
     print(json.dumps(summary, indent=2))
@@ -276,9 +288,13 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="use at most N parents (testing)")
     ap.add_argument("--pos-train", type=int, default=4)
     ap.add_argument("--pos-eval", type=int, default=3)
+    ap.add_argument("--out", default=None, help="bank directory (default data/glass/bank)")
+    ap.add_argument("--source-gr-mean", type=float, default=None)
+    ap.add_argument("--source-rz-mean", type=float, default=None)
     args = ap.parse_args()
     build(args.survey, args.workers, pos_train=args.pos_train, pos_eval=args.pos_eval,
-          limit=args.limit)
+          limit=args.limit, out_dir=args.out, source_gr_mean=args.source_gr_mean,
+          source_rz_mean=args.source_rz_mean)
 
 
 if __name__ == "__main__":

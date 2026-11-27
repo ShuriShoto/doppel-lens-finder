@@ -1,0 +1,94 @@
+{
+ "arc_light_in_descriptors_from_pixels": {
+  "n_pairs": 2669,
+  "median_shift": {
+   "core_mag": -0.0311,
+   "core_col_rb": -0.0352,
+   "core_col_rm": -0.0042,
+   "log_central_sigma": 0.0103
+  },
+  "p84_abs_shift": {
+   "core_mag": 0.1235,
+   "core_col_rb": 0.1846,
+   "core_col_rm": 0.0387,
+   "log_central_sigma": 0.0466
+  },
+  "descriptor_auc_lens_vs_own_parent": 0.5502001035717952,
+  "median_shift_by_theta_e": {
+   "0-1.0": {
+    "core_mag": -0.0885,
+    "core_col_rb": -0.0843,
+    "core_col_rm": -0.0102,
+    "log_central_sigma": 0.0385
+   },
+   "1.0-1.5": {
+    "core_mag": -0.0497,
+    "core_col_rb": -0.0586,
+    "core_col_rm": -0.0074,
+    "log_central_sigma": 0.0184
+   },
+   "1.5-2.0": {
+    "core_mag": -0.0212,
+    "core_col_rb": -0.0333,
+    "core_col_rm": -0.0046,
+    "log_central_sigma": 0.0069
+   },
+   "2.0-2.5": {
+    "core_mag": -0.0146,
+    "core_col_rb": -0.0247,
+    "core_col_rm": -0.0035,
+    "log_central_sigma": 0.0027
+   },
+   "2.5-5": {
+    "core_mag": -0.0064,
+    "core_col_rb": -0.01,
+    "core_col_rm": -0.0012,
+    "log_central_sigma": -0.0017
+   }
+  }
+ },
+ "huang": {
+  "smd_unweighted": {
+   "core_mag": 0.705,
+   "core_col_rb": 0.527,
+   "core_col_rm": 0.333,
+   "log_central_sigma": -1.349
+  },
+  "smd_weighting": {
+   "core_mag": 0.483,
+   "core_col_rb": 0.379,
+   "core_col_rm": 0.671,
+   "log_central_sigma": -0.421
+  },
+  "smd_knn5": {
+   "core_mag": 0.233,
+   "core_col_rb": 0.281,
+   "core_col_rm": 0.619,
+   "log_central_sigma": -0.143
+  },
+  "ess_weighting": 296.1014257048846,
+  "ess_knn5": 78.62139995823287
+ },
+ "bells": {
+  "smd_unweighted": {
+   "core_mag": 0.924,
+   "core_col_rb": 0.467,
+   "core_col_rm": 0.35,
+   "log_central_sigma": -2.049
+  },
+  "smd_weighting": {
+   "core_mag": 0.417,
+   "core_col_rb": -0.11,
+   "core_col_rm": 0.741,
+   "log_central_sigma": -0.351
+  },
+  "smd_knn5": {
+   "core_mag": 0.147,
+   "core_col_rb": -0.198,
+   "core_col_rm": 1.047,
+   "log_central_sigma": -0.026
+  },
+  "ess_weighting": 103.12100422810613,
+  "ess_knn5": 43.373493975903614
+ }
+}

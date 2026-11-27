@@ -1,0 +1,67 @@
+{
+ "box": {
+  "n": 643,
+  "high_pct": 3.1104199066874028,
+  "cand_or_high_pct": 15.241057542768274,
+  "parents_within_2arcmin_mean": 0.29704510108864696,
+  "stamp_neighbours_median": 1.0,
+  "stamp_neighbours_mean": 1.1290824261275272
+ },
+ "elsewhere_random1500": {
+  "n": 1500,
+  "high_pct": 0.13333333333333333,
+  "cand_or_high_pct": 4.666666666666667,
+  "parents_within_2arcmin_mean": 0.22933333333333333,
+  "stamp_neighbours_median": 1.0,
+  "stamp_neighbours_mean": 1.302
+ },
+ "by_neighbour_count": {
+  "0-3": {
+   "n": 2026,
+   "high_pct": 0.8884501480750246,
+   "cand_or_high_pct": 7.255676209279368
+  },
+  "4-6": {
+   "n": 111,
+   "high_pct": 2.7027027027027026,
+   "cand_or_high_pct": 18.01801801801802
+  },
+  "7-10": {
+   "n": 6,
+   "high_pct": 16.666666666666664,
+   "cand_or_high_pct": 16.666666666666664
+  }
+ },
+ "by_neighbours_and_region": {
+  "0-3|elsewhere": {
+   "n": 1403,
+   "high_pct": 0.07127583749109052,
+   "cand_or_high_pct": 3.9914468995010695
+  },
+  "0-3|box": {
+   "n": 623,
+   "high_pct": 2.7287319422150884,
+   "cand_or_high_pct": 14.606741573033707
+  },
+  "4-6|elsewhere": {
+   "n": 92,
+   "high_pct": 0.0,
+   "cand_or_high_pct": 14.130434782608695
+  },
+  "4-6|box": {
+   "n": 19,
+   "high_pct": 15.789473684210526,
+   "cand_or_high_pct": 36.84210526315789
+  },
+  "7-10|elsewhere": {
+   "n": 5,
+   "high_pct": 20.0,
+   "cand_or_high_pct": 20.0
+  },
+  "7-10|box": {
+   "n": 1,
+   "high_pct": 0.0,
+   "cand_or_high_pct": 0.0
+  }
+ }
+}

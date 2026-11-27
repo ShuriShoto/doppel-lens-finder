@@ -1,0 +1,617 @@
+[
+ {
+  "label": "Huang S matched AUC",
+  "fragment": "$0.500^{+0.043}_{-0.045}$",
+  "pass": true
+ },
+ {
+  "label": "Huang v2 matched AUC",
+  "fragment": "$0.922^{+0.019}_{-0.020}$",
+  "pass": true
+ },
+ {
+  "label": "Huang v2 plain AUC",
+  "fragment": "$0.930^{+0.017}_{-0.017}$",
+  "pass": true
+ },
+ {
+  "label": "Huang S plain AUC",
+  "fragment": "& 0.518 &",
+  "pass": true
+ },
+ {
+  "label": "Huang ESS",
+  "fragment": "& 296 &",
+  "pass": true
+ },
+ {
+  "label": "Huang deflector-only plain",
+  "fragment": "& 0.834 &",
+  "pass": true
+ },
+ {
+  "label": "Huang deflector-only matched",
+  "fragment": "& 0.661 &",
+  "pass": true
+ },
+ {
+  "label": "CASTLES S matched AUC",
+  "fragment": "$0.486^{+0.165}_{-0.170}$",
+  "pass": true
+ },
+ {
+  "label": "CASTLES v2 matched AUC",
+  "fragment": "$0.781^{+0.161}_{-0.196}$",
+  "pass": true
+ },
+ {
+  "label": "CASTLES v2 plain AUC",
+  "fragment": "$0.794^{+0.154}_{-0.178}$",
+  "pass": true
+ },
+ {
+  "label": "CASTLES S plain AUC",
+  "fragment": "& 0.430 &",
+  "pass": true
+ },
+ {
+  "label": "CASTLES ESS",
+  "fragment": "& 188 &",
+  "pass": true
+ },
+ {
+  "label": "CASTLES deflector-only plain",
+  "fragment": "& 0.508 &",
+  "pass": true
+ },
+ {
+  "label": "CASTLES deflector-only matched",
+  "fragment": "& 0.515 &",
+  "pass": true
+ },
+ {
+  "label": "SLACS S matched AUC",
+  "fragment": "$0.442^{+0.066}_{-0.070}$",
+  "pass": true
+ },
+ {
+  "label": "SLACS v2 matched AUC",
+  "fragment": "$0.750^{+0.060}_{-0.066}$",
+  "pass": true
+ },
+ {
+  "label": "SLACS v2 plain AUC",
+  "fragment": "$0.725^{+0.062}_{-0.065}$",
+  "pass": true
+ },
+ {
+  "label": "SLACS S plain AUC",
+  "fragment": "& 0.289 &",
+  "pass": true
+ },
+ {
+  "label": "SLACS ESS",
+  "fragment": "& 477 &",
+  "pass": true
+ },
+ {
+  "label": "SLACS deflector-only plain",
+  "fragment": "& 0.316 &",
+  "pass": true
+ },
+ {
+  "label": "SLACS deflector-only matched",
+  "fragment": "& 0.528 &",
+  "pass": true
+ },
+ {
+  "label": "BELLS S matched AUC",
+  "fragment": "$0.409^{+0.117}_{-0.120}$",
+  "pass": true
+ },
+ {
+  "label": "BELLS v2 matched AUC",
+  "fragment": "$0.883^{+0.066}_{-0.082}$",
+  "pass": true
+ },
+ {
+  "label": "BELLS v2 plain AUC",
+  "fragment": "$0.913^{+0.049}_{-0.073}$",
+  "pass": true
+ },
+ {
+  "label": "BELLS S plain AUC",
+  "fragment": "& 0.362 &",
+  "pass": true
+ },
+ {
+  "label": "BELLS ESS",
+  "fragment": "& 103 &",
+  "pass": true
+ },
+ {
+  "label": "BELLS deflector-only plain",
+  "fragment": "& 0.960 &",
+  "pass": true
+ },
+ {
+  "label": "BELLS deflector-only matched",
+  "fragment": "& 0.783 &",
+  "pass": true
+ },
+ {
+  "label": "Huang S matched AUC 95% in text",
+  "fragment": "0.500 (95 per cent interval 0.455--0.543)",
+  "pass": true
+ },
+ {
+  "label": "Huang recall 271/407 with Wilson",
+  "fragment": "66.6 per cent of the Huang candidates (271 of 407; 61.9--71.0)",
+  "pass": true
+ },
+ {
+  "label": "SLACS recall 4/68 with Wilson",
+  "fragment": "5.9 per cent of SLACS (4 of 68; 2.3--14.2)",
+  "pass": true
+ },
+ {
+  "label": "realised plain FPR",
+  "fragment": "0.60 per cent of plain test galaxies (6 of 998",
+  "pass": true
+ },
+ {
+  "label": "S realised plain FPR",
+  "fragment": "flags 0.70 and 0.60 per cent of the plain test galaxies",
+  "pass": true
+ },
+ {
+  "label": "S Huang recall 1.7%",
+  "fragment": "1.7\\% & 66.6\\%",
+  "pass": true
+ },
+ {
+  "label": "v2-deflector huang",
+  "fragment": "0.26 (paired 95 per cent interval 0.22--0.30)",
+  "pass": true
+ },
+ {
+  "label": "v2-deflector slacs_a",
+  "fragment": "0.22 (0.14--0.30)",
+  "pass": true
+ },
+ {
+  "label": "BELLS v2 lead",
+  "fragment": "$+0.10$ (paired interval $-0.02$ to $+0.24$)",
+  "pass": true
+ },
+ {
+  "label": "BELLS deflector plain with CI",
+  "fragment": "AUC 0.960 (0.912--0.993)",
+  "pass": true
+ },
+ {
+  "label": "BELLS deflector matched with CI",
+  "fragment": "0.783 (0.661--0.895)",
+  "pass": true
+ },
+ {
+  "label": "BELLS v2 plain with CI",
+  "fragment": "0.913 (0.840--0.963)",
+  "pass": true
+ },
+ {
+  "label": "BELLS v2 matched with CI",
+  "fragment": "0.883 (0.800--0.948)",
+  "pass": true
+ },
+ {
+  "label": "Huang deflector matched with CI (App. C)",
+  "fragment": "0.661 (95 per cent interval 0.619--0.703)",
+  "pass": true
+ },
+ {
+  "label": "BELLS recall 5/24 Wilson",
+  "fragment": "5 of the 24 lenses at the high threshold (21 per cent; 9--40)",
+  "pass": true
+ },
+ {
+  "label": "BELLS candidate 13",
+  "fragment": "13 at the candidate threshold",
+  "pass": true
+ },
+ {
+  "label": "SLF-confirmed subset",
+  "fragment": "78 per cent (21 of 27; 59--89)",
+  "pass": true
+ },
+ {
+  "label": "Huang SMD after (text)",
+  "fragment": "$+0.48$, $+0.38$, $+0.67$ and $-0.42$",
+  "pass": true
+ },
+ {
+  "label": "BELLS SMD after (text)",
+  "fragment": "$+0.42$, $-0.11$, $+0.74$ and $-0.35$",
+  "pass": true
+ },
+ {
+  "label": "Huang matching sensitivity",
+  "fragment": "at most 0.009 for the Huang sample",
+  "pass": true
+ },
+ {
+  "label": "arc-light 94% of pairs",
+  "fragment": "in 94 per cent of pairs (95 per cent interval 92--95",
+  "pass": true
+ },
+ {
+  "label": "arc-light n pairs",
+  "fragment": "each of the 2,994 simulated test lenses",
+  "pass": true
+ },
+ {
+  "label": "arc-light AUC effect",
+  "fragment": "by 0.035 (0.030--0.039)",
+  "pass": true
+ },
+ {
+  "label": "thr row candidate",
+  "fragment": "Candidate & 10\\% & 0.681 & 4.9\\% & 8.6\\% & 80.8\\% & 66.7\\% & 22.1\\% & 54.2\\%",
+  "pass": true
+ },
+ {
+  "label": "thr row high",
+  "fragment": "High & 1\\% & 0.895 & 0.6\\% & 0.9\\% & 66.6\\% & 50.0\\% & 5.9\\% & 20.8\\%",
+  "pass": true
+ },
+ {
+  "label": "thr row very_high",
+  "fragment": "Very high & 0.1\\% & 0.965 & 0.2\\% & 0.2\\% & 49.1\\% & 25.0\\% & 2.9\\% & 8.3\\%",
+  "pass": true
+ },
+ {
+  "label": "v2 spiral 6.2",
+  "fragment": "procedural spiral, at 6.2 per cent",
+  "pass": true
+ },
+ {
+  "label": "v2 point sources 3.5",
+  "fragment": "point sources beside a galaxy (3.5 per cent)",
+  "pass": true
+ },
+ {
+  "label": "v2 companions 2.9",
+  "fragment": "unlensed companions (2.9 per cent)",
+  "pass": true
+ },
+ {
+  "label": "S rings 20",
+  "fragment": "flags 20 per cent of procedural rings, 9.4 per cent of real mergers and 8.3 per cent of real spirals",
+  "pass": true
+ },
+ {
+  "label": "pairs vs parent",
+  "fragment": "92.8 per cent of pairs",
+  "pass": true
+ },
+ {
+  "label": "pairs vs companion",
+  "fragment": "in only 78.3 per cent",
+  "pass": true
+ },
+ {
+  "label": "S pairs with realistic companions",
+  "fragment": "in only 59 per cent of pairs",
+  "pass": true
+ },
+ {
+  "label": "ECE",
+  "fragment": "calibration error is 0.022",
+  "pass": true
+ },
+ {
+  "label": "features quasar matched AUC",
+  "fragment": "matched AUC of 0.846",
+  "pass": true
+ },
+ {
+  "label": "features 8 of 12",
+  "fragment": "recovers 8 of the 12",
+  "pass": true
+ },
+ {
+  "label": "theta_E RMS",
+  "fragment": "RMS error of 0.373\\as\\ ($r=0.857$; always predicting the mean gives 0.723",
+  "pass": true
+ },
+ {
+  "label": "theta_E z std",
+  "fragment": "dispersion 0.90; 76.5 and 97.0 per cent",
+  "pass": true
+ },
+ {
+  "label": "q not measured",
+  "fragment": "($r=0.34$; RMS error 0.158 against 0.169",
+  "pass": true
+ },
+ {
+  "label": "arc S/N dex",
+  "fragment": "to 0.17~dex",
+  "pass": true
+ },
+ {
+  "label": "SLACS theta v2",
+  "fragment": "($r=0.20$, RMSE 0.43\\as)",
+  "pass": true
+ },
+ {
+  "label": "SLACS theta S",
+  "fragment": "($r=0.19$, RMSE 0.33\\as)",
+  "pass": true
+ },
+ {
+  "label": "SLACS constant",
+  "fragment": "a constant at its median output gives 0.32\\as",
+  "pass": true
+ },
+ {
+  "label": "member AUCs",
+  "fragment": "Huang AUCs of 0.929, 0.923 and 0.931",
+  "pass": true
+ },
+ {
+  "label": "sim completeness thetaE<0.9",
+  "fragment": "recovers 13 per cent of simulated lenses",
+  "pass": true
+ },
+ {
+  "label": "Huang excess colours",
+  "fragment": "$g-r=+1.11$ and $r-z=+0.86$ at a median significance of 51",
+  "pass": true
+ },
+ {
+  "label": "training lenses 0.82",
+  "fragment": "$g-r=+0.82$ (95 per cent interval 0.77--0.85)",
+  "pass": true
+ },
+ {
+  "label": "training lenses count",
+  "fragment": "the 1,645 real training lenses",
+  "pass": true
+ },
+ {
+  "label": "v2 sims colours",
+  "fragment": "($+1.10$, $+0.78$ and 79)",
+  "pass": true
+ },
+ {
+  "label": "A_cal bank colours",
+  "fragment": "from 1.00 to 0.77",
+  "pass": true
+ },
+ {
+  "label": "arm A row",
+  "fragment": "A & no & no & 0.665",
+  "pass": true
+ },
+ {
+  "label": "arm A SLACS/CASTLES/BELLS",
+  "fragment": "& 0.711 & 0.824 & 0.835 & 4.7\\%",
+  "pass": true
+ },
+ {
+  "label": "arm AW row",
+  "fragment": "AW & no & yes & 0.668",
+  "pass": true
+ },
+ {
+  "label": "arm AW SLACS/CASTLES/BELLS",
+  "fragment": "& 0.716 & 0.849 & 0.813 & 10.1\\%",
+  "pass": true
+ },
+ {
+  "label": "arm BnoW row",
+  "fragment": "BnoW & yes & no & 0.913",
+  "pass": true
+ },
+ {
+  "label": "arm BnoW SLACS/CASTLES/BELLS",
+  "fragment": "& 0.731 & 0.865 & 0.813 & 52.8\\%",
+  "pass": true
+ },
+ {
+  "label": "arm B row",
+  "fragment": "B & yes & yes & 0.900",
+  "pass": true
+ },
+ {
+  "label": "arm B SLACS/CASTLES/BELLS",
+  "fragment": "& 0.730 & 0.878 & 0.842 & 43.2\\%",
+  "pass": true
+ },
+ {
+  "label": "arm A20 values",
+  "fragment": "& 0.680 & 0.837 & 0.779 & 2.9\\%",
+  "pass": true
+ },
+ {
+  "label": "arm A_cal values",
+  "fragment": "& 0.707 & 0.809 & 0.862 & 6.1\\%",
+  "pass": true
+ },
+ {
+  "label": "contrast B-AW|LAST|huang",
+  "fragment": "$+0.233$ [$+0.204$, $+0.264$]",
+  "pass": true
+ },
+ {
+  "label": "contrast BnoW-A|LAST|huang",
+  "fragment": "$+0.248$ [$+0.215$, $+0.279$]",
+  "pass": true
+ },
+ {
+  "label": "contrast AW-A|LAST|huang",
+  "fragment": "$+0.003$ [$-0.013$, $+0.016$]",
+  "pass": true
+ },
+ {
+  "label": "contrast B-BnoW|LAST|huang",
+  "fragment": "$-0.013$ [$-0.020$, $-0.006$]",
+  "pass": true
+ },
+ {
+  "label": "contrast A_cal-A|LAST|huang",
+  "fragment": "$-0.017$ [$-0.037$, $+0.003$]",
+  "pass": true
+ },
+ {
+  "label": "contrast FIXED20-A:LAST|huang",
+  "fragment": "$-0.009$ [$-0.026$, $+0.007$]",
+  "pass": true
+ },
+ {
+  "label": "contrast FIXED20-A:LAST|bells",
+  "fragment": "$-0.056$ [$-0.116$, $-0.003$]",
+  "pass": true
+ },
+ {
+  "label": "contrast A:REAL-LAST|huang",
+  "fragment": "$+0.014$ [$+0.010$, $+0.018$]",
+  "pass": true
+ },
+ {
+  "label": "contrast B-AW|LAST|bells",
+  "fragment": "$+0.029$ [$-0.005$, $+0.068$]",
+  "pass": true
+ },
+ {
+  "label": "contrast BnoW-A|LAST|bells",
+  "fragment": "$-0.022$ [$-0.076$, $+0.029$]",
+  "pass": true
+ },
+ {
+  "label": "contrast A_cal-A|LAST|bells",
+  "fragment": "$+0.027$ [$-0.006$, $+0.066$]",
+  "pass": true
+ },
+ {
+  "label": "contrast B-AW|LAST|slacs_a",
+  "fragment": "$+0.014$ [$-0.004$, $+0.032$]",
+  "pass": true
+ },
+ {
+  "label": "contrast BnoW-A|LAST|slacs_a",
+  "fragment": "$+0.020$ [$+0.004$, $+0.039$]",
+  "pass": true
+ },
+ {
+  "label": "A minus deflector SLACS",
+  "fragment": "by 0.18 (paired 95 per cent interval 0.10--0.27)",
+  "pass": true
+ },
+ {
+  "label": "A minus deflector BELLS",
+  "fragment": "on BELLS $+0.05$ ($-0.07$ to $+0.19$)",
+  "pass": true
+ },
+ {
+  "label": "A minus deflector Huang",
+  "fragment": "($-0.05$ to $+0.06$)",
+  "pass": true
+ },
+ {
+  "label": "search high all",
+  "fragment": "0.48\\% [0.37, 0.62] (55)",
+  "pass": true
+ },
+ {
+  "label": "search high box",
+  "fragment": "3.11\\% [2.02, 4.76] (20)",
+  "pass": true
+ },
+ {
+  "label": "search high outside",
+  "fragment": "0.32\\% [0.23, 0.45] (35)",
+  "pass": true
+ },
+ {
+  "label": "search candidate all",
+  "fragment": "5.23\\% [4.83, 5.65] (603)",
+  "pass": true
+ },
+ {
+  "label": "hotspot OR",
+  "fragment": "from 10.0 (5.7--17.4) to 3.4 (1.2--9.7)",
+  "pass": true
+ },
+ {
+  "label": "hotspot PSF z",
+  "fragment": "1.06\\as\\ in $z$ against 1.39\\as",
+  "pass": true
+ },
+ {
+  "label": "hotspot ebv",
+  "fragment": "(0.098 against 0.061)",
+  "pass": true
+ },
+ {
+  "label": "hotspot depth r/z",
+  "fragment": "0.2 and 0.4 magnitudes deeper",
+  "pass": true
+ },
+ {
+  "label": "hotspot training lenses",
+  "fragment": "holds 8 of the 1,659 real training candidates, 0.01 per search galaxy against 0.15",
+  "pass": true
+ },
+ {
+  "label": "grader AUCs",
+  "fragment": "AUCs of 0.94 (0.82--1.00) and 0.90 (0.75--1.00)",
+  "pass": true
+ },
+ {
+  "label": "grader A/B counts",
+  "fragment": "rated 9 of the 10 lenses A or B and 1 of the 10 galaxies, the other 7 and none",
+  "pass": true
+ },
+ {
+  "label": "kappa all",
+  "fragment": "$\\kappa=0.49$, 0.29--0.66, over all 60 objects",
+  "pass": true
+ },
+ {
+  "label": "kappa search",
+  "fragment": "($\\kappa=0.29$, 0.09--0.49)",
+  "pass": true
+ },
+ {
+  "label": "hotspot grading rates",
+  "fragment": "rated A or B 17 and 0 per cent of those, against 55 and 18 per cent",
+  "pass": true
+ },
+ {
+  "label": "graded from hotspot",
+  "fragment": "Eighteen of the 40 search objects",
+  "pass": true
+ },
+ {
+  "label": "three candidates",
+  "fragment": "Three search galaxies were graded A or B by both authors",
+  "pass": true
+ },
+ {
+  "label": "possible 13",
+  "fragment": "A further 13 galaxies were graded A or B by one author only",
+  "pass": true
+ },
+ {
+  "label": "negative contamination",
+  "fragment": "Six of Doppel's 7,054 parent galaxies",
+  "pass": true
+ },
+ {
+  "label": "literature: SLACS ratio",
+  "fragment": "median ratio 1.102",
+  "pass": true
+ }
+]

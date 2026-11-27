@@ -1,0 +1,50 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{txfonts}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,array,enumitem,xcolor,caption,titlesec,microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.0ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.5ex}{0.5ex}
+\setlength{\parskip}{0pt}\setlength{\parindent}{1.2em}
+\setlist{nosep,leftmargin=1.6em}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.8}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\newcommand{\as}{$^{\prime\prime}$}
+\newcommand{\tE}{\theta_{\rm E}}
+\newcommand{\mS}{\textsf{S}}
+\newcommand{\mG}{\textsf{G}}
+\newcommand{\Msun}{M_\odot}
+\DeclareRobustCommand{\pend}[1]{\textsuperscript{\hyperlink{P#1}{\textcolor{red!75!black}{\textsf{\scriptsize[P#1]}}}}}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Automated Identification of Strong Gravitational Lens Candidates among SDSS Galaxies Using Deep Learning\par}
+\medskip
+{\large GLASS: a compact residual network for lens finding and Einstein-radius estimation in DESI Legacy Surveys imaging\par}
+\medskip
+{\large Vihaan Kshirsagar and Manan Mathur Chakravarty\par}
+\smallskip
+{\normalsize Heritage International Xperiential School, Gurugram, Haryana, India\par}
+\smallskip
+November 2026 \quad$\cdot$\quad Revision 5 draft (see the revision record on the last pages)
+\end{center}
+
+\begin{abstract}
+\noindent Strong gravitational lenses are rare, so an automated search must rank candidates at a controlled false-positive rate. We test what a convolutional neural network trained on simulated lenses in DESI Legacy Surveys images of SDSS-selected galaxies learns, and how its real-lens performance should be measured. A first model reaches an area under the ROC curve (AUC) of 0.951 on simulated lenses and 0.740 on 407 imaging-selected lens candidates against its companion-injected negatives, but 0.50 against real galaxies matched in deflector properties: its apparent success came from the host-galaxy population and from synthetic companions bluer than any real galaxy. A perturbation probe exposed a normalisation defect. A second model, with realistic arcs, ordinary galaxies and look-alikes as negatives, and lower-graded real candidates as positives, reaches a matched AUC of 0.922. At a validation-fixed threshold flagging 0.6 per cent of ordinary galaxies, it recovers 66.6, 5.9 and 50 per cent of the imaging-selected candidates, spectroscopically selected SLACS lenses and lensed quasars, and 5 of 24 independent BELLS lenses. On BELLS a deflector-only classifier outranks the network against ordinary galaxies, and its lead against matched galaxies is not resolved. A pre-registered retraining experiment shows that realistic simulations alone beat that baseline on SLACS but not on the other samples, that real training lenses add about 0.24 only on the sample sharing their selection, and that no simulation-only stopping rule helps. Lenses with Einstein radii below one seeing disc (about 1.3 arcsec) are largely missed. Real-lens AUCs need ordinary-galaxy negatives and a deflector-only baseline.
+\end{abstract}
+
+\input{s1}
+\input{s2}
+\input{s3}
+\input{s4}
+\input{s5b}
+\input{back}
+\input{rec}
+\end{document}

@@ -1,0 +1,62 @@
+\section{Data}\label{sec:data}
+
+A CNN learns whatever separates its two classes most easily. If anything other than lensing morphology separates them (colour, brightness, image source, the host-galaxy population) the network will learn that instead, score well on held-out data built the same way, and fail on the sky. This section describes the data of both models and the samples used to judge them (Table~\ref{tab:data}).
+
+\begin{table}[t]
+\caption{The data. Model~\mS's simulated splits derive from 1,501 SDSS-selected parent galaxies, each contributing three simulated lenses and one companion-injected negative (plus SLACS grade-X systems). Doppel's stamp bank derives from 7,054 parents and contains simulated lenses, real candidates, plain galaxies and look-alikes. Splits are by parent galaxy. Model~\mS\ never uses the real-lens samples for training, model selection or threshold choice; Section~\ref{sec:proto} sets out how Doppel used them.}\label{tab:data}
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.0cm}r>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+\textbf{Set} & \textbf{Content} & \textbf{Stamps} & \textbf{Use}\\
+\midrule
+Model \mS, train / val. / test & 3:1 simulated lenses : companion negatives & 4,217 / 952 / 877 & fitting / checkpoint and thresholds / simulated evaluation\\
+Doppel, train & 19,552 simulated lenses, 1,385 real candidates, 25,127 negatives & 46,064 & fitting\\
+Doppel, validation & 3,228 simulated, 274 real candidates, 5,513 negatives & 9,015 & checkpoint, calibration, thresholds\\
+Doppel, test & 3,093 simulated lenses; 5,286 negatives, 998 of them plain galaxies & 8,379 & simulated evaluation; negatives for every real-lens AUC\\
+\midrule
+Huang et al. (2021), score $\ge3$ & lens candidates, imaging selection & 407 & benchmark (reused)\\
+SLACS grade A & lenses, spectroscopic selection & 68 & benchmark\\
+CASTLES & lensed quasars & 12 & out-of-distribution benchmark\\
+BELLS, HST-confirmed & lenses, spectroscopic selection & 24 & independent test, scored once\\
+Search sample & unused SDSS-selected galaxies & 11,540 & blind search and grading\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Imaging and target galaxies}
+
+Targets come from the SDSS DR16 spectroscopic catalogue (York et al., 2000; Ahumada et al., 2020). Model~\mS's 1,501 parent galaxies have $0.15<z_{\rm spec}<0.35$ and $r<18.5$, resembling the SLACS deflectors; they turned out to be 70 per cent at right ascension 0--$30^\circ$, because the catalogue query returned its first rows rather than a random sample. For Doppel the catalogue was queried in right-ascension slices across the footprint and extended to luminous red galaxies at $z\sim0.5$ and $r\sim20.5$, giving 18,294 galaxies, of which 5,553 new parents passed the quality gates and joined the 1,501 of model~\mS. All images are FITS cutouts from the DESI Legacy Imaging Surveys DR9 in $g$, $r$ and $z$ at the native 0.262\as\ per pixel, stored as $96\times96$-pixel (25.2\as) arrays in nanomaggies (1 nanomaggy $=3.631~\mu$Jy). We use FITS rather than the service's JPEG cutouts because those are stretched and quantised to 8 bits, which puts a realistic arc below one quantisation unit. A stamp is kept only if a source is detected within 2\as\ of the centre at $\ge8\sigma$ ($\ge5\sigma$ for real lenses), at most 20 per cent of pixels are exactly zero, and all pixels are finite.
+
+\subsection{Real-lens samples}\label{sec:realsamples}
+
+The real-lens samples have deliberately different selection functions. SLACS (Bolton et al., 2006, 2008) found candidates as second-redshift emission lines in SDSS spectra and confirmed them with HST imaging; the 68 grade-A systems that pass the gates form a sample, with published SIE radii of median 1.17\as\ (0.69--1.78\as), and 42 grade-X systems (ruled out by imaging) serve as hard negatives. The Huang et al. (2021) catalogue lists 1,312 Legacy Surveys candidates found by a residual network and given a mean visual-inspection score (2 to 4 in the catalogue); the 415 scored at least 3, of which 407 pass the gates, form an imaging-selected sample at the resolution of our training data. They are candidates, not confirmed lenses: 27 of the 407 have since been confirmed with HST imaging (Huang et al., 2026), and the rest have not been followed up. Because they were found by a CNN, this sample may favour lenses that CNNs find easy. CASTLES (Mu\~noz et al., 1998) contributes 12 lensed quasars; since the simulator of model~\mS\ produces no point-like images, for that model they are an out-of-distribution test. All catalogue positions are queried programmatically from VizieR (Ochsenbein et al., 2000).
+
+A fourth sample was added in this revision because the first three have all been used to judge the models (Section~\ref{sec:proto}). It consists of the 25 BELLS lenses confirmed with HST imaging (Brownstein et al., 2012), selected, like SLACS, from second-redshift emission lines, here in BOSS spectra, with deflectors at redshift $\sim0.5$; positions are from the compilation of Shu et al. (2018). Its selection rules were written down and fixed before any system was scored. A system is excluded if it lies within 20\as\ of any real training lens, any entry of the catalogues Doppel trains or is tested on, any SLACS or CASTLES system, any parent galaxy of either model or any search galaxy, or if its stamp cross-correlates with a training or evaluation stamp centred within 60\as. One system was excluded, a galaxy that Doppel had used as a parent, and so as a negative; the remaining 24 pass the gates. We first planned to use the 51 HST-confirmed lenses of the DESI Strong Lens Foundry (Huang et al., 2026), but all 51 lie within 20\as\ of objects already in our data.
+
+\subsection{Search sample}\label{sec:searchsample}
+
+The search sample is every galaxy of Doppel's 18,294-galaxy catalogue query that is not within 3\as\ of a parent of either model or of model~\mS's earlier held-out set: 12,634 galaxies. Known lenses were not removed, so that recovering them is a check. Of the 12,634, 11,540 passed the gates (961 downloads failed, 98 lay outside the imaging footprint and 35 had no central source). The search, its thresholds, review budget and grading rule were fixed in a protocol written before any search galaxy was scored (Section~\ref{sec:search}).
+
+\subsection{Simulated lenses}\label{sec:sims}
+
+Real lenses are too few to train on alone, so the positive class is mainly simulated. Every simulated positive is a \textit{real} galaxy stamp with a ray-traced lensed source added, so background, noise, neighbours and deflector are all real. The deflector is an SIE with external shear (Section~\ref{sec:lenseq}); the source is an elliptical S\'ersic profile (Ciotti and Bertin, 1999), for Doppel also with star-forming clumps or a point-like quasar. The lens equation is solved on a supersampled grid, block-averaged to native pixels and convolved with a Gaussian PSF of about 1.2\as. Einstein radii and axis ratios are drawn uniformly, so that performance can be measured with similar numbers of systems in every bin; this is an experimental choice, not a claim about the real population. The arc's peak surface brightness is set relative to the deflector's, not to the sky noise,
+\begin{equation}\label{eq:amp}
+A=\max\left(C\,I_{\rm defl,peak},\;S\,\sigma_{\rm sky}\right),
+\end{equation}
+following Petrillo et al. (2017), who set the source peak at 2--20 per cent of the deflector peak. An early version of the pipeline scaled arcs to the sky noise; by the project's notes (no log of that run survives) it reached an AUC of 0.958 on simulations and 0.325 on real lenses.
+
+\para{Realism.} Whether the simulated arcs resemble real ones was not measured when model~\mS\ was trained. Measuring the non-axisymmetric excess light at 1--4\as\ in the same way on real and simulated stamps, the 407 Huang et al. (2021) candidates have median excess colours $g-r=+1.11$ and $r-z=+0.86$ at a median significance of 51; the simulations behind model~\mS\ have $-0.11$, $+0.04$ and 195. Its arcs were bluer than any real arc and about four times too prominent, and its injected companions shared those colours. Doppel's simulations draw source colours and contrasts to match the measured distributions ($+1.10$, $+0.78$ and 79) and cover area-equivalent Einstein radii of 0.5--3.5\as. The population they were matched to is the Huang evaluation sample itself. Measured the same way, the 1,645 real training lenses, disjoint from every evaluation set, have a bluer excess, $g-r=+0.82$ (95 per cent interval 0.77--0.85). The measured excess also includes deflector light that the azimuthal model leaves behind, so it approximates the arc colour rather than measuring it. Section~\ref{sec:rqb} tests whether this calibration flattered the simulation-only results.
+
+\subsection{Negatives and real positives}\label{sec:neg}
+
+\para{Model \mS.} Each parent contributes both classes: the negative is the same stamp carrying one or two unlensed companions at the arcs' radii (0.5--3\as), with the same colour distribution, brightness scaling and PSF as the arcs. The intended difference is morphology; colour, brightness and radius are matched in distribution rather than pair by pair. Every negative of model~\mS\ therefore carries an injected companion, and its training set contains no example of the commonest object on the sky, a massive galaxy with nothing beside it.
+
+\para{Doppel.} The negatives are plain galaxies with nothing injected; unlensed companions whose colours can differ from the arcs'; seven procedural look-alikes (spiral, ring, tidal feature, edge-on disc, merger with a real galaxy, saturated star, point source); and real Galaxy Zoo DECaLS spirals, edge-on discs, mergers and artefacts (Walmsley et al., 2022). The positives are simulated lenses plus 1,659 real candidates from Huang et al. (2020), Jacobs et al. (2019) and the part of Huang et al. (2021) scored below 3, weighted by grade, after removing anything within 5\as\ of an evaluation lens. These candidates share the selection of the Huang test sample, though not its objects. Parent-derived stamps are re-weighted so that their deflectors match those of the real training lenses.
+
+\subsection{Preprocessing and splits}\label{sec:prep}
+
+Stamps are cropped to the $64\times64$-pixel (16.8\as) network input and never resampled. Each band is normalised by its own sky and compressed with an inverse hyperbolic sine,
+\begin{equation}\label{eq:stretch}
+z=\frac{x-{\rm median}(x)}{\sigma},\qquad \sigma=\max\left(1.4826\,{\rm MAD}(x),\,\sigma_{\rm floor}\right),\qquad x'=\frac{{\rm asinh}(z/Q)}{{\rm asinh}(z_{\max}/Q)},
+\end{equation}
+with $Q=3$ and $z_{\max}=60$. The noise floor $\sigma_{\rm floor}$ matters. Model~\mS\ used 0.5, a value set when stamps were 8-bit images; in nanomaggies the sky noise is 0.003--0.03, so the floor exceeded it in every stamp, the divisor became a constant, absolute flux and raw colour reached the network, and a $10\sigma$ feature meant to map to 0.52 of the input range mapped to 0.005--0.05. Model~\mG\ corrects the floor to $10^{-6}$ (Section~\ref{sec:models}); Doppel has no floor at all, so scaling any band's flux leaves its input exactly unchanged, and it stores every preprocessing constant in its checkpoints. During training each stamp receives a random element of the dihedral group $D_4$, a random crop offset of up to $\pm4$ pixels and a small amount of Gaussian noise. Each parent galaxy is assigned to one split by hashing its name (boundaries 0.70 and 0.85), so all stamps derived from a galaxy fall in the same split.

@@ -1,0 +1,143 @@
+[legacy_dr9] 12634 unused parents -> data\glass\cutouts\search_unused
+  [100/12634] kept=80 fetch rate 0.73 stamps/s
+  [200/12634] kept=116 fetch rate 0.33 stamps/s
+  [300/12634] kept=179 fetch rate 0.37 stamps/s
+  [400/12634] kept=266 fetch rate 0.51 stamps/s
+  [500/12634] kept=360 fetch rate 0.57 stamps/s
+  [600/12634] kept=455 fetch rate 0.63 stamps/s
+  [700/12634] kept=550 fetch rate 0.70 stamps/s
+  [800/12634] kept=649 fetch rate 0.76 stamps/s
+  [900/12634] kept=749 fetch rate 0.81 stamps/s
+  [1000/12634] kept=847 fetch rate 0.82 stamps/s
+  [1100/12634] kept=900 fetch rate 0.78 stamps/s
+  [1200/12634] kept=992 fetch rate 0.80 stamps/s
+  [1300/12634] kept=1070 fetch rate 0.81 stamps/s
+  [1400/12634] kept=1155 fetch rate 0.84 stamps/s
+  [1500/12634] kept=1254 fetch rate 0.90 stamps/s
+  [1600/12634] kept=1353 fetch rate 0.90 stamps/s
+  [1700/12634] kept=1356 fetch rate 0.76 stamps/s
+  [1800/12634] kept=1382 fetch rate 0.70 stamps/s
+  [1900/12634] kept=1482 fetch rate 0.75 stamps/s
+  [2000/12634] kept=1582 fetch rate 0.79 stamps/s
+  [2100/12634] kept=1682 fetch rate 0.82 stamps/s
+  [2200/12634] kept=1781 fetch rate 0.86 stamps/s
+  [2300/12634] kept=1881 fetch rate 0.88 stamps/s
+  [2400/12634] kept=1981 fetch rate 0.90 stamps/s
+  [2500/12634] kept=2081 fetch rate 0.94 stamps/s
+  [2600/12634] kept=2181 fetch rate 0.97 stamps/s
+  [2700/12634] kept=2281 fetch rate 0.99 stamps/s
+  [2800/12634] kept=2381 fetch rate 1.02 stamps/s
+  [2900/12634] kept=2481 fetch rate 1.04 stamps/s
+  [3000/12634] kept=2581 fetch rate 1.07 stamps/s
+  [3100/12634] kept=2681 fetch rate 1.11 stamps/s
+  [3200/12634] kept=2781 fetch rate 1.12 stamps/s
+  [3300/12634] kept=2881 fetch rate 1.15 stamps/s
+  [3400/12634] kept=2981 fetch rate 1.19 stamps/s
+  [3500/12634] kept=3081 fetch rate 1.20 stamps/s
+  [3600/12634] kept=3181 fetch rate 1.22 stamps/s
+  [3700/12634] kept=3281 fetch rate 1.24 stamps/s
+  [3800/12634] kept=3381 fetch rate 1.26 stamps/s
+  [3900/12634] kept=3480 fetch rate 1.29 stamps/s
+  [4000/12634] kept=3580 fetch rate 1.31 stamps/s
+  [4100/12634] kept=3680 fetch rate 1.32 stamps/s
+  [4200/12634] kept=3780 fetch rate 1.33 stamps/s
+  [4300/12634] kept=3880 fetch rate 1.37 stamps/s
+  [4400/12634] kept=3980 fetch rate 1.37 stamps/s
+  [4500/12634] kept=4080 fetch rate 1.40 stamps/s
+  [4600/12634] kept=4180 fetch rate 1.42 stamps/s
+  [4700/12634] kept=4280 fetch rate 1.43 stamps/s
+  [4800/12634] kept=4379 fetch rate 1.46 stamps/s
+  [4900/12634] kept=4479 fetch rate 1.47 stamps/s
+  [5000/12634] kept=4578 fetch rate 1.48 stamps/s
+  [5100/12634] kept=4678 fetch rate 1.49 stamps/s
+  [5200/12634] kept=4777 fetch rate 1.50 stamps/s
+  [5300/12634] kept=4877 fetch rate 1.50 stamps/s
+  [5400/12634] kept=4977 fetch rate 1.51 stamps/s
+  [5500/12634] kept=5076 fetch rate 1.51 stamps/s
+  [5600/12634] kept=5174 fetch rate 1.50 stamps/s
+  [5700/12634] kept=5272 fetch rate 1.50 stamps/s
+  [5800/12634] kept=5369 fetch rate 1.51 stamps/s
+  [5900/12634] kept=5460 fetch rate 1.50 stamps/s
+  [6000/12634] kept=5542 fetch rate 1.49 stamps/s
+  [6100/12634] kept=5626 fetch rate 1.49 stamps/s
+  [6200/12634] kept=5699 fetch rate 1.48 stamps/s
+  [6300/12634] kept=5765 fetch rate 1.44 stamps/s
+  [6400/12634] kept=5832 fetch rate 1.42 stamps/s
+  [6500/12634] kept=5880 fetch rate 1.38 stamps/s
+  [6600/12634] kept=5941 fetch rate 1.36 stamps/s
+  [6700/12634] kept=6018 fetch rate 1.37 stamps/s
+  [6800/12634] kept=6113 fetch rate 1.38 stamps/s
+  [6900/12634] kept=6206 fetch rate 1.39 stamps/s
+  [7000/12634] kept=6303 fetch rate 1.39 stamps/s
+  [7100/12634] kept=6403 fetch rate 1.41 stamps/s
+  [7200/12634] kept=6500 fetch rate 1.42 stamps/s
+  [7300/12634] kept=6600 fetch rate 1.43 stamps/s
+  [7400/12634] kept=6694 fetch rate 1.43 stamps/s
+  [7500/12634] kept=6784 fetch rate 1.45 stamps/s
+  [7600/12634] kept=6869 fetch rate 1.45 stamps/s
+  [7700/12634] kept=6947 fetch rate 1.44 stamps/s
+  [7800/12634] kept=6971 fetch rate 1.37 stamps/s
+  [7900/12634] kept=7063 fetch rate 0.15 stamps/s
+  [8000/12634] kept=7163 fetch rate 0.15 stamps/s
+  [8100/12634] kept=7263 fetch rate 0.15 stamps/s
+  [8200/12634] kept=7362 fetch rate 0.16 stamps/s
+  [8300/12634] kept=7462 fetch rate 0.16 stamps/s
+  [8400/12634] kept=7561 fetch rate 0.16 stamps/s
+  [8500/12634] kept=7661 fetch rate 0.16 stamps/s
+  [8600/12634] kept=7761 fetch rate 0.16 stamps/s
+  [8700/12634] kept=7860 fetch rate 0.16 stamps/s
+  [8800/12634] kept=7960 fetch rate 0.17 stamps/s
+  [8900/12634] kept=8059 fetch rate 0.17 stamps/s
+  [9000/12634] kept=8156 fetch rate 0.17 stamps/s
+  [9100/12634] kept=8256 fetch rate 0.17 stamps/s
+  [9200/12634] kept=8354 fetch rate 0.17 stamps/s
+  [9300/12634] kept=8454 fetch rate 0.17 stamps/s
+  [9400/12634] kept=8554 fetch rate 0.17 stamps/s
+  [9500/12634] kept=8653 fetch rate 0.18 stamps/s
+  [9600/12634] kept=8753 fetch rate 0.18 stamps/s
+  [9700/12634] kept=8853 fetch rate 0.18 stamps/s
+  [9800/12634] kept=8953 fetch rate 0.18 stamps/s
+  [9900/12634] kept=9052 fetch rate 0.19 stamps/s
+  [10000/12634] kept=9151 fetch rate 0.19 stamps/s
+  [10100/12634] kept=9251 fetch rate 0.19 stamps/s
+  [10200/12634] kept=9350 fetch rate 0.19 stamps/s
+  [10300/12634] kept=9448 fetch rate 0.19 stamps/s
+  [10400/12634] kept=9547 fetch rate 0.19 stamps/s
+  [10500/12634] kept=9645 fetch rate 0.20 stamps/s
+  [10600/12634] kept=9745 fetch rate 0.20 stamps/s
+  [10700/12634] kept=9843 fetch rate 0.20 stamps/s
+  [10800/12634] kept=9943 fetch rate 0.20 stamps/s
+  [10900/12634] kept=10041 fetch rate 0.20 stamps/s
+  [11000/12634] kept=10141 fetch rate 0.20 stamps/s
+  [11100/12634] kept=10241 fetch rate 0.20 stamps/s
+  [11200/12634] kept=10340 fetch rate 0.21 stamps/s
+  [11300/12634] kept=10438 fetch rate 0.21 stamps/s
+  [11400/12634] kept=10522 fetch rate 0.21 stamps/s
+  [11500/12634] kept=10522 fetch rate 0.21 stamps/s
+  [11600/12634] kept=10619 fetch rate 0.21 stamps/s
+  [11700/12634] kept=10718 fetch rate 0.21 stamps/s
+  [11800/12634] kept=10816 fetch rate 0.21 stamps/s
+  [11900/12634] kept=10911 fetch rate 0.22 stamps/s
+  [12000/12634] kept=11008 fetch rate 0.22 stamps/s
+  [12100/12634] kept=11105 fetch rate 0.22 stamps/s
+  [12200/12634] kept=11201 fetch rate 0.22 stamps/s
+  [12300/12634] kept=11294 fetch rate 0.22 stamps/s
+  [12400/12634] kept=11375 fetch rate 0.22 stamps/s
+  [12500/12634] kept=11462 fetch rate 0.22 stamps/s
+  [12600/12634] kept=11520 fetch rate 0.22 stamps/s
+  [12634/12634] kept=11540 fetch rate 0.22 stamps/s
+  done: {'label': 'unused parents', 'requested': 12634, 'kept': 11540, 'rejected': 1094, 'seconds': 51927.9, 'fetched': 11673, 'fetch_rate_per_s': 0.225, 'reject_reasons': {'download_failed': 961, 'not_covered': 98, 'no_central_source': 35}}
+{
+  "label": "unused parents",
+  "requested": 12634,
+  "kept": 11540,
+  "rejected": 1094,
+  "seconds": 51927.9,
+  "fetched": 11673,
+  "fetch_rate_per_s": 0.225,
+  "reject_reasons": {
+    "download_failed": 961,
+    "not_covered": 98,
+    "no_central_source": 35
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "n_parents": 5553,
+ "n_matched_5as": 6,
+ "by_split": {
+  "train": 5,
+  "test": 1
+ },
+ "by_catalog": {
+  "Legacy Surveys (Hsu+ 2025, project table)": 2,
+  "Legacy Surveys DR9 series (Storfer+ 2024, project table)": 1,
+  "128-lens compilation (Shu+ 2018)": 1,
+  "S4TM (Shu+ 2017)": 1,
+  "HSC PDR2 (Shu+ 2022)": 1
+ }
+}

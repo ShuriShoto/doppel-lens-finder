@@ -1,0 +1,19 @@
+real lenses in training: True | deflector matching: True | selection: real | device: cuda
+train 46064 stamps {('companion', 0): 4888, ('plain', 0): 4775, ('procedural', 0): 14644, ('real_artefact', 0): 156, ('real_contaminant', 0): 664, ('real_lens', 1): 1385, ('sim', 1): 19552}
+val   7094 stamps {('companion', 0): 835, ('plain', 0): 820, ('procedural', 0): 2502, ('real_artefact', 0): 26, ('real_contaminant', 0): 131, ('real_lens', 1): 274, ('sim', 1): 2506}
+GLASSNet 1,204,313 parameters, seed 7
+no saved state at models/glass/exp_controlled/ctl_B_s7.state.pt; starting from epoch 1
+deflector matching: {'applied': True, 'separability_auc': 0.9174542499102198, 'effective_sample_fraction': 0.45115937925766797}
+validation deflector matching: effective n 153 of 820
+ep   1 loss   0.288 det 0.691 | AUC all 0.5904 real 0.8055 matched 0.5539 | TPR@1% all 0.041 real 0.182 | thetaRMSE 1.024 | sel 0.2593 * | 33+14s
+ep   2 loss  -0.819 det 0.671 | AUC all 0.6142 real 0.8053 matched 0.5787 | TPR@1% all 0.031 real 0.109 | thetaRMSE 0.774 | sel 0.2397 | 34+12s
+ep   3 loss  -0.925 det 0.660 | AUC all 0.6233 real 0.8488 matched 0.7028 | TPR@1% all 0.022 real 0.077 | thetaRMSE 0.647 | sel 0.2671 * | 32+14s
+ep   4 loss  -1.030 det 0.648 | AUC all 0.6377 real 0.8651 matched 0.7523 | TPR@1% all 0.029 real 0.062 | thetaRMSE 0.627 | sel 0.2810 * | 32+13s
+ep   5 loss  -1.073 det 0.637 | AUC all 0.6567 real 0.8804 matched 0.7815 | TPR@1% all 0.044 real 0.117 | thetaRMSE 1.011 | sel 0.3141 * | 31+14s
+ep   6 loss  -1.142 det 0.618 | AUC all 0.6705 real 0.8942 matched 0.8179 | TPR@1% all 0.050 real 0.146 | thetaRMSE 0.769 | sel 0.3381 * | 32+14s
+ep   7 loss  -1.175 det 0.603 | AUC all 0.6829 real 0.9118 matched 0.8452 | TPR@1% all 0.061 real 0.215 | thetaRMSE 0.700 | sel 0.3738 * | 36+15s
+ep   8 loss  -1.225 det 0.599 | AUC all 0.6922 real 0.9227 matched 0.8627 | TPR@1% all 0.060 real 0.201 | thetaRMSE 0.569 | sel 0.3744 * | 34+12s
+.026 det 0.648 | AUC all 0.6397 real 0.8652 matched 0.7410 | TPR@1% all 0.029 real 0.066 | thetaRMSE 0.636 | sel 0.2785 * | 30+13s
+ep   5 loss  -1.071 det 0.636 | AUC all 0.6515 real 0.8886 matched 0.7976 | TPR@1% all 0.044 real 0.109 | thetaRMSE 2.010 | sel 0.3169 * | 30+14s
+ep   6 loss  -1.135 det 0.620 | AUC all 0.6709 real 0.9007 matched 0.8205 | TPR@1% all 0.053 real 0.164 | thetaRMSE 0.845 | sel 0.3460 * | 29+14s
+ep   7 loss  -1.180 det 0.603 | AUC all 0.6864 real 0.9188 matched 0.8571 | TPR@1% all 0.064 real 0.226 | thetaRMSE 0.704 | sel 0.3826 * | 35+16s

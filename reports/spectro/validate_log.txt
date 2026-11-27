@@ -1,0 +1,158 @@
+SLACS systems: 131 {'A': 70, 'X': 42, 'B': 19}
+  with an SDSS spectrum within 2 arcsec: 131
+controls: 500 drawn, 500 with a spectrum
+{
+ "thresholds": {
+  "multi": 6.0,
+  "oii": 7.0,
+  "dz_match": 0.01
+ },
+ "slacs": {
+  "n": 131,
+  "n_ok": 131,
+  "detected": 110,
+  "rate": 0.8396946564885496,
+  "by_rule": {
+   "multi": 96,
+   "oii": 14
+  },
+  "recovered_correct_z": 109,
+  "recovery": 0.8320610687022901,
+  "detected_wrong_z": 1,
+  "recovery_95ci": [
+   0.7588000965974689,
+   0.8864013842511712
+  ]
+ },
+ "controls": {
+  "n": 500,
+  "n_ok": 500,
+  "detected": 11,
+  "rate": 0.022,
+  "by_rule": {
+   "oii": 7,
+   "multi": 4
+  },
+  "rate_95ci": [
+   0.01232788016714588,
+   0.03896125514839773
+  ]
+ },
+ "slacs_by_grade": {
+  "A": {
+   "n": 70,
+   "n_ok": 70,
+   "detected": 59,
+   "rate": 0.8428571428571429,
+   "by_rule": {
+    "multi": 49,
+    "oii": 10
+   },
+   "recovered_correct_z": 59,
+   "recovery": 0.8428571428571429,
+   "detected_wrong_z": 0,
+   "recovery_95ci": [
+    0.7401153685651781,
+    0.9099247172401131
+   ]
+  },
+  "B": {
+   "n": 19,
+   "n_ok": 19,
+   "detected": 17,
+   "rate": 0.8947368421052632,
+   "by_rule": {
+    "multi": 14,
+    "oii": 3
+   },
+   "recovered_correct_z": 17,
+   "recovery": 0.8947368421052632,
+   "detected_wrong_z": 0,
+   "recovery_95ci": [
+    0.686054495051583,
+    0.9706420586049034
+   ]
+  },
+  "X": {
+   "n": 42,
+   "n_ok": 42,
+   "detected": 34,
+   "rate": 0.8095238095238095,
+   "by_rule": {
+    "multi": 33,
+    "oii": 1
+   },
+   "recovered_correct_z": 33,
+   "recovery": 0.7857142857142857,
+   "detected_wrong_z": 1,
+   "recovery_95ci": [
+    0.6405986210195627,
+    0.8829433146894876
+   ]
+  }
+ },
+ "slacs_by_instrument": {
+  "BOSS": {
+   "n": 1,
+   "n_ok": 1,
+   "detected": 1,
+   "rate": 1.0,
+   "by_rule": {
+    "oii": 1
+   },
+   "recovered_correct_z": 1,
+   "recovery": 1.0,
+   "detected_wrong_z": 0,
+   "recovery_95ci": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "SDSS": {
+   "n": 130,
+   "n_ok": 130,
+   "detected": 109,
+   "rate": 0.8384615384615385,
+   "by_rule": {
+    "multi": 96,
+    "oii": 13
+   },
+   "recovered_correct_z": 108,
+   "recovery": 0.8307692307692308,
+   "detected_wrong_z": 1,
+   "recovery_95ci": [
+    0.7570453948460538,
+    0.8855052022777103
+   ]
+  }
+ },
+ "controls_by_instrument": {
+  "BOSS": {
+   "n": 243,
+   "n_ok": 243,
+   "detected": 9,
+   "rate": 0.037037037037037035,
+   "by_rule": {
+    "oii": 5,
+    "multi": 4
+   },
+   "rate_95ci": [
+    0.01960531419525786,
+    0.06887896074057141
+   ]
+  },
+  "SDSS": {
+   "n": 257,
+   "n_ok": 257,
+   "detected": 2,
+   "rate": 0.007782101167315175,
+   "by_rule": {
+    "oii": 2
+   },
+   "rate_95ci": [
+    0.0021366887793855555,
+    0.027926000607583393
+   ]
+  }
+ }
+}

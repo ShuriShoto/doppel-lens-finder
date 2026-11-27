@@ -1,0 +1,145 @@
+{
+ "rows": [
+  63458,
+  63458
+ ],
+ "aligned_keys_identical": true,
+ "identical_columns": {
+  "parent": true,
+  "split": true,
+  "kind": true,
+  "label": true,
+  "theta_e": true,
+  "lens_q": true,
+  "src_offset_frac": true,
+  "src_re": true,
+  "arc_contrast": true,
+  "shear_g1": true,
+  "shear_g2": true,
+  "config": true
+ },
+ "differing_columns": [
+  "row",
+  "colour_gr",
+  "arc_snr",
+  "neg_snr"
+ ],
+ "pixels_by_kind": {
+  "plain": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 1.0,
+   "max_abs_diff": 0.0
+  },
+  "sim_galaxy": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 0.005,
+   "max_abs_diff": 0.2666015625
+  },
+  "sim_quasar": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 1.0,
+   "max_abs_diff": 0.0
+  },
+  "companion": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 0.005,
+   "max_abs_diff": 0.3349609375
+  },
+  "spiral": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 0.01,
+   "max_abs_diff": 0.314453125
+  },
+  "tidal": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 1.0,
+   "max_abs_diff": 0.0
+  },
+  "ring": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 0.0,
+   "max_abs_diff": 0.22900390625
+  },
+  "edgeon": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 1.0,
+   "max_abs_diff": 0.0
+  },
+  "merger": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 1.0,
+   "max_abs_diff": 0.0
+  },
+  "artefact": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 1.0,
+   "max_abs_diff": 0.0
+  },
+  "pointsource": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 1.0,
+   "max_abs_diff": 0.0
+  },
+  "lenses_train": {
+   "n_checked": 200,
+   "fraction_pixel_identical": 1.0,
+   "max_abs_diff": 0.0
+  }
+ },
+ "excess_light_test_sims": {
+  "frozen_bank_v2": {
+   "n_measured": 400,
+   "n_total": 400,
+   "detected_fraction": 1.0,
+   "g_r": {
+    "median": 1.003,
+    "p16": 0.626,
+    "p84": 1.404
+   },
+   "r_z": {
+    "median": 0.784,
+    "p16": 0.571,
+    "p84": 1.038
+   },
+   "excess_snr": {
+    "median": 93.529,
+    "p16": 38.147,
+    "p84": 202.805
+   },
+   "excess_px": {
+    "median": 127.0,
+    "p16": 49.0,
+    "p84": 235.48
+   }
+  },
+  "cal_bank_A_cal": {
+   "n_measured": 400,
+   "n_total": 400,
+   "detected_fraction": 1.0,
+   "g_r": {
+    "median": 0.771,
+    "p16": 0.196,
+    "p84": 1.257
+   },
+   "r_z": {
+    "median": 0.781,
+    "p16": 0.57,
+    "p84": 1.038
+   },
+   "excess_snr": {
+    "median": 102.093,
+    "p16": 39.084,
+    "p84": 217.301
+   },
+   "excess_px": {
+    "median": 134.0,
+    "p16": 54.0,
+    "p84": 239.0
+   }
+  }
+ },
+ "targets": {
+  "training_lenses_g_r": 0.815192457898601,
+  "huang_evaluation_g_r": 1.1108884009857536
+ }
+}

@@ -1,0 +1,22 @@
+name,rank,score,band,sep_arcsec,lenscat_name,grading,type,mld,stein22,ref
+Pp212.7709p23.2324,5,0.9699793,high,0.1,DESI-212.7710+23.2324 | PS1J1411+2313,probable,galaxy,False,False,Huang et al. (2021) - arXiv:2005.04730 | Canameras et al. (2020) - arXiv:2004.13048
+Pp045.0813p04.4271,15,0.94296795,high,0.3,DESI-045.0813+04.4270,probable,galaxy,False,False,Huang et al. (2021) - arXiv:2005.04730
+Pp052.5505m00.3477,42,0.9066366,high,0.1,- | SDSSJ0330-0020 | J0330-0020 | SDSSJ0330-0020 | J0330-0020,confident,galaxy,True,False,Bolton et al. (2008) - arXiv:0805.1931 | Moustakas et al. (2012) - adsabs:2012hst..prop12833M | Cao et al. (2015) - arXiv:1509.07649 | Auger et al. (2009) - arXiv:0911.2471 | Leaf et al. (2018) - arXiv:1805.08640
+Pp044.8800p00.3290,45,0.9052705,high,5.0,CS82SL02:59:31+00:19:42,probable,galaxy,False,False,Moraes et al. (2014) - adsabs:2014RMxAC..44..202M
+Pp044.8812p00.3283,64,0.8894846,candidate,0.1,CS82SL02:59:31+00:19:42,probable,galaxy,False,False,Moraes et al. (2014) - adsabs:2014RMxAC..44..202M
+Pp024.5036p30.2746,164,0.823496,candidate,0.1,J0138+3016 | 1104,confident,galaxy,True,False,Moustakas et al. (2012) - adsabs:2012hst..prop12833M | Talbot et al. (2020) - arXiv:2007.09006
+Pp114.4017p32.2609,420,0.73600924,candidate,0.9,HSTJ073736.40+321540.3,confident,galaxy,True,False,Moustakas et al. (2012) - adsabs:2012hst..prop12833M
+Pp207.5030p43.0278,606,0.68058866,below,0.0,135000+430140,probable,cluster,False,False,https://arxiv.org/abs/2002.01611
+Pp052.4873m00.9315,655,0.6661043,below,0.2,SDSSJ0329-0055,probable,galaxy,False,False,https://ui.adsabs.harvard.edu/abs/2019yCat..18510048S/abstract
+Pp122.3287p24.9411,836,0.6308435,below,0.0,J0809+2456 | 334,confident,galaxy,True,False,Moustakas et al. (2012) - adsabs:2012hst..prop12833M | Talbot et al. (2020) - arXiv:2007.09006
+Pp318.8277p10.4968,1351,0.5424358,below,0.1,1,probable,galaxy,False,False,Talbot et al. (2022) - arXiv:2206.09902
+Pp347.1161p31.3042,1421,0.5335124,below,0.1,SDSSJ230827.85+311814.9,probable,galaxy,False,False,Shu et al. (2016) - arXiv:1604.01842
+Pp020.0696p30.4315,2437,0.42305386,below,0.1,1006 | J0120+3025,confident,galaxy,True,False,Talbot et al. (2020) - arXiv:2007.09006 | Moustakas et al. (2012) - adsabs:2012hst..prop12833M
+Pp218.0225p39.7417,5481,0.24920502,below,2.7,NSCS J143205+394429,probable,galaxy,False,False,Lopes et al. (2004) - doi:10.1086/423038
+Pp161.5288p41.8545,6536,0.20490453,below,0.1,-,probable,galaxy,False,False,Bolton et al. (2008) - arXiv:0805.1931
+Pp190.8567p50.2529,6776,0.19586642,below,6.0,NSCS J124325+501509,probable,galaxy,False,False,Lopes et al. (2004) - doi:10.1086/423038
+Pp030.2655p16.1919,6841,0.19337136,below,0.0,SDSSJ020103.73+161130.8,probable,galaxy,False,False,Shu et al. (2016) - arXiv:1604.01842
+Pp143.6048p60.5731,8133,0.14611414,below,0.4,-,probable,galaxy,False,False,Bolton et al. (2008) - arXiv:0805.1931
+Pp124.7145p49.6362,8155,0.14510135,below,0.0,1309 | J0818+4938,probable,galaxy,True,False,Talbot et al. (2020) - arXiv:2007.09006 | Moustakas et al. (2012) - adsabs:2012hst..prop12833M
+Pp117.9211p27.2758,9246,0.10605172,below,1.7,MG0751+2716,confident,galaxy,True,False,Moustakas et al. (2012) - adsabs:2012hst..prop12833M
+Pp112.4167p41.0723,10303,0.06948002,below,0.1,37,probable,galaxy,False,False,Talbot et al. (2022) - arXiv:2206.09902

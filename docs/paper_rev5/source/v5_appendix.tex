@@ -1,0 +1,182 @@
+\clearpage
+\appendix
+
+\section{Model \mS\ in detail}\label{app:s}
+
+This appendix records the analysis of the simulation-only baseline. Every result here is on model~\mS's own simulated test split, whose arcs and companions are unrealistic (Section~\ref{sec:sims}), unless a real sample is named.
+
+\subsection{Simulated test results}
+
+On the 877 simulated test stamps model~\mS\ reaches an AUC of $0.951^{+0.007}_{-0.006}$ (68 per cent bootstrap interval). At its validation-fixed 1 per cent threshold (0.792, no averaging) it recovers 419 of 651 test lenses (completeness $0.644\pm0.019$) and flags one of 226 negatives. Test-time averaging over the eight $D_4$ views raises its ROC-read completeness at 1 per cent from 0.685 to 0.727 at unchanged AUC. Model~\mG's threshold, chosen for 1 per cent on 241 validation negatives, realises 4.0 per cent on test, because so few negatives fix a threshold only approximately and a model with a sharper score distribution is more sensitive to that error; this is why Doppel's thresholds are set on 5,513 validation negatives.
+
+\subsection{Ablation and training variability}\label{app:abl}
+
+Six configurations of model~\mS's recipe were trained with seeds 1234 and 7 (Table~\ref{tab:abl}): the baseline production recipe; A, adding mixed precision and a five-epoch warm-up; and four configurations each adding one change to A. The original twelve runs were made on an RTX 4050 laptop GPU with PyTorch 2.11 on exactly this repository's dataset (manifest SHA-256 beginning \texttt{aa3390517274}); a summary of their run records was inspected, but the records and the code are not public. The baseline and \mG\ were re-run with the repository code, changing only the floor. Only the corrected floor produces a large change (Table~\ref{tab:ablres}): simulated AUC $0.945\to0.989$ in the original runs and $0.943\to0.988$ in the re-run, Huang AUC against the companion negatives $0.68\to0.84$ and $0.73\to0.88$. Blur-pool (C1) gives a small simulated gain; mixed precision, learned loss weighting (Kendall et al., 2018) and strided downsampling do not improve on the baseline beyond the seed spread. On real lenses training variability dominates: the seed SD of the SLACS AUC reaches 0.076 (baseline) and 0.061 (\mG), about twice a single run's bootstrap half-width, and the re-run's real-sample AUCs differ from the original per-run values by up to 0.18 (Table~\ref{tab:runs}). The corrected floor also lowers the $\tE$ RMSE of the detection-selected checkpoints from 0.23--0.25\as\ to 0.16--0.17\as, so with the corrected normalisation one checkpoint is better at both tasks than the production pair is at either.
+
+\begin{table}[!ht]
+\caption{Configurations in the ablation. The code that trained runs A--C2 is not public; the baseline and \mG\ are re-run with this repository's code. All share the optimiser, schedule, data and seeds of Table~\ref{tab:settings}, and are selected on validation ROC AUC.}\label{tab:abl}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Run} & \textbf{Change}\\
+\midrule
+Baseline & production detection recipe: fp32, no warm-up, max-pool, stretch floor 0.5\\
+A & + bf16 mixed precision and a 5-epoch linear warm-up\\
+B & A + learned task-uncertainty loss weighting (Kendall et al., 2018)\\
+C1 & A + anti-aliased blur-pool downsampling (Zhang, 2019)\\
+C2 & A + learned depthwise stride-2 downsampling\\
+\mG & A + stretch noise floor corrected for nanomaggie units ($10^{-6}$ instead of 0.5)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Ablation results against model~\mS's 226 companion negatives: mean $\pm$ SD over seeds 1234 and 7, no test-time averaging. Upper block: the original runs (the baseline's seed-1234 run predates the restored Huang set, so its Huang entry has one seed, and whether its TPR column is ROC-read or validation-fixed is not recorded). Lower block: the re-run with the repository code (ROC-read TPR).}\label{tab:ablres}
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Run} & \textbf{Sim. AUC} & \textbf{Sim. TPR@1\%} & \textbf{Huang AUC} & \textbf{CASTLES AUC} & \textbf{SLACS AUC}\\
+\midrule
+Baseline & $0.945\pm0.002$ & $0.644\pm0.016$ & 0.682 (seed 7) & $0.585\pm0.094$ & $0.554\pm0.076$\\
+A & $0.945\pm0.003$ & $0.611\pm0.013$ & $0.682\pm0.039$ & $0.581\pm0.033$ & $0.595\pm0.038$\\
+B & $0.937\pm0.001$ & $0.603\pm0.036$ & $0.645\pm0.052$ & $0.531\pm0.008$ & $0.513\pm0.037$\\
+C1 & $0.956\pm0.001$ & $0.726\pm0.031$ & $0.727\pm0.014$ & $0.622\pm0.066$ & $0.551\pm0.018$\\
+C2 & $0.949\pm0.007$ & $0.660\pm0.134$ & $0.745\pm0.049$ & $0.550\pm0.195$ & $0.520\pm0.026$\\
+\mG & $\mathbf{0.989\pm0.001}$ & $\mathbf{0.863\pm0.022}$ & $\mathbf{0.842\pm0.023}$ & $0.617\pm0.063$ & $0.583\pm0.061$\\
+\midrule
+Baseline, re-run & $0.943\pm0.007$ & $0.641\pm0.110$ & $0.725\pm0.033$ & $0.628\pm0.093$ & $0.623\pm0.049$\\
+\mG, re-run & $\mathbf{0.988\pm0.001}$ & $\mathbf{0.878\pm0.012}$ & $\mathbf{0.879\pm0.004}$ & $0.711\pm0.012$ & $0.642\pm0.000$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Every completed ablation run, without test-time averaging. $\tE$ RMSE is on the simulated test lenses. The C2 seed-1234 regression head diverged (RMSE 28.8\as) while its classifier trained normally; the run records are not public, so the cause cannot be investigated. The two \mG\ re-run seeds were scored separately (different checkpoints); their SLACS AUCs agree to three decimals by coincidence.}\label{tab:runs}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Run (seed)} & \textbf{Sim. AUC} & \textbf{Sim. TPR@1\%} & \textbf{SLACS AUC} & \textbf{Huang AUC} & \textbf{CASTLES AUC} & $\tE$ \textbf{RMSE (\as)}\\
+\midrule
+Baseline (1234) & 0.943 & 0.633 & 0.501 & --- & 0.519 & 0.247\\
+Baseline (7) & 0.947 & 0.656 & 0.608 & 0.682 & 0.652 & 0.234\\
+A (1234) & 0.947 & 0.602 & 0.568 & 0.710 & 0.604 & 0.239\\
+A (7) & 0.944 & 0.621 & 0.622 & 0.655 & 0.558 & 0.245\\
+B (1234) & 0.937 & 0.578 & 0.487 & 0.682 & 0.525 & 0.243\\
+B (7) & 0.938 & 0.628 & 0.539 & 0.608 & 0.537 & 0.243\\
+C1 (1234) & 0.955 & 0.704 & 0.564 & 0.737 & 0.669 & 0.221\\
+C1 (7) & 0.957 & 0.748 & 0.538 & 0.717 & 0.575 & 0.220\\
+C2 (1234) & 0.944 & 0.565 & 0.538 & 0.710 & 0.412 & 28.8\\
+C2 (7) & 0.954 & 0.754 & 0.502 & 0.780 & 0.688 & 0.226\\
+\mG\ (1234) & 0.990 & 0.879 & 0.540 & 0.858 & 0.662 & 0.167\\
+\mG\ (7) & 0.988 & 0.848 & 0.626 & 0.826 & 0.572 & 0.157\\
+\midrule
+Baseline, re-run (1234) & 0.948 & 0.719 & 0.588 & 0.748 & 0.694 & 0.230\\
+Baseline, re-run (7) & 0.939 & 0.564 & 0.658 & 0.701 & 0.562 & 0.231\\
+\mG, re-run (1234) & 0.988 & 0.886 & 0.6419 & 0.882 & 0.703 & 0.163\\
+\mG, re-run (7) & 0.987 & 0.869 & 0.6422 & 0.876 & 0.720 & 0.159\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Einstein radius and enclosed mass}\label{app:regres}
+
+On its 651 simulated test lenses the regression checkpoint of model~\mS\ recovers $\tE$ with an RMS error of 0.226\as\ (68 per cent interval 0.217--0.235\as), a bias of $-0.017$\as\ and Pearson $r=0.927$, 62 per cent better than always predicting the mean. The standardised residuals have a dispersion of 0.89, and 72.7, 98.3 and 99.8 per cent fall within 1, 2 and $3\sigma$; discarding the least confident lenses improves the RMS of the rest (0.123, 0.155 and 0.186\as\ for the most confident 25, 50 and 80 per cent). The residuals depend on ellipticity, from $-0.15$\as\ for nearly round lenses to $+0.15$\as\ for the flattest, at fixed $\tE$.
+
+A network that measured the area-equivalent image size well but could not determine $q$ would return $(\tE/\sqrt q)\langle\sqrt q\rangle$; one that determined $q$ exactly would return $\tE$. Interpolating with a phenomenological shrinkage coefficient $\lambda\in[0,1]$, the fractional bias is
+\begin{equation}\label{eq:shrink}
+b(q)=\lambda\left(\frac{\langle\sqrt q\rangle}{\sqrt q}-1\right),
+\end{equation}
+with $\langle\sqrt q\rangle=0.82$ for $q\sim\mathcal U(0.40,0.95)$, so the bias changes sign at $q=0.67$. The linear interpolation is a model, not a derivation, and $\lambda$ summarises how far the estimates shrink rather than measuring a fraction of information. A least-squares fit to the 651 per-lens residuals gives $\lambda=0.52\pm0.06$ (bootstrap standard error), unchanged when $\tE$ is added as a covariate, and the binned bias changes sign where equation~(\ref{eq:shrink}) places it (Fig.~\ref{fig:shrink}a). Model~\mG\ gives $\lambda=0.39$ and an RMSE of 0.155\as; Doppel, which has an axis-ratio output, recovers $q$ only weakly ($r=0.34$), consistent with this reading.
+
+Converted to enclosed mass with redshift pairs from real SLACS systems (equation~(\ref{eq:ME})), the fractional mass error has an RMS of 41 per cent and a mean of $+5.7$ per cent. For zero-mean Gaussian angle errors of dispersion $\sigma$ the RMS ratio of mass to angle error is $\sqrt{4+3\sigma^2}$, 2.02 at the measured $\sigma=0.164$; we observe 2.52, and the least-squares slope through the origin is 2.47, both because the residuals have a heavy positive tail (Fig.~\ref{fig:shrink}c). The physics behind the training set agrees with independent measurements to about 10 per cent: for 58 SLACS lenses the isothermal prediction from the velocity dispersion tracks the published $\tE$ with median ratio 1.102 (68 per cent interval 1.080--1.144), and for SLACS~J0037$-$0942 the pipeline gives $M_{\rm E}=2.94\times10^{11}\,\Msun$ within 4.96~kpc against $2.95\times10^{11}\,\Msun$ from Auger et al. (2009) in the same cosmology. The aperture correction of J\o rgensen et al. (1995) removes 1.7 points of the 10 per cent offset.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\textwidth]{figs/figA.pdf}
+\caption{Model~\mS\ regression checkpoint on the 651 simulated test lenses. (a) Binned fractional $\tE$ bias against ellipticity, with the $q$-blind limit of equation~(\ref{eq:shrink}) and the fitted $\lambda$. (b) RMS error of the lenses retained when the least confident are discarded. (c) Quantiles of the fractional mass error against a Gaussian; the upper tail departs from the line.}\label{fig:shrink}
+\end{figure}
+
+\subsection{What the network learned}\label{app:learned}
+
+\para{Matched pairs.} A simulated lens outranks its own companion-injected twin in 94.2 per cent of the 651 test pairs (68 per cent interval 93.2--95.0). Both members of each pair carry the unrealistically blue light of model~\mS's simulations, and with realistic companions the same model separates lens from twin in 59.4 per cent of pairs.
+
+\para{Invariance probes.} Gaussian noise and a constant sky pedestal leave the AUC unchanged, and translating the cutout by 3--6 pixels changes it by 0.002. Rescaling brightness by a factor of two costs 0.016--0.018 in AUC and moves a typical score by 0.10; reddening ($z\times1.3$, $g\times0.7$) costs 0.073 and bluening 0.033 (Fig.~\ref{fig:probes}). Among negatives the score is anti-correlated with the brightness of the injected companion (Spearman $\rho=-0.36$): the network learned that ``a blob without an arc is not a lens'', a rule that says nothing about an image with no blob at all.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=0.70\textwidth]{figs/fig12.png}
+\caption{Invariance probes for model~\mS\ on its test split: change in ROC AUC (left) and mean absolute change in stamp score (right) under perturbations that carry no lensing information.}\label{fig:probes}
+\end{figure}
+
+\para{Saliency.} Grad-CAM maps (Selvaraju et al., 2017) at the output of the fourth residual block (Fig.~\ref{fig:cam}) place the evidence for correctly identified lenses on the deflector and the annulus where the lensed light lies. At an effective resolution of about 2\as\ they cannot separate an arc from its deflector when $\tE$ is of order the seeing, so they establish where the evidence lies, not that the network has isolated the arc; occlusion mapping (Wilde et al., 2022) would be needed for that.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=0.52\textwidth]{figs/fig13.png}
+\caption{Grad-CAM for model~\mS\ (detection checkpoint, no averaging). Each pair shows the input (display stretch saturating at $28\sigma$) and the map; the cyan contour encloses the half-maximum region. Rows: correct lenses, correct non-lenses, false positives, false negatives, classified at a score of 0.5 for illustration. The examples are illustrative, not a statistical sample.}\label{fig:cam}
+\end{figure}
+
+\para{False positives.} At a threshold that flags 1 per cent of Doppel's plain test galaxies, model~\mS\ flags 20 per cent of procedural rings and 8 per cent of real Galaxy Zoo spirals (Fig.~\ref{fig:v2fp}). In a catalogue run of 232 known systems, the third-highest score went to SLACS~J2225+1259, a grade-X system that HST imaging showed is not a lens, with its saliency between the early-type galaxy and an adjacent blue object; and the grade-A system J0808+4706 scored above threshold because of a saturated bleed trail beside the deflector, an instrumental contaminant that Doppel's artefact flag now marks.
+
+\para{Pilot search.} Model~\mS\ scored 227 held-out SDSS galaxies with median 0.257 and maximum 0.719, so no object exceeded its 1 per cent threshold, and the median score of 120 Huang candidates in the catalogue run (0.24) was no higher: the typical real lens was not separated from the typical galaxy with nothing beside it. Doppel placed 11 of the same 227 above its candidate threshold and none above its high threshold, as expected by chance. In a pilot grading of the 20 highest-ranked of these galaxies, with 20 hidden checks, the two authors reached hidden-check AUCs of 0.88 and 0.83, agreed fairly ($\kappa=0.31$), and found no candidate.
+
+\section{Network and training settings}\label{app:net}
+
+\begin{table}[!ht]
+\caption{The network of model~\mS, layer by layer. Parameter counts are from the instantiated PyTorch model.}\label{tab:layers}
+\centering\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+\textbf{Stage} & \textbf{Operation} & \textbf{Output} & \textbf{Parameters}\\
+\midrule
+Input & stretched $(z,r,g)$ stamp & $3\times64\times64$ & ---\\
+Stem & Conv $3\times3$ ($3\to32$), BN, ReLU & $32\times64\times64$ & 928\\
+Stage 1 & residual block $32\to32$; max-pool 2 & $32\times32\times32$ & 18,560\\
+Stage 2 & residual block $32\to64$; max-pool 2 & $64\times16\times16$ & 57,728\\
+Stage 3 & residual block $64\to96$; max-pool 2 & $96\times8\times8$ & 144,960\\
+Stage 4 & residual block $96\to128$; max-pool 2 & $128\times4\times4$ & 271,104\\
+Regularisation & spatial dropout, $p=0.3$ & $128\times4\times4$ & 0\\
+Pooling & global average pool & 128 & 0\\
+Head 1 & Linear $128\to1$ (lens logit) & 1 & 129\\
+Head 2 & Linear $128\to2$ ($\mu$, $\ln s^2$ of $\tE$) & 2 & 258\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Total trainable parameters}} & \textbf{493,667}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Training settings of the two production checkpoints of model~\mS\ and of the ablation runs.}\label{tab:settings}
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Setting} & \textbf{Detection ckpt} & \textbf{Regression ckpt} & \textbf{Ablation runs}\\
+\midrule
+Optimiser; peak learning rate; weight decay & \multicolumn{3}{c}{AdamW; $3\times10^{-4}$; $10^{-4}$}\\
+Schedule & cosine & cosine & cosine ($\pm$5-epoch warm-up)\\
+Batch size; gradient clip (global norm) & \multicolumn{3}{c}{64; 5.0}\\
+Epoch budget / patience & 70 / 18 & 70 / 18 & 70 / 18\\
+Selection criterion & val. ROC AUC & val. $\tE$ RMSE & val. ROC AUC\\
+$\tE$ loss weight & 1 & 10 & 1\\
+Selected epoch & 61 & 66 & 53--70 (re-run: 61--66)\\
+Stretch noise floor & 0.5 & 0.5 & 0.5 (\mG: $10^{-6}$)\\
+Seeds & 1234 & 1234 & 1234, 7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Deflector matching}\label{app:match}
+
+\begin{table}[!ht]
+\caption{Balance of the deflector matching: standardised mean difference (lens sample minus plain test galaxies, in units of their pooled standard deviation) of each descriptor before and after weighting, the Kish effective number of weighted negatives (of 998), and the largest weight relative to the mean (weights are clipped at 20 times the mean and renormalised). Values near zero indicate balance. Script: \texttt{matching\_diagnostics.py}.}\label{tab:balance}
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Sample} & \textbf{Core $z$ mag.} & \textbf{Core $g-z$} & \textbf{Core $r-z$} & \textbf{log significance} & \textbf{ESS} & \textbf{Max. weight}\\
+\midrule
+Huang et al. (2021) & $+0.70\to+0.48$ & $+0.53\to+0.38$ & $+0.33\to+0.67$ & $-1.35\to-0.42$ & 296 & 20.0\\
+SLACS grade A & $-0.60\to-0.02$ & $-0.06\to-0.03$ & $+0.06\to+0.01$ & $+0.89\to+0.04$ & 477 & 8.8\\
+CASTLES & $-0.42\to-0.47$ & $-0.81\to-1.12$ & $-0.24\to-0.52$ & $+1.36\to+1.19$ & 188 & 25.5\\
+BELLS (independent) & $+0.92\to+0.42$ & $+0.47\to-0.11$ & $+0.35\to+0.74$ & $-2.05\to-0.35$ & 103 & 23.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The weights balance SLACS well. For the Huang and BELLS samples they remove much of the difference in brightness and central significance but enlarge the $r-z$ imbalance ($+0.33\to+0.67$ and $+0.35\to+0.74$): with four descriptors and a cap on the weights, the fit trades colour balance for brightness and significance balance. Five-nearest-neighbour matching does only slightly better (Huang: $+0.23$, $+0.28$, $+0.62$, $-0.14$), and the twelve quasars cannot be balanced with these descriptors. This residual imbalance is why the deflector-only model keeps a matched AUC of 0.661 (95 per cent interval 0.619--0.703) on the Huang sample and 0.783 (0.661--0.895) on BELLS, against 0.528 on SLACS and 0.515 on the quasars, and why that baseline, not 0.5, is the reference for a matched AUC. We did not change the matching after seeing this, since that would move the headline numbers post hoc. ``Matched'' in this paper means matched on four measurable properties, with these residual differences.

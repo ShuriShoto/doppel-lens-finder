@@ -1,0 +1,17 @@
+{
+ "catalogues": [
+  "DESI SLF I HST-observed (Huang+ 2025)",
+  "Legacy Surveys (Hsu+ 2025, project table)",
+  "Legacy Surveys DR10 (Inchausti+ 2025)",
+  "Legacy Surveys DR10 (Inchausti+ 2025, project table)",
+  "Legacy Surveys DR9 (Storfer+ 2024)",
+  "Legacy Surveys DR9 series (Storfer+ 2024, project table)"
+ ],
+ "n_targets_matched_5as": 4,
+ "n_new_beyond_vizier_list": 3,
+ "high_band_matched_5as": 1,
+ "graded_search_objects_matched_20as": 0,
+ "not_obtainable": [
+  "Stein+ 2022 (no table in arXiv source; none on VizieR mirror)"
+ ]
+}

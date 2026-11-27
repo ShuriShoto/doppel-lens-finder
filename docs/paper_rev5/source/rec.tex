@@ -1,0 +1,40 @@
+\clearpage
+\section*{Revision record (remove before submission)}
+\small
+A red marker \textcolor{red!75!black}{\textsf{\scriptsize[P$n$]}} in the text points to an open item at the end of this record. Revisions 3 and 4 are recorded at the end of \texttt{docs/paper\_rev4/GLASS\_paper\_v4.pdf}; the Day-3 draft of this revision is kept in \texttt{docs/paper\_rev5/source\_day3/}.
+
+\subsection*{Revision 5 (26 Nov 2026)}
+\para{Text fixes (Day 3, from \texttt{docs/paper\_rev5/BLOCKERS.md}).}
+\begin{enumerate}[label=V\arabic*.,leftmargin=2.4em,itemsep=2pt]
+\item \textbf{Operational numbers replace ROC-read ones} (SB-3): 66.6, 5.9 and 50 per cent at the validation-fixed threshold, which flags 0.60 per cent of plain and 0.91 per cent of all test negatives; revision 4 quoted 69.5, 10.3 and 50 per cent read on the test ROC curve. Every remaining ROC-read value is labelled, and the headline table has 95 per cent intervals.
+\item \textbf{The simulation-only section is replaced by the pre-registered controlled experiment} (SB-1, SB-2, MJ-7, MJ-8; Section~\ref{sec:rqb}). The revision-4 comparison is described as confounded, and the calibration of the simulator on the evaluation sample is disclosed with the four conditions.
+\item \textbf{Test reuse, shared selection, the duplicated lens, lenses among the negatives and the calibration population are stated in Section~\ref{sec:proto}} (SB-4, MJ-9); the research question is replaced by RQ-A, RQ-B and RQ-C.
+\item \textbf{An independent sample of 24 BELLS lenses is added.}
+\item \textbf{Physics wording} (MJ-2, MJ-3): $\kappa>1$ is sufficient, not necessary; the critical curve is an ellipse only without shear; the 1.3\as\ scale is a practical, method-dependent limit; $\lambda$ is a phenomenological shrinkage coefficient; the view-to-view variance is not called epistemic.
+\item \textbf{Matching} (MJ-1): matching on four measurable properties, with residual imbalance, effective sample sizes and sensitivity reported (Appendix~\ref{app:match}).
+\item \textbf{Literature} (MJ-6), each checked against the publisher or Crossref record.
+\item Minor corrections (Euclid Q1 candidates; ``new'' dropped for Jacobs et al. 2019; the unlogged early run labelled; four decimals for the \mG\ re-run SLACS AUCs; LensCNN no longer used; SLACS radii compared with a constant).
+\end{enumerate}
+
+\para{Rounds 4 and 5 (26 Nov).}
+\begin{enumerate}[label=V\arabic*.,leftmargin=2.4em,itemsep=2pt,start=9]
+\item \textbf{Grading recomputed with Vihaan's complete grades} (R33 = X, R34 = A): hidden-check AUCs 0.94 and 0.90, $\kappa=0.49$ overall and 0.29 on search objects; the three candidates are unchanged.
+\item \textbf{A matched AUC is judged against the deflector-only baseline on the same weighted galaxies, not against 0.5} (post hoc). The baseline keeps 0.661 (Huang) and 0.783 (BELLS) after matching. Doppel exceeds it by 0.26 on the Huang candidates and 0.22 on SLACS, but by an unresolved 0.10 on BELLS. The simulation-only arms exceed it only on SLACS, so conclusion 4 now says that realistic simulations alone carry less lens signal than their AUCs suggest.
+\item \textbf{Arc light in the deflector descriptors} (post hoc): simulated lenses score below their own parents with the deflector-only model in 94 per cent of pairs, so the baseline contains no lens signal through this route (Section~\ref{sec:rqa_doppel}).
+\item \textbf{Cross-match extended}: the Master Lens Database (through lenscat) and Stein et al. (2022); one graded galaxy (rank 45, graded C by both) is a known CS82 candidate. SLED is not checked.
+\end{enumerate}
+
+\para{Day-4 build.}
+\begin{enumerate}[label=V\arabic*.,leftmargin=2.4em,itemsep=2pt,start=13]
+\item \textbf{Restructured around RQ-A, RQ-B and RQ-C}, with model~\mS's regression, ablation, probes, saliency and pilot search in Appendix~\ref{app:s}. Five figures of revision 4 are dropped (the overview, parameter distributions, architecture diagram, seed spread and catalogue-run stamps), and Figs~9--11 of revision 4 are replaced by text.
+\item \textbf{Name}: the paper uses Doppel; the code keeps the name GLASS until after submission (the data-availability statement says so). The title is provisional.
+\item \textbf{The search of 11,540 galaxies and the round-2 grading} replace every pilot-era statement (review round 3, A2), with realised against predicted flag rates (Table~\ref{tab:search}) and the hotspot diagnosis from DR9 brick summaries (A3).
+\item Review round 3: the BELLS sentence of the abstract (A1); data availability marked as an author decision (A4); the reviewer-interface passage is now a recommendation (A5); CASTLES, BELLS, Inchausti et al.\ and lenscat cited (A6); the v2.1 calibration figure removed (A7); LSST's 0.7\as\ seeing stated (A8); the colour trade of the matching explained (A9); Donatiello et al.\ dated 2027 in the text and the register (A10).
+\item \textbf{Journal sections} added: keywords, CRediT, funding, competing interests, data availability and the generative-AI declaration (drafts for the authors; highlights are in \texttt{docs/paper\_rev5/highlights.txt}). The abstract is 239 words.
+\end{enumerate}
+
+\subsection*{Open items}
+\begin{enumerate}[label=P\arabic*.,leftmargin=2.4em,itemsep=2pt,start=14]
+\item[P14.] \hypertarget{P14}{}SLED requires a login and has not been checked for the three candidates or the other search galaxies. Sign in and check, or record the check as not done.
+\item[P15.] \hypertarget{P15}{}Authors' decisions: the title and corresponding author; CRediT roles, funding and competing interests; the code release (repository public at submission, persistent identifier, licence) or a statement; the two survey acknowledgement texts; approval of the generative-AI declaration against the journal's current policy; confirmation that Vihaan graded R33 and R34 without seeing anyone's results.
+\end{enumerate}

@@ -1,0 +1,79 @@
+parents: 7054  {('glass_parents', 'test'): 823, ('glass_parents', 'train'): 3884, ('glass_parents', 'val'): 846, ('v1_galaxies', 'test'): 217, ('v1_galaxies', 'train'): 1047, ('v1_galaxies', 'val'): 237}
+real training lenses: 1659; real contaminants: 921
+  parents 200/7054  stamps 1727  11.1 parents/s
+  parents 400/7054  stamps 3465  13.8 parents/s
+  parents 600/7054  stamps 5195  15.3 parents/s
+  parents 800/7054  stamps 6918  16.7 parents/s
+  parents 1000/7054  stamps 8633  16.9 parents/s
+  parents 1200/7054  stamps 10374  17.1 parents/s
+  parents 1400/7054  stamps 12099  17.5 parents/s
+  parents 1600/7054  stamps 13825  18.2 parents/s
+  parents 1800/7054  stamps 15562  18.5 parents/s
+  parents 2000/7054  stamps 17303  19.1 parents/s
+  parents 2200/7054  stamps 19035  19.6 parents/s
+  parents 2400/7054  stamps 20761  19.9 parents/s
+  parents 2600/7054  stamps 22489  0.4 parents/s
+  parents 2800/7054  stamps 24204  0.4 parents/s
+  parents 3000/7054  stamps 25931  0.5 parents/s
+  parents 3200/7054  stamps 27638  0.5 parents/s
+  parents 3400/7054  stamps 29374  0.5 parents/s
+  parents 3600/7054  stamps 31095  0.6 parents/s
+  parents 3800/7054  stamps 32809  0.6 parents/s
+  parents 4000/7054  stamps 34528  0.6 parents/s
+  parents 4200/7054  stamps 36239  0.7 parents/s
+  parents 4400/7054  stamps 37963  0.7 parents/s
+  parents 4600/7054  stamps 39683  0.7 parents/s
+  parents 4800/7054  stamps 41413  0.7 parents/s
+  parents 5000/7054  stamps 43153  0.8 parents/s
+  parents 5200/7054  stamps 44884  0.8 parents/s
+  parents 5400/7054  stamps 46624  0.8 parents/s
+  parents 5600/7054  stamps 48353  0.9 parents/s
+  parents 5800/7054  stamps 50067  0.9 parents/s
+  parents 6000/7054  stamps 51788  0.9 parents/s
+  parents 6200/7054  stamps 53512  1.0 parents/s
+  parents 6400/7054  stamps 55235  1.0 parents/s
+  parents 6600/7054  stamps 56971  1.0 parents/s
+  parents 6800/7054  stamps 58698  1.0 parents/s
+  parents 7000/7054  stamps 60412  1.1 parents/s
+  parents 7054/7054  stamps 60878  1.1 parents/s
+{
+  "survey": "legacy_dr9",
+  "n_stamps": 63458,
+  "seconds": 6582.7,
+  "by_split_label": {
+    "test/0": 5286,
+    "test/1": 3093,
+    "train/0": 25127,
+    "train/1": 20937,
+    "val/0": 5513,
+    "val/1": 3502
+  },
+  "by_kind": {
+    "sim_galaxy": 22740,
+    "companion": 6995,
+    "plain": 6830,
+    "sim_quasar": 3133,
+    "tidal": 3079,
+    "edgeon": 3077,
+    "spiral": 3016,
+    "pointsource": 2973,
+    "merger": 2950,
+    "artefact": 2946,
+    "ring": 2915,
+    "lenses_train": 1659,
+    "contaminants:edgeon": 238,
+    "contaminants:merger": 231,
+    "contaminants:spiral": 230,
+    "real_artefact": 224,
+    "contaminants:artifact": 222
+  },
+  "n_parents": 7054,
+  "skipped": {
+    "non_finite_or_overflow": 29
+  },
+  "source_colour_means": [
+    0.196,
+    0.75
+  ],
+  "seed": 1234
+}

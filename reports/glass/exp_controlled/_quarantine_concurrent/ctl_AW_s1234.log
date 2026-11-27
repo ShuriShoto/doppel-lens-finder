@@ -1,0 +1,61 @@
+real lenses in training: False | deflector matching: True | selection: sim | device: cuda
+train 44679 stamps {('companion', 0): 4888, ('plain', 0): 4775, ('procedural', 0): 14644, ('real_artefact', 0): 156, ('real_contaminant', 0): 664, ('sim', 1): 19552}
+val   7094 stamps {('companion', 0): 835, ('plain', 0): 820, ('procedural', 0): 2502, ('real_artefact', 0): 26, ('real_contaminant', 0): 131, ('real_lens', 1): 274, ('sim', 1): 2506}
+GLASSNet 1,204,313 parameters, seed 1234
+no saved state at models/glass/exp_controlled/ctl_AW_s1234.state.pt; starting from epoch 1
+deflector matching: {'applied': True, 'separability_auc': 0.9174542499102198, 'effective_sample_fraction': 0.45115937925766797, 'reference': 'real training lenses (photometry only; not sampled)'}
+validation deflector matching: effective n 153 of 820
+ep   1 loss   0.071 det 0.666 | AUC all 0.6043 real 0.6132 matched 0.4481 | TPR@1% all 0.014 real 0.004 | thetaRMSE 1.517 | sel 0.3081 * | 36+10s
+ep   2 loss  -0.866 det 0.652 | AUC all 0.6156 real 0.6358 matched 0.4220 | TPR@1% all 0.022 real 0.011 | thetaRMSE 0.725 | sel 0.3168 * | 28+13s
+ep   3 loss  -0.957 det 0.648 | AUC all 0.6289 real 0.6259 matched 0.4923 | TPR@1% all 0.021 real 0.007 | thetaRMSE 0.885 | sel 0.3255 * | 25+11s
+ep   4 loss  -1.026 det 0.634 | AUC all 0.6383 real 0.6532 matched 0.5648 | TPR@1% all 0.025 real 0.007 | thetaRMSE 0.643 | sel 0.3336 * | 29+10s
+ep   5 loss  -1.110 det 0.622 | AUC all 0.6432 real 0.7168 matched 0.6190 | TPR@1% all 0.029 real 0.015 | thetaRMSE 1.078 | sel 0.3359 * | 28+13s
+ep   6 loss  -1.089 det 0.622 | AUC all 0.6540 real 0.7226 matched 0.6687 | TPR@1% all 0.038 real 0.015 | thetaRMSE 1.131 | sel 0.3477 * | 27+10s
+ep   7 loss  -1.177 det 0.605 | AUC all 0.6656 real 0.7492 matched 0.7115 | TPR@1% all 0.044 real 0.026 | thetaRMSE 0.741 | sel 0.3555 * | 28+10s
+ep   8 loss  -1.225 det 0.604 | AUC all 0.6787 real 0.7700 matched 0.7372 | TPR@1% all 0.057 real 0.044 | thetaRMSE 0.645 | sel 0.3681 * | 28+11s
+ep   9 loss  -1.253 det 0.587 | AUC all 0.6883 real 0.8128 matched 0.7617 | TPR@1% all 0.063 real 0.058 | thetaRMSE 0.586 | sel 0.3739 * | 27+10s
+ep  10 loss  -1.279 det 0.598 | AUC all 0.6979 real 0.8571 matched 0.8004 | TPR@1% all 0.074 real 0.102 | thetaRMSE 0.568 | sel 0.3803 * | 28+12s
+ep  11 loss  -1.328 det 0.587 | AUC all 0.7050 real 0.8595 matched 0.8133 | TPR@1% all 0.087 real 0.135 | thetaRMSE 0.569 | sel 0.3894 * | 38+14s
+ep  12 loss  -1.362 det 0.582 | AUC all 0.7136 real 0.8723 matched 0.8186 | TPR@1% all 0.087 real 0.131 | thetaRMSE 0.555 | sel 0.3938 * | 30+12s
+ep  13 loss  -1.401 det 0.563 | AUC all 0.7231 real 0.8708 matched 0.8182 | TPR@1% all 0.104 real 0.142 | thetaRMSE 0.541 | sel 0.4078 * | 32+11s
+ep  14 loss  -1.436 det 0.565 | AUC all 0.7316 real 0.8666 matched 0.8227 | TPR@1% all 0.106 real 0.131 | thetaRMSE 0.538 | sel 0.4145 * | 29+14s
+ep  15 loss  -1.452 det 0.560 | AUC all 0.7382 real 0.8769 matched 0.8252 | TPR@1% all 0.107 real 0.142 | thetaRMSE 0.521 | sel 0.4175 * | 33+14s
+ep  16 loss  -1.468 det 0.550 | AUC all 0.7456 real 0.8806 matched 0.8272 | TPR@1% all 0.112 real 0.128 | thetaRMSE 0.498 | sel 0.4247 * | 46+18s
+ep  17 loss  -1.497 det 0.547 | AUC all 0.7507 real 0.8885 matched 0.8264 | TPR@1% all 0.119 real 0.135 | thetaRMSE 0.496 | sel 0.4306 * | 34+12s
+ep  18 loss  -1.528 det 0.551 | AUC all 0.7587 real 0.8819 matched 0.8194 | TPR@1% all 0.122 real 0.128 | thetaRMSE 0.504 | sel 0.4371 * | 35+13s
+ep  19 loss  -1.537 det 0.538 | AUC all 0.7624 real 0.8718 matched 0.8120 | TPR@1% all 0.120 real 0.099 | thetaRMSE 0.489 | sel 0.4405 * | 32+16s
+ep  20 loss  -1.531 det 0.541 | AUC all 0.7678 real 0.8795 matched 0.8150 | TPR@1% all 0.130 real 0.095 | thetaRMSE 0.476 | sel 0.4491 * | 36+15s
+ep  21 loss  -1.570 det 0.538 | AUC all 0.7729 real 0.8800 matched 0.8190 | TPR@1% all 0.127 real 0.091 | thetaRMSE 0.478 | sel 0.4503 * | 37+14s
+ep  22 loss  -1.602 det 0.530 | AUC all 0.7761 real 0.8764 matched 0.8158 | TPR@1% all 0.128 real 0.091 | thetaRMSE 0.474 | sel 0.4526 * | 32+18s
+ep  23 loss  -1.643 det 0.526 | AUC all 0.7805 real 0.8770 matched 0.8117 | TPR@1% all 0.129 real 0.088 | thetaRMSE 0.468 | sel 0.4555 * | 36+17s
+ep  24 loss  -1.657 det 0.515 | AUC all 0.7840 real 0.8794 matched 0.8133 | TPR@1% all 0.142 real 0.099 | thetaRMSE 0.462 | sel 0.4640 * | 32+15s
+ep  25 loss  -1.644 det 0.526 | AUC all 0.7878 real 0.8820 matched 0.8146 | TPR@1% all 0.140 real 0.095 | thetaRMSE 0.461 | sel 0.4649 * | 30+14s
+ep  26 loss  -1.654 det 0.514 | AUC all 0.7910 real 0.8844 matched 0.8148 | TPR@1% all 0.142 real 0.106 | thetaRMSE 0.463 | sel 0.4671 * | 39+15s
+ep  27 loss  -1.684 det 0.513 | AUC all 0.7932 real 0.8764 matched 0.8065 | TPR@1% all 0.144 real 0.102 | thetaRMSE 0.464 | sel 0.4701 * | 36+19s
+ep  28 loss  -1.741 det 0.507 | AUC all 0.7949 real 0.8712 matched 0.8026 | TPR@1% all 0.151 real 0.106 | thetaRMSE 0.454 | sel 0.4749 * | 60+18s
+ep  29 loss  -1.721 det 0.507 | AUC all 0.7978 real 0.8687 matched 0.7985 | TPR@1% all 0.151 real 0.109 | thetaRMSE 0.446 | sel 0.4762 * | 41+14s
+ep  30 loss  -1.726 det 0.490 | AUC all 0.7992 real 0.8708 matched 0.7996 | TPR@1% all 0.153 real 0.106 | thetaRMSE 0.444 | sel 0.4782 * | 36+16s
+ep  31 loss  -1.773 det 0.493 | AUC all 0.8003 real 0.8677 matched 0.7958 | TPR@1% all 0.151 real 0.109 | thetaRMSE 0.443 | sel 0.4773 | 35+18s
+ep  32 loss  -1.754 det 0.492 | AUC all 0.8012 real 0.8622 matched 0.7928 | TPR@1% all 0.156 real 0.113 | thetaRMSE 0.443 | sel 0.4810 * | 31+14s
+ep  33 loss  -1.761 det 0.505 | AUC all 0.8031 real 0.8586 matched 0.7892 | TPR@1% all 0.156 real 0.113 | thetaRMSE 0.442 | sel 0.4817 * | 32+12s
+ep  34 loss  -1.770 det 0.497 | AUC all 0.8040 real 0.8555 matched 0.7866 | TPR@1% all 0.157 real 0.109 | thetaRMSE 0.441 | sel 0.4833 * | 33+12s
+ep  35 loss  -1.849 det 0.479 | AUC all 0.8049 real 0.8548 matched 0.7854 | TPR@1% all 0.154 real 0.109 | thetaRMSE 0.440 | sel 0.4820 | 31+18s
+ep  36 loss  -1.846 det 0.484 | AUC all 0.8058 real 0.8557 matched 0.7855 | TPR@1% all 0.155 real 0.113 | thetaRMSE 0.439 | sel 0.4827 | 37+13s
+ep  37 loss  -1.828 det 0.492 | AUC all 0.8069 real 0.8551 matched 0.7844 | TPR@1% all 0.155 real 0.113 | thetaRMSE 0.439 | sel 0.4836 * | 35+16s
+ep  38 loss  -1.816 det 0.481 | AUC all 0.8079 real 0.8540 matched 0.7844 | TPR@1% all 0.153 real 0.106 | thetaRMSE 0.440 | sel 0.4829 | 36+12s
+ep  39 loss  -1.797 det 0.489 | AUC all 0.8085 real 0.8527 matched 0.7849 | TPR@1% all 0.157 real 0.109 | thetaRMSE 0.440 | sel 0.4855 * | 32+11s
+ep  40 loss  -1.836 det 0.489 | AUC all 0.8091 real 0.8525 matched 0.7861 | TPR@1% all 0.155 real 0.109 | thetaRMSE 0.440 | sel 0.4846 | 26+10s
+best epoch 39: {"lr": 0.0, "train_loss": -1.7969, "train_det": 0.4886, "train_theta": -1.7282, "train_q": -0.9723, "train_ell": -1.9917, "train_shear": -2.1121, "train_snr": -2.1873, "train_config": 0.9162, "train_seconds": 31.9, "auc_all": 0.8085, "tpr@0.01_all": 0.1568, "tpr@0.1_all": 0.4903, "auc_real": 0.8527, "auc_real_matched": 0.7849, "auc_real_vs_all_neg": 0.8039, "tpr@0.01_real": 0.1095, "auc_sim_vs_all_neg": 0.809, "tpr@0.01_sim": 0.162, "theta_rmse": 0.44, "theta_bias": -0.0163, "fp_pointsource@plain1%": 0.1554, "fp_companion@plain1%": 0.097, "selection_sim": 0.4855, "selection_real": 0.3504, "selection": 0.4855, "val_seconds": 11.1}
+13 | thetaRMSE 0.432 | sel 0.4880 | 32+11s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\src\glass\train.py", line 530, in <module>
+    main()
+  File "C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\src\glass\train.py", line 520, in main
+    train(seed=args.seed, epochs=args.epochs, epoch_size=args.epoch_size,
+  File "C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\src\glass\train.py", line 433, in train
+    _atomic_save({
+  File "C:\Users\Manan Mathur.000\OneDrive\Documents\Coding\Python Projects\gravitational_lensing_cnn\src\glass\train.py", line 225, in _atomic_save
+    os.replace(tmp, path)
+FileNotFoundError: [WinError 2] The system cannot find the file specified: 'models/glass/exp_controlled/ctl_AW_s1234.state.pt.tmp' -> 'models/glass/exp_controlled/ctl_AW_s1234.state.pt'

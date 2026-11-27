@@ -1,6 +1,10 @@
-# GLASS — strong gravitational lens finder
+# Doppel (formerly GLASS) — strong gravitational lens finder
 
-GLASS scores cutouts of massive galaxies from the DESI Legacy Imaging Surveys
+The project is now called **Doppel**. Code, module and file names (`src/glass`, `models/glass`,
+`python -m src.glass ...`) keep the old name until after the paper is submitted; the rename will
+keep the old names as aliases.
+
+Doppel scores cutouts of massive galaxies from the DESI Legacy Imaging Surveys
 and ranks them as strong-lens candidates. It returns a calibrated lens
 probability, the false-positive rate at that score, and an Einstein radius
 with its uncertainty. When redshifts are supplied it also returns a velocity
@@ -8,13 +12,13 @@ dispersion and an enclosed mass.
 
 The repository contains two generations of the model:
 
-| | **GLASS v2** (`src/glass/`) — use this | **v1 / model S** (`src/model`, `src/dataset`) |
+| | **Doppel v2** (`src/glass/`) — use this | **v1 / model S** (`src/model`, `src/dataset`) |
 |---|---|---|
 | Purpose | candidate finding and ranking | the model described as "model S" in the paper and used for the Physics IA |
 | Training data | realistic simulated lenses, real catalogue lenses, plain galaxies, real and procedural look-alikes | simulated lenses and their unlensed-companion twins only |
 | Network | 1.2 M-parameter residual CNN, 17 outputs, 3-seed ensemble | 493,667-parameter residual CNN, 2 checkpoints |
-| Huang+21 lenses vs host-matched galaxies (AUC) | **0.922** | 0.50 |
-| Huang+21 lenses found at 1% false positives | **69.5%** | 2.5% |
+| Huang+21 lenses vs host-matched galaxies (AUC) | **0.922** (a deflector-only model reaches 0.661) | 0.50 |
+| Huang+21 lenses found at the validation-fixed 1% threshold (flags 0.6% of plain test galaxies) | **66.6%** | 1.7% |
 | Calibration error | **0.022** | 0.21 |
 
 Full results, and the evidence for every design change: [`docs/GLASS_V2.md`](docs/GLASS_V2.md).
@@ -103,18 +107,22 @@ python -m src.glass.report
   commands above, from the cached catalogues in `data/catalogs/`.
 
 `python -m src.glass.train --sim-only` trains without any real lens. The
-checkpoint is selected and calibrated on simulations only. This variant tests
-whether simulations alone suffice.
-- **Huang:** matched AUC 0.675, against v1's 0.50.
-- **CASTLES and SLACS:** within the interval of the same 40-epoch recipe trained with real lenses (v2.1).
+checkpoint is selected and calibrated on simulations only. The paper's
+pre-registered controlled experiment (`docs/paper_rev5/PROTOCOL_controlled.md`,
+switches `--no-real-lenses`, `--no-match`, `--select`) supersedes the earlier
+comparison: realistic simulations alone beat a deflector-only baseline on SLACS
+but not on the Huang or BELLS samples, and real training lenses help mainly on
+the Huang sample, whose selection they share.
 
 `python -m src.glass.compare <evalA> <evalB>` compares two evaluations of the
 same stamps with a paired bootstrap.
 
 ## Reproducing the paper
 
-The paper source (revision 4) is in `docs/paper_rev4/source/` and its PDF is
-`docs/paper_rev4/GLASS_paper_v4.pdf`. Every model-S result that the earlier draft
+The current paper source (revision 5, draft for author approval) is in
+`docs/paper_rev5/source/` (PDF `docs/paper_rev5/paper_rev5_draft_day4.pdf`); its scripts,
+protocols and decision log are in `docs/paper_rev5/`. Revision 4 is in
+`docs/paper_rev4/source/` and its PDF is `docs/paper_rev4/GLASS_paper_v4.pdf`. Every model-S result that the earlier draft
 computed with code not in this repository is reproduced by a script in
 `docs/paper_rev4/scripts/` (run from the repository root; results go to `reports/reproduction/`):
 
@@ -160,11 +168,15 @@ python -m pytest tests -q
 
 - **Resolution.** At 1.2″ seeing, lenses with θ_E ≲ 1.3″ are blended with their deflector.
   Spectroscopically selected samples such as SLACS are mostly in this regime.
-- **Compact neighbours.** v2 flags about 8% of point sources and 4% of unlensed companions
-  beside a galaxy, against 1% of ordinary galaxies. These need a human look.
+- **Compact neighbours.** At a threshold flagging 1% of plain test galaxies, v2.3 flags 3.5% of
+  point sources, 2.9% of unlensed companions and 6.2% of procedural spirals. These need a human look.
 - **Evaluation sample.** The main real test sample, Huang et al. (2021), and v2's real
-  training lenses were both found by CNN searches of the same imaging.
-- **No discovery yet.** No new candidate has been graded or confirmed.
+  training lenses were both found by CNN searches of the same imaging. On 24 independent
+  BELLS lenses v2.3's lead over a deflector-only model is not resolved.
+- **The sky is not uniform.** On 11,540 unseen galaxies the high threshold flags 0.48%
+  (0.60% on test), but 3.1% in one region (RA 50–64°, Dec −7.5° to +1.5°) of sharper, deeper imaging.
+- **No confirmed discovery.** Blind grading of the search gave three candidates graded A or B by
+  both authors; none is confirmed.
 
 ## Data
 
@@ -176,4 +188,5 @@ python -m pytest tests -q
 | Huang et al. 2020 (`J/ApJ/894/78`), Jacobs et al. 2019 (`J/ApJS/243/17`), Huang+21 grade < 3 | v2 real training lenses, excluding anything within 5″ of a test lens |
 | SLACS, Bolton et al. 2008 (`J/ApJ/682/964`) | real-lens test set (grade A), hard negatives (grade X), physics check |
 | CASTLES | lensed-quasar test set |
+| BELLS, Brownstein et al. 2012 (positions from `J/ApJ/864/91`) | independent real-lens test set (24 lenses, scored once) |
 | Galaxy Zoo DECaLS, Walmsley et al. 2022 (`J/MNRAS/509/3966`) | real look-alike negatives |

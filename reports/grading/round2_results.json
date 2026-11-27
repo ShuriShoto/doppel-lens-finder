@@ -1,0 +1,213 @@
+{
+ "inputs": {
+  "manan_primary": "grades_round2_manan_downloads.csv",
+  "manan_folder_copy_blank": [
+   "R40"
+  ],
+  "vihaan": "grades_round2_vihaan_complete.csv",
+  "vihaan_blank": []
+ },
+ "checks": {
+  "manan": {
+   "n_lens": 10,
+   "n_plain": 10,
+   "auc": 0.94,
+   "auc_ci95": [
+    0.8241758241758242,
+    1.0
+   ],
+   "lenses_AB": 9,
+   "plain_AB": 1
+  },
+  "vihaan": {
+   "n_lens": 10,
+   "n_plain": 10,
+   "auc": 0.9,
+   "auc_ci95": [
+    0.75,
+    1.0
+   ],
+   "lenses_AB": 7,
+   "plain_AB": 0
+  },
+  "mean_grade": {
+   "n_lens": 10,
+   "n_plain": 10,
+   "auc": 0.99,
+   "auc_ci95": [
+    0.9545454545454545,
+    1.0
+   ],
+   "lenses_AB": 6,
+   "plain_AB": 0
+  }
+ },
+ "kappa_quadratic_all": 0.4878048780487805,
+ "kappa_quadratic_search": 0.2857142857142856,
+ "kappa_unweighted_all": 0.23636363636363644,
+ "kappa_unweighted_search": 0.16955017301038056,
+ "kappa_quadratic_all_ci95": [
+  0.2926950679330465,
+  0.6556842237061771
+ ],
+ "kappa_quadratic_search_ci95": [
+  0.08729296066252601,
+  0.4897959183673469
+ ],
+ "n_pairs_all": 60,
+ "n_pairs_search": 40,
+ "search": {
+  "n": 40,
+  "n_hotspot": 18,
+  "candidates_AB_both": [
+   {
+    "id": "R13",
+    "source": "Pp201.9019p53.4273",
+    "rank": 41.0,
+    "score": 0.9079118,
+    "manan": "B",
+    "vihaan": "B",
+    "hotspot": false,
+    "known": false
+   },
+   {
+    "id": "R32",
+    "source": "Pp229.8140p11.8850",
+    "rank": 6.0,
+    "score": 0.95900387,
+    "manan": "B",
+    "vihaan": "B",
+    "hotspot": false,
+    "known": false
+   },
+   {
+    "id": "R60",
+    "source": "Pp205.5375p17.0537",
+    "rank": 27.0,
+    "score": 0.9208978,
+    "manan": "A",
+    "vihaan": "B",
+    "hotspot": false,
+    "known": false
+   }
+  ],
+  "possible_one_grader_AB": [
+   {
+    "id": "R04",
+    "source": "Pp033.1826p31.0626",
+    "rank": 8.0,
+    "manan": "A",
+    "vihaan": "X",
+    "hotspot": false
+   },
+   {
+    "id": "R12",
+    "source": "Pp311.8516m00.5577",
+    "rank": 24.0,
+    "manan": "B",
+    "vihaan": "X",
+    "hotspot": false
+   },
+   {
+    "id": "R14",
+    "source": "Pp316.6449p07.9064",
+    "rank": 7.0,
+    "manan": "A",
+    "vihaan": "C",
+    "hotspot": false
+   },
+   {
+    "id": "R15",
+    "source": "Pp160.9314p24.0804",
+    "rank": 37.0,
+    "manan": "B",
+    "vihaan": "X",
+    "hotspot": false
+   },
+   {
+    "id": "R22",
+    "source": "Pp060.5026m04.8818",
+    "rank": 31.0,
+    "manan": "B",
+    "vihaan": "X",
+    "hotspot": true
+   },
+   {
+    "id": "R25",
+    "source": "Pp324.7769p08.4011",
+    "rank": 20.0,
+    "manan": "B",
+    "vihaan": "C",
+    "hotspot": false
+   },
+   {
+    "id": "R26",
+    "source": "Pp236.2000p14.6609",
+    "rank": 21.0,
+    "manan": "C",
+    "vihaan": "B",
+    "hotspot": false
+   },
+   {
+    "id": "R33",
+    "source": "Pp347.6555p33.0476",
+    "rank": 25.0,
+    "manan": "B",
+    "vihaan": "X",
+    "hotspot": false
+   },
+   {
+    "id": "R35",
+    "source": "Pp012.8736p30.4046",
+    "rank": 26.0,
+    "manan": "B",
+    "vihaan": "C",
+    "hotspot": false
+   },
+   {
+    "id": "R36",
+    "source": "Pp060.4175m04.4566",
+    "rank": 1.0,
+    "manan": "B",
+    "vihaan": "C",
+    "hotspot": true
+   },
+   {
+    "id": "R43",
+    "source": "Pp051.5166p00.9988",
+    "rank": 2.0,
+    "manan": "B",
+    "vihaan": "X",
+    "hotspot": true
+   },
+   {
+    "id": "R47",
+    "source": "Pp243.0626p15.8977",
+    "rank": 13.0,
+    "manan": "B",
+    "vihaan": "C",
+    "hotspot": false
+   },
+   {
+    "id": "R49",
+    "source": "Pp043.4901p01.4534",
+    "rank": 18.0,
+    "manan": "B",
+    "vihaan": "C",
+    "hotspot": false
+   }
+  ],
+  "AB_rate_manan": 0.375,
+  "AB_rate_vihaan": 0.1,
+  "AB_rate_manan_hotspot": 0.16666666666666666,
+  "AB_rate_manan_elsewhere": 0.5454545454545454,
+  "AB_rate_vihaan_hotspot": 0.0,
+  "AB_rate_vihaan_elsewhere": 0.18181818181818182,
+  "missing_grade": [],
+  "any_graded_known": 0
+ },
+ "r40_sensitivity": {
+  "kind": "search",
+  "note": "C in the attached export, blank in the folder copy; a search object graded C cannot change the candidate rule"
+ }
+}

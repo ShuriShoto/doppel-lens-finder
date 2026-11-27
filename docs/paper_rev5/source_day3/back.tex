@@ -1,0 +1,209 @@
+\section*{Acknowledgements}
+This work uses imaging from the DESI Legacy Imaging Surveys (Dey et al., 2019), catalogue data from the Sloan Digital Sky Survey (Blanton et al., 2017; Ahumada et al., 2020) accessed through the VizieR service of CDS, Strasbourg (Ochsenbein et al., 2000), the published SLACS (Bolton et al., 2008; Auger et al., 2009), CASTLES and Huang et al. (2020, 2021) lens samples, and Galaxy Zoo DECaLS morphologies (Walmsley et al., 2022). It makes use of Astropy (Astropy Collaboration et al., 2022), astroquery (Ginsburg et al., 2019), NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020), scikit-learn (Pedregosa et al., 2011), Matplotlib (Hunter, 2007) and PyTorch (Paszke et al., 2019).
+
+\textcolor{red!75!black}{[Paste here the Legacy Surveys ``Scientific Publication Acknowledgment'' from \url{https://www.legacysurvey.org/acknowledgment/}.]}\pend{15}
+
+\textcolor{red!75!black}{[Paste here the SDSS-IV acknowledgement from \url{https://www.sdss4.org/collaboration/citing-sdss/}.]}\pend{15}
+
+\section*{Data availability}
+All catalogues used are public (VizieR tables V/154, J/ApJ/682/964 and the Huang et al. 2021 candidate list) and all images are public Legacy Surveys DR9 cutouts. The code, dataset manifest, trained checkpoints of every GLASS~v2 release and evaluation outputs are available at \url{https://github.com/ShuriShoto/GLASS-CNN-Gravitational-Lensing-Candidate-Identifier-}, together with scripts (\texttt{docs/paper\_rev4/scripts/} and \texttt{docs/paper\_rev5/scripts/}) that reproduce the catalogue run, the invariance probes, the calibration figures, the saliency maps, the baseline-to-\mG\ ablation, the model-\mG\ analyses, the processing rates, the controlled experiment, the independent BELLS evaluation and the matching diagnostics of this paper; the pre-registered protocols are in \texttt{docs/paper\_rev5/}. The code and run records of ablation runs A--C2 (twelve runs on an RTX 4050 laptop GPU with PyTorch 2.11, on exactly this repository's dataset (manifest SHA-256 beginning \texttt{aa3390517274})) are held by the authors and are not public.
+
+\section*{References}
+\begingroup\footnotesize
+\setlength{\parindent}{0pt}\setlength{\parskip}{1.5pt}
+\newcommand{\rf}{\par\hangindent=1.2em\hangafter=1 }
+\rf R. Ahumada et al. The 16th data release of the Sloan Digital Sky Surveys: first release from the APOGEE-2 Southern Survey and full release of eBOSS spectra. \textit{The Astrophysical Journal Supplement Series}, 249:3, 2020.
+\rf Astropy Collaboration, A. M. Price-Whelan, et al. The Astropy Project: sustaining and growing a community-oriented open-source project and the latest major release (v5.0) of the core package. \textit{The Astrophysical Journal}, 935:167, 2022.
+\rf M. W. Auger, T. Treu, A. S. Bolton, R. Gavazzi, L. V. E. Koopmans, P. J. Marshall, K. Bundy, and L. A. Moustakas. The Sloan Lens ACS Survey. IX. Colors, lensing, and stellar masses of early-type galaxies. \textit{The Astrophysical Journal}, 705:1099, 2009.
+\rf M. R. Blanton et al. Sloan Digital Sky Survey IV: mapping the Milky Way, nearby galaxies, and the distant universe. \textit{The Astronomical Journal}, 154:28, 2017.
+\rf A. S. Bolton, S. Burles, L. V. E. Koopmans, T. Treu, and L. A. Moustakas. The Sloan lens ACS survey. I. A large spectroscopically selected sample of massive early-type lens galaxies. \textit{The Astrophysical Journal}, 638:703, 2006.
+\rf A. S. Bolton et al. The Sloan lens ACS survey. V. The full ACS strong-lens sample. \textit{The Astrophysical Journal}, 682:964, 2008.
+\rf C. R. Bom et al. A neural network gravitational arc finder based on the Mediatrix filamentation method. \textit{Astronomy \& Astrophysics}, 597:A135, 2017.
+\rf J. R. Brownstein et al. The BOSS emission-line lens survey (BELLS). I. A large spectroscopically selected sample of lens galaxies at redshift $\sim$0.5. \textit{The Astrophysical Journal}, 744:41, 2012.
+\rf R. Ca\~nameras et al. HOLISMOKES II. Identifying galaxy-scale strong gravitational lenses in Pan-STARRS using convolutional neural networks. \textit{Astronomy \& Astrophysics}, 644:A163, 2020.
+\rf R. Ca\~nameras et al. HOLISMOKES VI. New galaxy-scale strong lens candidates from the HSC-SSP imaging survey. \textit{Astronomy \& Astrophysics}, 653:L6, 2021.
+\rf R. Ca\~nameras et al. HOLISMOKES XI. Evaluation of supervised neural networks for strong-lens searches in ground-based imaging surveys. \textit{Astronomy \& Astrophysics}, 692:A72, 2024.
+\rf L. Ciotti and G. Bertin. Analytical properties of the $R^{1/m}$ law. \textit{Astronomy \& Astrophysics}, 352:447, 1999.
+\rf T. E. Collett. The population of galaxy--galaxy strong lenses in forthcoming optical imaging surveys. \textit{The Astrophysical Journal}, 811:20, 2015.
+\rf A. Dey et al. Overview of the DESI legacy imaging surveys. \textit{The Astronomical Journal}, 157:168, 2019.
+\rf G. V. Donatiello et al. LUMA: a CNN for strong gravitational lens searches in astronomical imaging. \textit{Astronomy and Computing}, 58:101198, 2027.
+\rf B. Efron. Bootstrap methods: another look at the jackknife. \textit{The Annals of Statistics}, 7:1, 1979.
+\rf Euclid Collaboration, Y. Mellier, et al. Euclid. I. Overview of the Euclid mission. \textit{Astronomy \& Astrophysics}, 697:A1, 2025.
+\rf Euclid Collaboration, M. Walmsley, et al. Euclid quick data release (Q1). XXVI. The strong lensing discovery engine A -- system overview and first lens sample. \textit{Astronomy \& Astrophysics}, 711:A26, 2026.
+\rf T. Fawcett. An introduction to ROC analysis. \textit{Pattern Recognition Letters}, 27:861, 2006.
+\rf R. Gavazzi, P. J. Marshall, T. Treu, and A. Sonnenfeld. RINGFINDER: automated detection of galaxy-scale gravitational lenses in ground-based multi-filter imaging data. \textit{The Astrophysical Journal}, 785:144, 2014.
+\rf R. Geirhos, J.-H. Jacobsen, C. Michaelis, R. Zemel, W. Brendel, M. Bethge, and F. A. Wichmann. Shortcut learning in deep neural networks. \textit{Nature Machine Intelligence}, 2:665, 2020.
+\rf A. Ginsburg et al. astroquery: an astronomical web-querying package in Python. \textit{The Astronomical Journal}, 157:98, 2019.
+\rf J. Gonz\'alez et al. Does machine learning work? A comparative analysis of strong gravitational lens searches in the Dark Energy Survey. arXiv:2510.23782, 2025.
+\rf C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger. On calibration of modern neural networks. \textit{Proceedings of the 34th International Conference on Machine Learning}, PMLR, 70:1321, 2017.
+\rf J. A. Hanley and B. J. McNeil. The meaning and use of the area under a receiver operating characteristic (ROC) curve. \textit{Radiology}, 143:29, 1982.
+\rf C. R. Harris et al. Array programming with NumPy. \textit{Nature}, 585:357, 2020.
+\rf P. Hartley, R. Flamary, N. Jackson, A. S. Tagore, and R. B. Metcalf. Support vector machine classification of strong gravitational lenses. \textit{Monthly Notices of the Royal Astronomical Society}, 471:3378, 2017.
+\rf K. He, X. Zhang, S. Ren, and J. Sun. Deep residual learning for image recognition. In \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 770--778, 2016.
+\rf A. Herle, C. M. O'Riordan, and S. Vegetti. Selection functions of strong lens finding neural networks. \textit{Monthly Notices of the Royal Astronomical Society}, 534:1093, 2024.
+\rf Y. D. Hezaveh, L. Perreault Levasseur, and P. J. Marshall. Fast automated analysis of strong gravitational lenses with convolutional neural networks. \textit{Nature}, 548:555, 2017.
+\rf X. Huang et al. Finding strong gravitational lenses in the DESI DECam legacy survey. \textit{The Astrophysical Journal}, 894:78, 2020.
+\rf X. Huang et al. Discovering new strong gravitational lenses in the DESI legacy imaging surveys. \textit{The Astrophysical Journal}, 909:27, 2021.
+\rf X. Huang et al. DESI Strong Lens Foundry II: DESI spectroscopy for strong lens candidates. arXiv:2509.18089, 2025.
+\rf X. Huang et al. DESI Strong Lens Foundry. I. HST observations and modeling with GIGA-Lens. \textit{The Astrophysical Journal}, 998:69, 2026.
+\rf J. D. Hunter. Matplotlib: a 2D graphics environment. \textit{Computing in Science \& Engineering}, 9:90, 2007.
+\rf S. Ioffe and C. Szegedy. Batch normalization: accelerating deep network training by reducing internal covariate shift. In \textit{Proceedings of the 32nd International Conference on Machine Learning (ICML)}, pages 448--456, 2015.
+\rf \v{Z}. Ivezi\'c et al. LSST: from science drivers to reference design and anticipated data products. \textit{The Astrophysical Journal}, 873:111, 2019.
+\rf C. Jacobs, K. Glazebrook, T. Collett, A. More, and C. McCarthy. Finding strong lenses in CFHTLS using convolutional neural networks. \textit{Monthly Notices of the Royal Astronomical Society}, 471:167, 2017.
+\rf C. Jacobs et al. An extended catalog of galaxy--galaxy strong gravitational lenses discovered in DES using convolutional neural networks. \textit{The Astrophysical Journal Supplement Series}, 243:17, 2019.
+\rf C. Jacobs, K. Glazebrook, A. K. Qin, and T. Collett. Exploring the interpretability of deep neural networks used for gravitational lens finding with a sensitivity probe. \textit{Astronomy and Computing}, 38:100535, 2022.
+\rf I. J\o rgensen, M. Franx, and P. Kj\ae rgaard. Spectroscopy for E and S0 galaxies in nine clusters. \textit{Monthly Notices of the Royal Astronomical Society}, 276:1341, 1995.
+\rf R. Joseph et al. A PCA-based automated finder for galaxy-scale strong lenses. \textit{Astronomy \& Astrophysics}, 566:A63, 2014.
+\rf C. R. Keeton. A catalog of mass models for gravitational lensing. arXiv e-prints, astro-ph/0102341, 2001.
+\rf A. Kendall, Y. Gal, and R. Cipolla. Multi-task learning using uncertainty to weigh losses for scene geometry and semantics. In \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 7482--7491, 2018.
+\rf L. V. E. Koopmans, T. Treu, A. S. Bolton, S. Burles, and L. A. Moustakas. The Sloan lens ACS survey. III. The structure and formation of early-type galaxies and their evolution since $z\approx1$. \textit{The Astrophysical Journal}, 649:599, 2006.
+\rf R. Kormann, P. Schneider, and M. Bartelmann. Isothermal elliptical gravitational lens models. \textit{Astronomy \& Astrophysics}, 284:285, 1994.
+\rf F. Lanusse, Q. Ma, N. Li, T. E. Collett, C.-L. Li, S. Ravanbakhsh, R. Mandelbaum, and B. P\'oczos. CMU DeepLens: deep learning for automatic image-based galaxy--galaxy strong lens finding. \textit{Monthly Notices of the Royal Astronomical Society}, 473:3895, 2018.
+\rf R. Laureijs et al. Euclid definition study report. ESA/SRE(2011)12, arXiv:1110.3193, 2011.
+\rf F. Lenzen, S. Schindler, and O. Scherzer. Automatic detection of arcs and arclets formed by gravitational lensing. \textit{Astronomy \& Astrophysics}, 416:391, 2004.
+\rf M. Lin, Q. Chen, and S. Yan. Network in network. \textit{International Conference on Learning Representations (ICLR)}, arXiv:1312.4400, 2014.
+\rf I. Loshchilov and F. Hutter. Decoupled weight decay regularization. In \textit{International Conference on Learning Representations (ICLR)}, 2019.
+\rf P. J. Marshall et al. Space Warps -- I. Crowdsourcing the discovery of gravitational lenses. \textit{Monthly Notices of the Royal Astronomical Society}, 455:1171, 2016.
+\rf R. B. Metcalf et al. The strong gravitational lens finding challenge. \textit{Astronomy \& Astrophysics}, 625:A119, 2019.
+\rf A. More et al. Space Warps -- II. New gravitational lens candidates from the CFHTLS discovered through citizen science. \textit{Monthly Notices of the Royal Astronomical Society}, 455:1191, 2016.
+\rf A. More et al. Systematic comparison of neural networks used in discovering strong gravitational lenses. \textit{Monthly Notices of the Royal Astronomical Society}, 533:525, 2024.
+\rf R. Narayan and M. Bartelmann. Lectures on gravitational lensing. arXiv:astro-ph/9606001, 1996.
+\rf D. A. Nix and A. S. Weigend. Estimating the mean and variance of the target probability distribution. \textit{Proceedings of the IEEE International Conference on Neural Networks}, 1:55, 1994.
+\rf F. Ochsenbein, P. Bauer, and J. Marcout. The VizieR database of astronomical catalogues. \textit{Astronomy \& Astrophysics Supplement Series}, 143:23, 2000.
+\rf A. Paszke et al. PyTorch: an imperative style, high-performance deep learning library. In \textit{Advances in Neural Information Processing Systems 32}, pages 8024--8035, 2019.
+\rf F. Pedregosa et al. Scikit-learn: machine learning in Python. \textit{Journal of Machine Learning Research}, 12:2825, 2011.
+\rf C. E. Petrillo et al. Finding strong gravitational lenses in the Kilo Degree Survey with convolutional neural networks. \textit{Monthly Notices of the Royal Astronomical Society}, 472:1129, 2017.
+\rf C. E. Petrillo et al. LinKS: discovering galaxy-scale strong lenses in the Kilo-Degree Survey using convolutional neural networks. \textit{Monthly Notices of the Royal Astronomical Society}, 484:3879, 2019.
+\rf Planck Collaboration. Planck 2018 results. VI. Cosmological parameters. \textit{Astronomy \& Astrophysics}, 641:A6, 2020.
+\rf S. Refsdal. On the possibility of determining Hubble's parameter and the masses of galaxies from the gravitational lens effect. \textit{Monthly Notices of the Royal Astronomical Society}, 128:307, 1964.
+\rf K. Rojas et al. Search for strong galaxy-galaxy lensing in the Dark Energy Survey five-year data. \textit{Astronomy \& Astrophysics}, 668:A73, 2022.
+\rf T. Saito and M. Rehmsmeier. The precision--recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. \textit{PLoS ONE}, 10:e0118432, 2015.
+\rf P. Schneider, J. Ehlers, and E. E. Falco. \textit{Gravitational Lenses}. Springer, Berlin, 1992.
+\rf SDSS. Imaging data quality, SDSS DR16 documentation. \url{https://www.sdss4.org/dr16/imaging/other_info}, 2020.
+\rf G. Seidel and M. Bartelmann. Arcfinder: an algorithm for the automatic detection of gravitational arcs. \textit{Astronomy \& Astrophysics}, 472:341, 2007.
+\rf R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra. Grad-CAM: visual explanations from deep networks via gradient-based localization. In \textit{Proceedings of the IEEE International Conference on Computer Vision (ICCV)}, pages 618--626, 2017.
+\rf Y. Shu et al. Prediction of supernova rates in known galaxy--galaxy strong-lens systems. \textit{The Astrophysical Journal}, 864:91, 2018.
+\rf A. Sonnenfeld et al. Survey of gravitationally-lensed objects in HSC imaging (SuGOHI). I. Automatic search for galaxy-scale strong lenses. \textit{Publications of the Astronomical Society of Japan}, 70:S29, 2018.
+\rf N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever, and R. Salakhutdinov. Dropout: a simple way to prevent neural networks from overfitting. \textit{Journal of Machine Learning Research}, 15:1929, 2014.
+\rf G. Stein et al. Mining for strong gravitational lenses with self-supervised learning. \textit{The Astrophysical Journal}, 932:107, 2022.
+\rf C. Storfer et al. New strong gravitational lenses from the DESI legacy imaging surveys data release 9. \textit{The Astrophysical Journal Supplement Series}, 274:16, 2024.
+\rf K. Subramanian and S. A. Cowling. On local conditions for multiple imaging by bounded, smooth gravitational lenses. \textit{Monthly Notices of the Royal Astronomical Society}, 219:333, 1986.
+\rf H. Thuruthipilly, A. Zadrozny, A. Pollo, and M. Biesiada. Finding strong gravitational lenses through self-attention. \textit{Astronomy \& Astrophysics}, 664:A4, 2022.
+\rf J. Tompson, R. Goroshin, A. Jain, Y. LeCun, and C. Bregler. Efficient object localization using convolutional networks. In \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 648--656, 2015.
+\rf T. Treu. Strong lensing by galaxies. \textit{Annual Review of Astronomy and Astrophysics}, 48:87, 2010.
+\rf T. Treu et al. The SWELLS survey -- I. A large spectroscopically selected sample of edge-on late-type lens galaxies. \textit{Monthly Notices of the Royal Astronomical Society}, 417:1601, 2011.
+\rf University of Washington. Rubin observatory begins landmark 10-year timelapse of night sky. \url{https://www.washington.edu/news/2026/06/30/rubin-observatory-legacy-survey-space-time-lsst/}, 2026. UW News, 30 June 2026.
+\rf S. Vegetti, D. J. Lagattuta, J. P. McKean, M. W. Auger, C. D. Fassnacht, and L. V. E. Koopmans. Gravitational detection of a low-mass dark satellite galaxy at cosmological distance. \textit{Nature}, 481:341, 2012.
+\rf P. Virtanen et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. \textit{Nature Methods}, 17:261, 2020.
+\rf M. Walmsley et al. Galaxy Zoo DECaLS: detailed visual morphology measurements from volunteers and deep learning for 314\,000 galaxies. \textit{Monthly Notices of the Royal Astronomical Society}, 509:3966, 2022.
+\rf J. Wilde, S. Serjeant, J. M. Bromley, H. Dickinson, L. V. E. Koopmans, and R. B. Metcalf. Detecting gravitational lenses using machine learning: exploring interpretability and sensitivity to rare lensing configurations. \textit{Monthly Notices of the Royal Astronomical Society}, 512:3464, 2022.
+\rf E. B. Wilson. Probable inference, the law of succession, and statistical inference. \textit{Journal of the American Statistical Association}, 22:209, 1927.
+\rf K. C. Wong et al. H0LiCOW -- XIII. A 2.4 per cent measurement of $H_0$ from lensed quasars: $5.3\sigma$ tension between early- and late-Universe probes. \textit{Monthly Notices of the Royal Astronomical Society}, 498:1420, 2020.
+\rf D. G. York et al. The Sloan Digital Sky Survey: technical summary. \textit{The Astronomical Journal}, 120:1579, 2000.
+\rf R. Zhang. Making convolutional networks shift-invariant again. In \textit{Proceedings of the 36th International Conference on Machine Learning (ICML)}, pages 7324--7334, 2019.
+\par\endgroup
+
+\clearpage
+\appendix
+\section{Network and training settings}\label{app:net}
+
+\begin{table}[!ht]
+\caption{The network of model~\mS, layer by layer (max-pool / global-average-pool variant). Parameter counts are from the instantiated PyTorch model.}\label{tab:layers}
+\centering\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+\textbf{Stage} & \textbf{Operation} & \textbf{Output} & \textbf{Parameters}\\
+\midrule
+Input & stretched $(z,r,g)$ stamp & $3\times64\times64$ & ---\\
+Stem & Conv $3\times3$ ($3\to32$), BN, ReLU & $32\times64\times64$ & 928\\
+Stage 1 & residual block $32\to32$; max-pool 2 & $32\times32\times32$ & 18,560\\
+Stage 2 & residual block $32\to64$; max-pool 2 & $64\times16\times16$ & 57,728\\
+Stage 3 & residual block $64\to96$; max-pool 2 & $96\times8\times8$ & 144,960\\
+Stage 4 & residual block $96\to128$; max-pool 2 & $128\times4\times4$ & 271,104\\
+Regularisation & spatial dropout, $p=0.3$ & $128\times4\times4$ & 0\\
+Pooling & global average pool & 128 & 0\\
+Head 1 & Linear $128\to1$ (lens logit) & 1 & 129\\
+Head 2 & Linear $128\to2$ ($\mu$, $\ln s^2$ of $\tE$) & 2 & 258\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Total trainable parameters}} & \textbf{493,667}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Training settings of the two production checkpoints (model~\mS) and the ablation runs (Table~\ref{tab:abl}). Both production checkpoints used a 70-epoch budget, patience 18 and seed 1234, from the training logs.}\label{tab:settings}
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Setting} & \textbf{Detection ckpt} & \textbf{Regression ckpt} & \textbf{Ablation runs}\\
+\midrule
+Optimiser; peak learning rate; weight decay & \multicolumn{3}{c}{AdamW; $3\times10^{-4}$; $10^{-4}$}\\
+Schedule & cosine & cosine & cosine ($\pm$5-epoch warm-up)\\
+Batch size; gradient clip (global norm) & \multicolumn{3}{c}{64; 5.0}\\
+Epoch budget / patience & 70 / 18 & 70 / 18 & 70 / 18\\
+Selection criterion & val. ROC AUC & val. $\tE$ RMSE & val. ROC AUC\\
+$\tE$ loss weight $\lambda_\theta$ & 1 & 10 & 1\\
+Selected epoch & 61 & 66 & 53--70 (re-run: 61--66)\\
+Stretch noise floor & 0.5 & 0.5 & 0.5 (\mG: $10^{-6}$)\\
+Seeds & 1234 & 1234 & 1234, 7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Per-run ablation results}\label{app:runs}
+
+\begin{table}[!ht]
+\caption{Every completed ablation run, without test-time augmentation: the original runs of the earlier draft (upper block) and the re-run of this revision (lower block). $\tE$ RMSE is on the simulated test lenses. The C2 seed-1234 regression head diverged (RMSE 28.8\as) while its classifier trained normally; the original run records are not public, so the cause cannot be investigated here. The regression head's mean output has no upper bound, and that is the first thing to check. The two \mG\ re-run seeds were scored separately (different checkpoints); their SLACS AUCs agree to three decimals by coincidence.}\label{tab:runs}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Run (seed)} & \textbf{Sim. AUC} & \textbf{Sim. TPR@1\%} & \textbf{SLACS AUC} & \textbf{Huang AUC} & \textbf{CASTLES AUC} & $\tE$ \textbf{RMSE (\as)}\\
+\midrule
+Baseline (1234) & 0.943 & 0.633 & 0.501 & --- & 0.519 & 0.247\\
+Baseline (7) & 0.947 & 0.656 & 0.608 & 0.682 & 0.652 & 0.234\\
+A (1234) & 0.947 & 0.602 & 0.568 & 0.710 & 0.604 & 0.239\\
+A (7) & 0.944 & 0.621 & 0.622 & 0.655 & 0.558 & 0.245\\
+B (1234) & 0.937 & 0.578 & 0.487 & 0.682 & 0.525 & 0.243\\
+B (7) & 0.938 & 0.628 & 0.539 & 0.608 & 0.537 & 0.243\\
+C1 (1234) & 0.955 & 0.704 & 0.564 & 0.737 & 0.669 & 0.221\\
+C1 (7) & 0.957 & 0.748 & 0.538 & 0.717 & 0.575 & 0.220\\
+C2 (1234) & 0.944 & 0.565 & 0.538 & 0.710 & 0.412 & 28.8\\
+C2 (7) & 0.954 & 0.754 & 0.502 & 0.780 & 0.688 & 0.226\\
+\mG\ (1234) & 0.990 & 0.879 & 0.540 & 0.858 & 0.662 & 0.167\\
+\mG\ (7) & 0.988 & 0.848 & 0.626 & 0.826 & 0.572 & 0.157\\
+\midrule
+Baseline, re-run (1234) & 0.948 & 0.719 & 0.588 & 0.748 & 0.694 & 0.230\\
+Baseline, re-run (7) & 0.939 & 0.564 & 0.658 & 0.701 & 0.562 & 0.231\\
+\mG, re-run (1234) & 0.988 & 0.886 & 0.6419 & 0.882 & 0.703 & 0.163\\
+\mG, re-run (7) & 0.987 & 0.869 & 0.6422 & 0.876 & 0.720 & 0.159\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Deflector matching}\label{app:match}
+
+\begin{table}[!ht]
+\caption{Balance of the deflector matching of Section~\ref{sec:v2}: standardised mean difference (lens sample minus plain test galaxies, in units of their pooled standard deviation) of each descriptor before and after weighting, the Kish effective number of weighted negatives (of 998), and the largest weight relative to the mean (weights are clipped at 20 times the mean and renormalised). Values near zero indicate balance. Script: \texttt{docs/paper\_rev5/scripts/matching\_diagnostics.py}.}\label{tab:balance}
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Sample} & \textbf{Core $z$ mag.} & \textbf{Core $g-z$} & \textbf{Core $r-z$} & \textbf{log significance} & \textbf{ESS} & \textbf{Max. weight}\\
+\midrule
+Huang et al. (2021) & $+0.70\to+0.48$ & $+0.53\to+0.38$ & $+0.33\to+0.67$ & $-1.35\to-0.42$ & 296 & 20.0\\
+SLACS grade A & $-0.60\to-0.02$ & $-0.06\to-0.03$ & $+0.06\to+0.01$ & $+0.89\to+0.04$ & 477 & 8.8\\
+CASTLES & $-0.42\to-0.47$ & $-0.81\to-1.12$ & $-0.24\to-0.52$ & $+1.36\to+1.19$ & 188 & 25.5\\
+BELLS (independent) & $+0.92\to+0.42$ & $+0.47\to-0.11$ & $+0.35\to+0.74$ & $-2.05\to-0.35$ & 103 & 23.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The weights balance SLACS well. For the Huang and BELLS samples they remove much of the difference in brightness and central significance but leave, and for $r-z$ enlarge, a difference in colour, and five-nearest-neighbour matching does only slightly better (Huang: $+0.23$, $+0.28$, $+0.62$, $-0.14$). The twelve quasars cannot be balanced with these descriptors. Section~\ref{sec:v2} shows that the matched AUC changes little when the matching is varied. The residual imbalance is nonetheless large enough that the deflector-only model, which sees only these descriptors, keeps a matched AUC of 0.661 (95 per cent interval 0.619--0.703) on the Huang sample and 0.783 (0.661--0.895) on BELLS, against 0.528 on SLACS and 0.515 on the quasars. That baseline, not 0.5, is the reference for a matched AUC on these samples. ``Matched'' in this paper means matched on four measurable properties, with these residual differences, not matched in every respect.
+
+\clearpage
+\section{Candidate stamps}\label{app:stamps}
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=0.66\textwidth]{figs/fig14.png}
+\caption{Six of the eleven objects above the candidate threshold in the catalogue run (Table~\ref{tab:cat}), at a display stretch saturating at $28\sigma$ (16.8\as\ field). Rank 1 shows a complete blue ring. Rank 3 is the imaging-refuted SLACS candidate J2225+1259, with a blue companion to the lower left. Rank 8 (J0808+4706) contains a saturated bleed artefact (blue block, left) beside the deflector.}
+\end{figure}
+

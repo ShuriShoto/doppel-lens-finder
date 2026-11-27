@@ -1,0 +1,475 @@
+{
+ "protocol": "docs/paper_rev5/PROTOCOL_independent.md",
+ "n_source": 51,
+ "after_catalogue": 0,
+ "final": 0,
+ "excluded": [
+  {
+   "name": "DESI-004.2564-10.1530",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 6.9853241615328265,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-006.3643+10.1853",
+   "origins": [
+    "catalogue: Legacy Surveys (Huang+ 2021)",
+    "v2 training lens"
+   ],
+   "min_sep": 11.927461539961685,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-023.0157-16.0040",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 1.7672907340904258,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-023.6765+04.5639",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 4.540688152734593,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-024.1631+00.1384",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "catalogue: DES (Jacobs+ 2019)",
+    "v2 training lens"
+   ],
+   "min_sep": 2.9414433932185835,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-025.4848+30.7585",
+   "origins": [
+    "catalogue: Legacy Surveys (Huang+ 2021)",
+    "v2 training lens"
+   ],
+   "min_sep": 0.9493214226263851,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-030.4360-27.6618",
+   "origins": [
+    "Huang test lens",
+    "catalogue: DES (Jacobs+ 2019)",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 1.2688051380937535,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-033.8095-29.1570",
+   "origins": [
+    "Huang test lens",
+    "catalogue: DES (Jacobs+ 2019)",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 0.41028080809096523,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-072.0873-19.4172",
+   "origins": [
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 3.6879843706185076,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-094.5639+50.3059",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 2.4468866340936897,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-118.8480+34.7610",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 2.006795059349184,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-122.0852+10.5284",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 5.942215910643776,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-133.3800+23.3652",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 1.6911528514226823,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-140.8110+18.4954",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 1.7410711479013325,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-154.5307-00.1368",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 2.902404637835589,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-154.6972-01.3590",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 2.0987086375599997,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-160.2351-01.0663",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 3.3190089823722375,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-165.4754-06.0423",
+   "origins": [
+    "catalogue: Legacy Surveys (Huang+ 2021)",
+    "v2 training lens"
+   ],
+   "min_sep": 2.2654585365124857,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-165.6876+12.1864",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 2.1417979401260028,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-181.3974+41.1790",
+   "origins": [
+    "catalogue: Legacy Surveys (Huang+ 2021)",
+    "v2 training lens"
+   ],
+   "min_sep": 2.998908281581052,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-186.4028-07.4188",
+   "origins": [
+    "catalogue: Legacy Surveys (Huang+ 2021)",
+    "v2 training lens"
+   ],
+   "min_sep": 1.936428810530866,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-186.8292+17.4324",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 7.052289309802446,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-189.4008+55.5619",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 8.630551102411156,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-189.5370+15.0309",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 6.4218198125948955,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-192.9428+01.7155",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 7.288481324750841,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-202.6690+04.6707",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 4.8344268767830805,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-202.9388+51.5753",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 3.8204948432447097,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-215.2654+00.3719",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 1.609962168140987,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-216.9538+08.1792",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 4.756623301396246,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-220.3861-00.8995",
+   "origins": [
+    "catalogue: Legacy Surveys (Huang+ 2021)",
+    "v2 training lens"
+   ],
+   "min_sep": 8.698903420132089,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-220.4549+14.6891",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 2.8774059789749757,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-225.4050+52.1417",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 2.6057066237679174,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-226.2950+17.3451",
+   "origins": [
+    "catalogue: Legacy Surveys (Huang+ 2021)",
+    "v2 training lens"
+   ],
+   "min_sep": 6.350735328715292,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-227.3528+39.0279",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 2.9151275590594428,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-227.5364+20.6236",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 8.901957330238172,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-231.2858+42.4643",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 2.6429442297057353,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-234.4783+14.7232",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 2.0811204623433843,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-234.8707+16.8379",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 4.534534252766182,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-238.5690+04.7276",
+   "origins": [
+    "catalogue: Legacy Surveys (Huang+ 2021)",
+    "v2 training lens"
+   ],
+   "min_sep": 1.8296422562759318,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-245.7514+21.6226",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 3.4232486513194322,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-246.0062+01.4836",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 2.620773232251244,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-252.9173+28.0881",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 3.9294025335496294,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-254.4235+34.8162",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 4.330098364632047,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-257.4348+31.9046",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 1.2224581332078779,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-259.8396+24.6880",
+   "origins": [
+    "catalogue: Legacy Surveys (Huang+ 2021)",
+    "v2 training lens"
+   ],
+   "min_sep": 2.5411397788179615,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-278.8338+46.1076",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 8.647986428083676,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-293.9927+58.1525",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 5.429987932204783,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-310.8019-06.1649",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 4.345598633233399,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-327.8408+13.7884",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 7.3477235848053075,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-329.6820+02.9584",
+   "origins": [
+    "Huang test lens",
+    "catalogue: Legacy Surveys (Huang+ 2021)"
+   ],
+   "min_sep": 4.213036260742929,
+   "step": "catalogue"
+  },
+  {
+   "name": "DESI-349.5492-11.1012",
+   "origins": [
+    "catalogue: DECaLS (Huang+ 2020)",
+    "v2 training lens"
+   ],
+   "min_sep": 5.550707588409218,
+   "step": "catalogue"
+  }
+ ],
+ "summary": {
+  "in_huang_test_407": 27,
+  "v2_training_lens": 23,
+  "huang2021_catalogue_only": 1
+ },
+ "note": "No SLF I system is independent of GLASS training or test objects. The 27 that are Huang test lenses form an HST-confirmed subset of the reused benchmark."
+}

@@ -11,7 +11,7 @@ Two rules govern every comparison. First, no set used to judge a model is ever u
 \para{Ablation design.} Six configurations were completed with both seeds and evaluated without test-time augmentation (TTA), with $D_4$ averaging, and with $D_4$ plus crops (Table~\ref{tab:abl}). The baseline reproduces the production detection recipe with the current code. Configuration A adds two throughput changes, and each later configuration adds exactly one change to A. Three planned arms (attention pooling, EMA/SWA weight averaging, and a combination of the best changes) did not complete and are excluded.
 
 \begin{table}[t]
-\caption{Configurations in the controlled ablation.\pend{16} All share the optimiser, schedule, data and seeds of Appendix~\ref{app:net}, and are selected on validation ROC AUC with $\lambda_\theta=1$.}\label{tab:abl}
+\caption{Configurations in the controlled ablation. The code that trained runs A--C2 is not public; the baseline and \mG\ are re-run with this repository's code (Table~\ref{tab:ablres}). All share the optimiser, schedule, data and seeds of Appendix~\ref{app:net}, and are selected on validation ROC AUC with $\lambda_\theta=1$.}\label{tab:abl}
 \centering\small
 \begin{tabular}{@{}ll@{}}
 \toprule
@@ -75,7 +75,7 @@ Model~\mG\ is the first configuration for which transfer holds where it matters.
 \subsection{Ablation and training variability}\label{sec:abl}
 
 \begin{table}[t]
-\caption{Ablation results on the evaluation sets: mean $\pm$ SD over seeds 1234 and 7, no TTA. Upper block: the original runs of the earlier draft, twelve runs on an RTX 4050 laptop GPU with PyTorch 2.11, on exactly this repository's dataset (manifest SHA-256 beginning \texttt{aa3390517274}); the records are not yet in the repository.\pend{16} the baseline's seed-1234 run predates the restored Huang set, so its Huang entry has one seed, and whether its Sim.\ TPR@1\% column is ROC-read or validation-fixed is not recorded.\pend{3} Lower block: the re-run of this revision with the repository code (floor only; ROC-read TPR; the 407 Huang lenses of this repository). Per-run values are in Appendix~\ref{app:runs}.}\label{tab:ablres}
+\caption{Ablation results on the evaluation sets: mean $\pm$ SD over seeds 1234 and 7, no TTA. Upper block: the original runs of the earlier draft, twelve runs on an RTX 4050 laptop GPU with PyTorch 2.11, on exactly this repository's dataset (manifest SHA-256 beginning \texttt{aa3390517274}); a summary of their run records was inspected for this revision, but the records themselves are not public. The baseline's seed-1234 run predates the restored Huang set, so its Huang entry has one seed, and whether its Sim.\ TPR@1\% column is ROC-read or validation-fixed is not recorded. Lower block: the re-run of this revision with the repository code (floor only; ROC-read TPR; the 407 Huang lenses of this repository). Per-run values are in Appendix~\ref{app:runs}.}\label{tab:ablres}
 \centering\small
 \begin{tabular}{@{}lccccc@{}}
 \toprule

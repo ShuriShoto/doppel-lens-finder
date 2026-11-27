@@ -1,0 +1,138 @@
+\section{Data}\label{sec:data}
+
+A CNN learns whatever separates its two classes most easily. If anything other than lensing morphology separates them (colour, brightness, image source, position) the network will learn that instead, score well on held-out data built the same way, and fail on the sky. This section describes how the training and evaluation data were built to close those routes. Table~\ref{tab:data} summarises the result.
+
+\begin{table}[t]
+\caption{Composition of the dataset. The simulated splits derive from 1,501 SDSS-selected parent galaxies; each parent contributes three simulated lenses and one matched companion negative. Models \mS\ and \mG\ never use the real-lens sets for training, model selection or threshold choice; Section~\ref{sec:proto} sets out how GLASS~v2 used them.}\label{tab:data}
+\centering\small
+\begin{tabular}{@{}lrrlr>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+\textbf{Set} & \textbf{Parents} & \textbf{Lenses} & \textbf{Non-lenses} & \textbf{Total} & \textbf{Use}\\
+\midrule
+Train & 1,047 & 3,141 & 1,047 + 29 grade X & 4,217 & fitting\\
+Validation & 237 & 711 & 237 + 4 grade X & 952 & checkpoint, thresholds\\
+Test & 217 & 651 & 217 + 9 grade X & 877 & simulated evaluation\\
+\midrule
+SLACS grade A & --- & 68 & --- & 68 & real lenses, spectroscopic selection\\
+Huang et al. (2021), score $\ge3$ & --- & 407 / 415$^a$ & --- & 407 / 415 & lens candidates, imaging selection\\
+CASTLES & --- & 12 & --- & 12 & lensed quasars\\
+BELLS, HST-confirmed & --- & 24 & --- & 24 & real lenses, spectroscopic selection; independent$^b$\\
+Held-out SDSS galaxies & --- & --- & --- & 227 & blind search (Section~\ref{sec:cat})\\
+\bottomrule
+\multicolumn{6}{@{}p{0.95\textwidth}@{}}{\footnotesize $^a$ 407 of the 415 pass the quality gates and form the evaluation set of model~\mS\ and GLASS~v2; the set rebuilt for the ablation (Section~\ref{sec:abl}) has 415.}\\
+\multicolumn{6}{@{}p{0.95\textwidth}@{}}{\footnotesize $^b$ Added in this revision and scored once with frozen models, after its selection was fixed; it is disjoint from every training catalogue and was used for no development decision (Section~\ref{sec:proto}).}
+\end{tabular}
+\end{table}
+
+\subsection{Imaging and target galaxies}
+
+Targets come from the SDSS DR16 spectroscopic catalogue (York et al., 2000) (VizieR V/154): galaxies with $0.15<z_{\rm spec}<0.35$ and $r<18.5$, which resemble the SLACS deflectors. Of 6,000 returned galaxies, 1,600 were sampled and downloaded, and 1,501 of these (94 per cent) passed the quality gates below and became parents of the simulated sample; a further 250, disjoint from them, were downloaded for a held-out search set, of which 227 passed. The parents are not spread evenly over the sky: 70 per cent lie at right ascension 0--$30^\circ$ and none above $180^\circ$, so they sample one part of the Legacy Surveys footprint. SDSS supplies the targets but not the pixels. Its imaging is sampled at 0.396\as\ per pixel with a median PSF width of about 1.3\as\ (SDSS, 2020), and the Legacy Surveys are more than a magnitude deeper at a finer pixel scale (Dey et al., 2019); depth and sampling, rather than seeing, are what make faint arcs near a bright deflector recoverable. All images are therefore FITS cutouts from the DESI Legacy Imaging Surveys DR9 in $g$, $r$ and $z$, at the native 0.262\as\ per pixel, stored as $96\times96$-pixel (25.2\as) float32 arrays in nanomaggies. We use FITS rather than the service's JPEG cutouts because the latter are already stretched and quantised to 8 bits: there, a realistic arc lies below one quantisation-noise unit, whereas FITS cutouts of SLACS~J0946+1006 give peak signal-to-noise ratios of 50--103 per band.
+
+A stamp is kept only if (i) a source is detected within 2\as\ of the centre at $\ge8\sigma$ ($\ge5\sigma$ for real lenses, which are few), (ii) the central significance is $\le800\sigma$ for the galaxy sample, which rejects saturated stars, (iii) at most 20\% of pixels are exactly zero (uncovered sky), and (iv) all pixels are finite. The first gate replaced an earlier test that accepted any download larger than 3~kB, which blank sky passes.
+
+\subsection{Real-lens samples}
+
+The held-out samples have deliberately different selection functions. SLACS (Bolton et al., 2006, 2008) found candidates as second-redshift emission lines in SDSS spectra and confirmed them with HST imaging; of 131 systems, 70 are grade A, 19 grade B and 42 grade X (ruled out by imaging). The 68 grade-A systems that pass the gates form a test set. Published SIE radii exist for 63 of the 70 grade-A systems (median 1.17\as, range 0.69--1.78\as), 62 of them among the 68 test lenses. Grade-X systems passed the same spectroscopic selection as real lenses, so they serve as hard negatives in all three splits. The Huang et al. (2021) catalogue lists 1,312 Legacy Surveys candidates found by a residual network and given a mean visual-inspection score (2 to 4 in the catalogue); the 415 with a score of at least 3 form an imaging-selected sample at the same resolution as our training data. They are candidates, not confirmed lenses: 27 of the 407 used here have since been confirmed with HST imaging (Huang et al., 2026), and the rest have not been followed up. Because they were found by a CNN, this sample may favour lenses that CNNs find easy. CASTLES contributes 13 lensed quasars, resolved to coordinates through Sesame, of which 12 pass the gates; because the simulator produces no point-like images, this sample is an out-of-distribution test rather than a test of the target class. All catalogue positions are queried programmatically from VizieR; an earlier hand-written coordinate file had placed ``confirmed lenses'' 20--700\as\ from their true positions.
+
+A fourth sample was added in this revision because the first three have all been used to judge the models (Section~\ref{sec:proto}). It consists of the 25 BELLS lenses confirmed with HST imaging (Brownstein et al., 2012), selected, like SLACS, from second-redshift emission lines in galaxy spectra, here from BOSS, with deflectors at redshift $\sim0.5$; positions are from the compilation of Shu et al. (2018). Its selection rules were written down and fixed before any system was scored. A system is excluded if it lies within 20\as\ of any real training lens, any entry of the catalogues GLASS~v2 trains or is tested on, any SLACS or CASTLES system, any parent galaxy of either model or any galaxy of the search of Section~\ref{sec:v2}, or if its stamp cross-correlates with a training or evaluation stamp centred within 60\as. One system was excluded, a galaxy that GLASS~v2 had used as a parent, and so as a negative; the remaining 24 pass the quality gates. This sample is independent of every training catalogue and of every development decision. We first planned to use the 51 HST-confirmed lenses of the DESI Strong Lens Foundry (Huang et al., 2026), but all 51 lie within 20\as\ of objects already in our data: 27 are Huang et al. (2021) test candidates and 23 are GLASS~v2 training lenses.
+
+\subsection{Simulated lenses}\label{sec:sims}
+
+\begin{table}[t]
+\caption{Simulation parameters. $\mathcal U$: uniform; $\log\mathcal U$: log-uniform; $\mathcal N$: normal.}\label{tab:sim}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Distribution} & \textbf{Reason}\\
+\midrule
+Einstein radius $\tE$ & $\mathcal U(0.70,2.80)$\as & covers SLACS (0.69--1.78\as) and larger systems\\
+Lens axis ratio $q$ & $\mathcal U(0.40,0.95)$ & spans SLACS $q_{\rm SIE}$ (median 0.79)\\
+External shear $|\gamma|$ & $|\mathcal N(0,0.045)|$, random angle & typical galaxy-scale environments\\
+Source offset & $\mathcal U(0,0.85)\,\tE$ & rings, arcs with counter-images, single arcs\\
+Source $R_{\rm e}$; S\'ersic $n$ & $\mathcal U(0.10,0.45)$\as; $\mathcal N(1,0.25)$ in $[0.5,2]$ & compact, disc-like star-forming sources\\
+Arc/deflector peak contrast $C$ & $\log\mathcal U(0.05,0.60)$ & arcs fainter than their deflector\\
+Detectability floor $S$ & $\log\mathcal U(1.5,6)\,\sigma_{\rm sky}$ & avoids positives with no signal\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.78\textwidth]{figs/fig2.png}
+\caption{Distributions of the simulated lens parameters realised in the manifest (all 4,503 simulated positives). $\tE$ and $q$ are flat by design; the peak S/N is the value delivered to the stamp after injection (equation~(\ref{eq:amp})), not the requested floor.}\label{fig:params}
+\end{figure}
+
+Real lenses are too few to train on, so the positive class is simulated. Every positive is a \textit{real} galaxy stamp with a ray-traced lensed source added, so background, noise, neighbours and deflector are all real. The deflector is an SIE with external shear (Section~\ref{sec:lenseq}); the source is an elliptical S\'ersic profile with the $b_n$ normalisation of Ciotti and Bertin (1999). The lens equation is solved on a grid supersampled three times, block-averaged to native pixels and convolved with a 1.2\as\ FWHM Gaussian PSF matched to Legacy Surveys seeing. Parameters are drawn from the distributions in Table~\ref{tab:sim}. Einstein radii and axis ratios are drawn \textit{uniformly}, so that performance can be measured with similar numbers of systems in every bin; this is an experimental choice, not a claim about the real population, and an alternative mode reproduces the SLACS distributions. The ray tracer is verified by 28 unit tests against analytic results, including the circular limit of equation~(\ref{eq:alpha}).
+
+The arc's peak surface brightness is set relative to the \textit{deflector} (the 99.5th percentile within 1.5\as\ of the centre), not to the sky noise, following Petrillo et al. (2017), who set the source peak at 2--20 per cent of the deflector peak:
+\begin{equation}\label{eq:amp}
+A=\max\left(C\,I_{\rm defl,peak},\;S\,\sigma_{\rm sky}\right).
+\end{equation}
+Scaling to the sky was tried first. It produced arcs several times brighter than the galaxies lensing them, and the network trained on them reached, by the project's notes (no log of that run survives), an AUC of 0.958 on simulations and 0.325 on real lenses. Every generated parameter, and the arc peak signal-to-noise actually delivered to the stamp, is recorded in the dataset manifest. Over all 4,503 simulated positives the delivered peak S/N has a median of $77\sigma_{\rm sky}$, with a long tail around the brightest deflectors (Fig.~\ref{fig:params}).
+
+Whether these simulated arcs resemble real ones was not measured when model~\mS\ was trained. It has been since, and they do not: measured in the same way, the excess light of the simulated lenses is about 1.2 magnitudes bluer in $g-r$ than that of the Huang et al. (2021) lenses and about four times more significant (Section~\ref{sec:v2}). Results for model~\mS\ on simulated lenses should be read with that in mind.
+
+\subsection{Matched negatives}\label{sec:neg}
+
+Negatives come from the same galaxies that host the arcs. In an earlier version of the project they were drawn from random sky positions, so almost all were blank sky and the network learned ``empty sky versus galaxy''. Three further measures remove shortcuts. First, each parent contributes both classes: the negative is the same stamp, with the same background, noise, neighbours and deflector, carrying one or two \textit{unlensed companions} placed at the same radii (0.5--3\as), with the same colour distribution, brightness scaling (equation~(\ref{eq:amp})) and PSF as the arcs, but no lensing. The intended difference is morphology: tangential elongation, curvature centred on the deflector, and a counter-image. Colour, brightness and radius are matched in distribution rather than pair by pair, and the number and arrangement of the injected components also differ, so morphology is the main difference rather than the only one. Second, 42 SLACS grade-X systems are spread across the splits as real hard negatives. Third, splits are grouped by parent (Section~\ref{sec:splits}). Figure~\ref{fig:stamps} shows simulated lenses, their matched negatives and real SLACS lenses at identical processing, and Section~\ref{sec:pairs} tests whether the design worked.
+
+One consequence of this design should be stated here because it shapes the real-lens results. Every simulated negative carries an injected companion, so the training set contains no example of the commonest object on the sky, a massive galaxy with nothing beside it. The network is never told what score such an object should receive (Sections~\ref{sec:real} and \ref{sec:cat}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.72\textwidth]{figs/fig3.png}
+\caption{Training examples and real lenses, identically processed ($64\times64$ pixels $=16.8$\as; display stretch saturating at $28\sigma$). Top: simulated lenses at four Einstein radii and ellipticities. Middle: the matched negative for each, the same galaxy with an unlensed blue companion. Bottom: real SLACS grade-A lenses, most of which are blended with their deflectors at this resolution.}\label{fig:stamps}
+\end{figure}
+
+\subsection{Preprocessing and augmentation}\label{sec:prep}
+
+Stamps are cropped to the $64\times64$-pixel (16.8\as) network input and never resampled. The FITS cube is reordered from $(g,r,z)$ to $(z,r,g)$ and each channel is normalised by its own sky and compressed with an inverse hyperbolic sine:
+\begin{equation}\label{eq:stretch}
+z=\frac{x-{\rm median}(x)}{\sigma},\qquad \sigma=\max\left(1.4826\,{\rm MAD}(x),\,\sigma_{\rm floor}\right),\qquad x'=\frac{{\rm asinh}(z/Q)}{{\rm asinh}(z_{\max}/Q)},
+\end{equation}
+with $Q=3$ and $z_{\max}=60$, clipped to $[-0.25,1.25]$. The stretch maps 1, 3 and $10\sigma$ to 0.09, 0.24 and 0.52, so the faint regime where arcs live occupies most of the input range, and because each channel is normalised separately, colour should enter only as a ratio of significances.
+
+The noise floor $\sigma_{\rm floor}$ matters for the results. It was set to 0.5 when stamps were 8-bit images. In nanomaggies the true sky noise is 0.003--0.03, so the floor exceeded it in every stamp. Two things follow. The divisor became a constant, so absolute flux and raw colour reached the network. And the faint regime was compressed: a $10\sigma$ feature, meant to map to 0.52, mapped to between 0.005 and 0.05 of the input range, so the arcs occupied a few per cent of the range the stretch was designed to give them. The production checkpoints were trained with this legacy value; ablation run~\mG\ uses $\sigma_{\rm floor}=10^{-6}$ (Section~\ref{sec:abl}). In the released code for model~\mS\ the floor is a constant of the preprocessing module, not a value stored with the checkpoint; GLASS~v2 (Section~\ref{sec:v2}) stores every preprocessing constant in its checkpoints and re-applies it at inference.
+
+During training only, each stamp receives a random element of the dihedral group $D_4$ (rotations by multiples of $90^\circ$ and reflections), which is exactly label-preserving because lensing has no preferred orientation; a random crop offset of up to $\pm4$ pixels ($\pm1.05$\as), which models imperfect catalogue centring while keeping arcs in frame; and Gaussian noise of up to 0.05 in stretched units, which stops the network memorising the noise field it shares with its matched negative. Brightness jitter and zoom are deliberately \textit{not} used: rescaling brightness changes the arc's significance, and zooming changes the Einstein radius and so the regression label.
+
+\subsection{Grouped splits}\label{sec:splits}
+
+Each parent galaxy is assigned to one split by hashing its name with SHA-256 and mapping the first eight hexadecimal digits to $[0,1)$, with boundaries at 0.70 and 0.85. All four stamps derived from a galaxy therefore fall in the same split, and the assignment never changes when data are added. Building the manifest asserts that no parent appears in two splits; in the original project, 19 ``test'' images were byte-identical to training images. The realised split is 69.8/15.8/14.5\% of parents (Table~\ref{tab:data}). The class ratio in training is about 2.9:1, which the loss compensates (Section~\ref{sec:obj}). The validation split's 241 negatives set the operating thresholds, which limits how low a false-positive rate can be measured (Section~\ref{sec:infer}).
+
+\section{Network and training}\label{sec:net}
+
+\subsection{What the problem demands of the design}
+
+Four properties of the task, rather than prevailing practice in computer vision, determined the design. \textit{The training set is small}: 4,217 stamps of $64\times64$ pixels. A network with millions of parameters would memorise it, so ours has 493,667, nearly all in convolutions; its predecessor had 1.22\,M, 97 per cent of them in one fully connected layer that contributed little beyond overfitting. \textit{Lensing has no preferred direction}, and nothing about a cutout singles out its centre, so the network ends in global average pooling rather than a flattening operation, and the exact $D_4$ symmetry of the pixel grid is used twice: as augmentation in training and as an average at inference. \textit{The two tasks share their evidence}: whether a cutout contains a lens and how large its Einstein radius is are both read from where the lensed light sits, how far it curves and how far it extends, so a shared trunk with two small heads extracts more from the same data than two networks would. \textit{Silent failures are worse than loud ones}, because a preprocessing mismatch returns plausible numbers that are wrong: in the released code, inference for model~\mS\ checks the image geometry stored with each checkpoint, and GLASS~v2 (Section~\ref{sec:v2}) also stores the stretch parameters and architecture and refuses to run if any disagree with the current configuration.
+
+\subsection{Architecture}
+
+The network (Fig.~\ref{fig:arch}; layer table in Appendix~\ref{app:net}) takes the $3\times64\times64$ stretched $(z,r,g)$ stamp. A $3\times3$ stem convolution lifts the bands to 32 channels at full resolution, and four residual stages (He et al., 2016) of width 32, 64, 96 and 128 follow. Each stage holds two $3\times3$ convolutions with batch normalisation (Ioffe and Szegedy, 2015) and ReLU, plus a shortcut that is the identity where the width is unchanged and a $1\times1$ projection where it is not. By the end of the first stage the receptive field is 7 pixels (1.8\as), enough to see an arc's curvature at full resolution before the first downsampling; by the end of the fourth it exceeds the 64-pixel stamp. Each stage closes with $2\times2$ max-pooling, so the map shrinks $64\to32\to16\to8\to4$. There is no flattening operation and no hidden fully connected layer. Spatial dropout (Tompson et al., 2015) at $p=0.3$ zeros whole feature maps, which regularises strongly correlated convolutional activations far better than element-wise dropout (Srivastava et al., 2014). Global average pooling (Lin et al., 2014) reduces the $128\times4\times4$ map to 128 numbers, read by two linear heads: one emits a lens logit $\ell$, the other a pair $(\mu,\ln s^2)$ for the Einstein radius, normalised to $[0,1]$ over 0.70--2.80\as\ with the log-variance clamped to $[-9,4]$. The mean itself is not bounded, which permits the extrapolation in Table~\ref{tab:cat} and the divergence noted in Appendix~\ref{app:runs}. Anti-aliased blur-pool (Zhang, 2019) and learned strided downsampling are implemented as alternatives to max-pooling and compared in Section~\ref{sec:abl}.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figs/fig4.png}
+\caption{The network of model~\mS\ (493,667 parameters). Four residual stages halve the spatial size and widen the channels; global average pooling feeds two linear heads, a lens logit and a heteroscedastic Einstein-radius estimate. The detail below shows one stage.}\label{fig:arch}
+\end{figure}
+
+\subsection{Objective}\label{sec:obj}
+
+Training minimises a classification term over every stamp plus a regression term over the positives alone,
+\begin{equation}\label{eq:loss}
+\mathcal L=-\left[w_+\,y\ln\sigma(\ell)+(1-y)\ln\left(1-\sigma(\ell)\right)\right]+\frac{\lambda_\theta}{N_+}\sum_{i:\,y_i=1}\mathcal L_{\theta,i},
+\end{equation}
+with $\mathcal L_\theta$ from equation~(\ref{eq:nll}). The positive-class weight $w_+=N_-/N_+\approx0.343$ offsets the roughly 3:1 class ratio. Negatives have no Einstein radius, so they are masked out of the second term rather than regressed towards a filler value. We set $\lambda_\theta=1$ for detection and 10 for regression. Learning the task weights as homoscedastic uncertainties (Kendall et al., 2018) is implemented as an ablation arm and did not beat fixed weighting. The positive-class weight buys ranking quality at a cost: scores come out low relative to the fraction of each bin that really is a lens. The expected calibration error on the simulated test split is 0.12, and cutouts scored 0.3--0.4 prove to be lenses 57 per cent of the time. The output is a ranking statistic; anyone wishing to read it as a probability must first recalibrate it to their target prevalence (Guo et al., 2017).
+
+\subsection{Optimisation and the two production checkpoints}\label{sec:opt}
+
+We optimise with AdamW (Loshchilov and Hutter, 2019) at a peak learning rate of $3\times10^{-4}$ annealed by a cosine schedule, weight decay $10^{-4}$, batch size 64 and global gradient-norm clipping at 5.0 (full settings in Appendix~\ref{app:net}). Some configurations prepend a five-epoch linear warm-up, because the likelihood term of equation~(\ref{eq:nll}) is volatile while $s^2$ is still unconstrained. Runs are allotted 60--70 epochs, and selected checkpoints fall between epochs 53 and 70. Because the cosine schedule takes the learning rate to zero at the end of the budget, checkpoints selected near the last epoch reflect the schedule as much as convergence. Training stops when the selection metric has not improved for a fixed patience, and the best checkpoint is kept.
+
+The production system keeps two checkpoints and combines them at inference. The detection checkpoint is selected on validation ROC AUC (epoch 61, validation AUC 0.933); the regression checkpoint is selected on validation $\tE$ RMSE (epoch 66) and ranks poorly as a classifier (validation AUC 0.810). Throughout this paper, model~\mS\ denotes this production pair, trained with the legacy stretch floor of 0.5, and model~\mG\ denotes ablation configuration~\mG\ (Section~\ref{sec:abl}): configuration~A of Table~\ref{tab:abl} with the floor corrected to $10^{-6}$, reported as the mean of two seeds. A re-run that changes only the floor, made for this revision, gives the same result (Section~\ref{sec:abl}); model-\mG\ values quoted in the text and in Table~\ref{tab:head} are from that re-run unless the original runs are named. Every number below names the model it came from. The premise of the two-checkpoint design, that the tasks do not peak together, holds for the legacy normalisation; Section~\ref{sec:abl} shows that it should be re-examined for the corrected one.
+
+\subsection{Inference and the operating point}\label{sec:infer}
+
+At inference each cutout is scored in all eight $D_4$ orientations and the probabilities are averaged; optionally five crop offsets, each stretched from its own pixels, are averaged as well. For the Einstein radius the two components of uncertainty are kept separate and then combined,
+\begin{equation}\label{eq:unc}
+\sigma^2_{\tE}=\frac1{N_v}\sum_{i=1}^{N_v}s_i^2+{\rm Var}_i(\mu_i),
+\end{equation}
+the first term being the network's own heteroscedastic (aleatoric) estimate and the second the scatter of the predicted mean across views. The second term measures sensitivity to the test-time transformations; it is not a complete epistemic uncertainty, because it omits the variation between independently trained networks, which Section~\ref{sec:abl} shows can be large on real lenses. Averaging is not cosmetic: a single cutout's score moves across the eight orientations with a mean standard deviation of 0.028.
+
+Operating thresholds are set from the false-positive rate on the validation split, never by eye and never on an evaluation set. For model~\mS\ with $D_4$ averaging, a 10 per cent FPR corresponds to a threshold of 0.517 and a 1 per cent FPR to 0.739; without test-time augmentation the 1 per cent threshold is 0.792. A 0.1 per cent threshold is not quoted: 241 validation negatives cannot measure an FPR of $10^{-3}$, and even the 1 per cent threshold is fixed by roughly the third-highest negative score. All thresholds are calibrated on simulations, and the rate realised on real imaging will differ (Section~\ref{sec:limits}).

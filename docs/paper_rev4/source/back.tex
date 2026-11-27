@@ -6,7 +6,7 @@ This work uses imaging from the DESI Legacy Imaging Surveys (Dey et al., 2019), 
 \textcolor{red!75!black}{[Paste here the SDSS-IV acknowledgement from \url{https://www.sdss4.org/collaboration/citing-sdss/}.]}\pend{15}
 
 \section*{Data availability}
-All catalogues used are public (VizieR tables V/154, J/ApJ/682/964 and the Huang et al. 2021 candidate list) and all images are public Legacy Surveys DR9 cutouts. The code, dataset manifest, trained checkpoints of every GLASS~v2 release and evaluation outputs are available at \url{https://github.com/ShuriShoto/GLASS-CNN-Gravitational-Lensing-Candidate-Identifier-}, together with scripts (\texttt{docs/paper\_rev4/scripts/}) that reproduce the catalogue run, the invariance probes, the calibration figures, the saliency maps, the baseline-to-\mG\ ablation, the model-\mG\ analyses and the processing rates of this paper. The code and run records of ablation runs A--C2 (twelve runs on an RTX 4050 laptop GPU with PyTorch 2.11, on exactly this repository's dataset (manifest SHA-256 beginning \texttt{aa3390517274})) are held by the authors and are to be added to the repository.\pend{16}
+All catalogues used are public (VizieR tables V/154, J/ApJ/682/964 and the Huang et al. 2021 candidate list) and all images are public Legacy Surveys DR9 cutouts. The code, dataset manifest, trained checkpoints of every GLASS~v2 release and evaluation outputs are available at \url{https://github.com/ShuriShoto/GLASS-CNN-Gravitational-Lensing-Candidate-Identifier-}, together with scripts (\texttt{docs/paper\_rev4/scripts/}) that reproduce the catalogue run, the invariance probes, the calibration figures, the saliency maps, the baseline-to-\mG\ ablation, the model-\mG\ analyses and the processing rates of this paper. The code and run records of ablation runs A--C2 (twelve runs on an RTX 4050 laptop GPU with PyTorch 2.11, on exactly this repository's dataset (manifest SHA-256 beginning \texttt{aa3390517274})) are held by the authors and are not public.
 
 \section*{References}
 \begingroup\footnotesize
@@ -142,7 +142,7 @@ Seeds & 1234 & 1234 & 1234, 7\\
 \section{Per-run ablation results}\label{app:runs}
 
 \begin{table}[!ht]
-\caption{Every completed ablation run, without test-time augmentation: the original runs of the earlier draft (upper block) and the re-run of this revision (lower block). $\tE$ RMSE is on the simulated test lenses. The C2 seed-1234 regression head diverged (RMSE 28.8\as) while its classifier trained normally; the cause has not been investigated, and the unbounded mean of the regression head is the first thing to check.\pend{10} The original runs' records are held by the authors.\pend{16}}\label{tab:runs}
+\caption{Every completed ablation run, without test-time augmentation: the original runs of the earlier draft (upper block) and the re-run of this revision (lower block). $\tE$ RMSE is on the simulated test lenses. The C2 seed-1234 regression head diverged (RMSE 28.8\as) while its classifier trained normally; the original run records are not public, so the cause cannot be investigated here. The regression head's mean output has no upper bound, and that is the first thing to check.}\label{tab:runs}
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule

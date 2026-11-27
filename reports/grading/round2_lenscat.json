@@ -1,0 +1,27 @@
+{
+ "lenscat_commit": "4c844aab286a4b7464c288a9a9d8802e70dbf658",
+ "n_catalogue": 32838,
+ "n_mld_referenced": 5720,
+ "n_stein22": 1180,
+ "graded_within_20arcsec": [
+  {
+   "id": "R45",
+   "source": "Pp044.8800p00.3290",
+   "rank": 45,
+   "manan": "C",
+   "vihaan": "C",
+   "candidate_rule": false,
+   "sep_arcsec": 5.0,
+   "lenscat_name": "CS82SL02:59:31+00:19:42",
+   "grading": "probable",
+   "ref": "Moraes et al. (2014) - adsabs:2014RMxAC..44..202M"
+  }
+ ],
+ "candidates_nearest_arcsec": {
+  "R13": 2889.4,
+  "R32": 3296.0,
+  "R60": 3035.9
+ },
+ "search_targets_within_10arcsec": 21,
+ "search_targets_within_10arcsec_high_band": 4
+}

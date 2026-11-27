@@ -46,6 +46,7 @@ the circular mass formula needs (the IA's finding: using the semi-minor axis
 underestimates mass by a factor q) and the convention of the SLACS b_SIE.
 """
 
+import os
 from dataclasses import asdict, dataclass
 
 import numpy as np
@@ -214,6 +215,23 @@ class LensSim:
         return asdict(self)
 
 
+SOURCE_GR_MEAN, SOURCE_RZ_MEAN = 0.75, 0.75   # the v2 bank (frozen 23 Oct 2026)
+
+
+def source_colour_means():
+    """
+    Mean g-r and r-z of the star-forming source colour prior, shared by lensed galaxy
+    sources and by the colour-matched negatives (companions, spirals, tidal features).
+
+    The v2 values (0.75, 0.75) were tuned until simulated lenses matched the excess light
+    of the 407 Huang et al. (2021) evaluation lenses. A bank calibrated on another
+    population is built with ``python -m src.glass.bank --source-gr-mean ...``, which sets
+    GLASS_SOURCE_GR_MEAN / GLASS_SOURCE_RZ_MEAN for its worker processes.
+    """
+    return (float(os.environ.get("GLASS_SOURCE_GR_MEAN", SOURCE_GR_MEAN)),
+            float(os.environ.get("GLASS_SOURCE_RZ_MEAN", SOURCE_RZ_MEAN)))
+
+
 def configuration_class(kind, offset_frac):
     if kind == "quasar":
         return 3
@@ -271,8 +289,9 @@ def sample_lens(rng, parent_meta=None, light=(1.0, 0.0), quasar_fraction=0.12,
         src_n = float(np.clip(rng.normal(1.0, 0.3), 0.5, 2.5))
         n_clumps = int(min(rng.poisson(1.5), 5))
         clump_frac = float(rng.uniform(0.05, 0.5)) if n_clumps else 0.0
-        gr = float(np.clip(rng.normal(0.75, 0.35), -0.1, 1.7))
-        rz = float(np.clip(rng.normal(0.75, 0.30), -0.1, 1.5))
+        gr_mean, rz_mean = source_colour_means()
+        gr = float(np.clip(rng.normal(gr_mean, 0.35), -0.1, 1.7))
+        rz = float(np.clip(rng.normal(rz_mean, 0.30), -0.1, 1.5))
         contrast = float(10 ** rng.uniform(np.log10(0.02), np.log10(0.45)))
     else:
         src_re = float(rng.uniform(0.03, 0.05))

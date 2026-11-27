@@ -4,7 +4,7 @@
 A red marker \textcolor{red!75!black}{\textsf{\scriptsize[P$n$]}} in the text points to an open item at the end of this record.
 
 \subsection*{Revision 4}
-Every quantitative claim of revision 3 was checked against the repository: against its stored results, by recomputation from the shipped checkpoints, and by re-running \texttt{analysis.py} (report: \texttt{docs/paper\_rev3/VERIFICATION\_v3.md}). The model-\mS\ and v2 numbers that the repository can produce were correct apart from the errors below. The catalogue run, all nine invariance probes and the calibration figures of model~\mS\ were then reproduced from the repository (60 of 60 printed or plotted values agree; \texttt{docs/paper\_rev4/scripts/reproduce\_model\_s.py}). The ablation runs, saliency maps and GPU timings have no code or run records in the repository (P16). The v2 model was retrained; nothing else was.
+Every quantitative claim of revision 3 was checked against the repository: against its stored results, by recomputation from the shipped checkpoints, and by re-running \texttt{analysis.py} (report: \texttt{docs/paper\_rev3/VERIFICATION\_v3.md}). The model-\mS\ and v2 numbers that the repository can produce were correct apart from the errors below. The catalogue run, all nine invariance probes and the calibration figures of model~\mS\ were then reproduced from the repository (60 of 60 printed or plotted values agree; \texttt{docs/paper\_rev4/scripts/reproduce\_model\_s.py}). The ablation runs, saliency maps and GPU timings had no code or run records in the repository; the saliency maps and timings are now reproduced (R20, R21), and the ablation is settled in R28. The v2 model was retrained; nothing else was.
 
 \para{Changes that alter what the paper claims (both authors to approve).}
 \begin{enumerate}[label=R\arabic*.,leftmargin=2.4em,itemsep=2pt]
@@ -39,6 +39,7 @@ Every quantitative claim of revision 3 was checked against the repository: again
 \item The test-above-validation AUC of model~\mS\ and the baseline that does not reproduce it are explained by split size and run-to-run variation (Sections~\ref{sec:simres}, \ref{sec:abl}).
 \item Acknowledgements and references completed (SDSS, VizieR, Galaxy Zoo DECaLS, software); the two standard survey texts are marked for pasting.
 \item \textbf{Cosmology} (authors' decision): flat $\Lambda$CDM with $H_0=70$, $\Omega_m=0.3$ replaces Planck18 throughout, matching the SLACS papers, the Physics IA and the released code. Only absolute masses change: J0037$-$0942 is $2.94$ (was 3.04) $\times10^{11}\,\Msun$, against the published 2.95. The SLACS median ratio becomes 1.102 (was 1.105).
+\item \textbf{Original ablation runs} (authors' decision): kept in Tables~\ref{tab:ablres} and \ref{tab:runs}. Only a summary of their run records exists outside the authors' machine (twelve runs, RTX 4050, PyTorch 2.11, a dataset manifest identical to this repository's), and the code that trained them is not available. The tables, the ablation design and the limitations now say so; the TPR definition of the original block and the C2 seed-1234 divergence are stated as unresolved rather than left open.
 \end{enumerate}
 
 \subsection*{Revision 3}
@@ -67,11 +68,8 @@ This revision was made from the v2 PDF and the project repository. No model was 
 \end{enumerate}
 
 \subsection*{Open items}
-\para{Closed in revision 4.} P1, P2, P4 (R24), P5, P6 (the two missing stamps are named), P7 (R25), P8, P9, P12 (R21, R22; download rate stated), P13 (R23), P17 (R27); P3, P10 and P16 in part.
-\begin{enumerate}[label=P\arabic*.,leftmargin=2.4em,itemsep=2pt,start=3]
-\item \hypertarget{P3}{}Original ablation runs: their Sim.\ TPR@1\% definition is not recorded. Keep both blocks of Table~\ref{tab:ablres}, or drop the original block if its records cannot be found.
-\item[P10.] \hypertarget{P10}{}The C2 seed-1234 regression divergence exists only in the original records and cannot be investigated without them.
+\para{Closed in revision 4.} P1, P2, P4 (R24), P5, P6 (the two missing stamps are named), P7 (R25), P8, P9, P12 (R21, R22; download rate stated), P13 (R23), P17 (R27); P3, P10 and P16 (R28: the original ablation records will not be added, and the paper states what follows from that).
+\begin{enumerate}[label=P\arabic*.,leftmargin=2.4em,itemsep=2pt,start=14]
 \item[P14.] \hypertarget{P14}{}A pilot grading of the 20 top held-out galaxies with hidden checks is reported (Section~\ref{sec:v2}): no candidate. Grade the top of a larger search (about 11,000 unused SDSS galaxies) the same way; nothing can be called a candidate until a system is graded A or B by both authors.
 \item[P15.] \hypertarget{P15}{}Authors and affiliation confirmed. Still open: the title, which promises candidates (decide after the graded search of P14); the two standard survey acknowledgements, to paste where marked; a licence, once the authors know whether the code may be released; a statement of how AI tools were used.
-\item[P16.] \hypertarget{P16}{}The ablation's records exist (twelve runs on an RTX 4050 laptop GPU with PyTorch 2.11, on exactly this repository's dataset (manifest SHA-256 beginning \texttt{aa3390517274})), as do the Grad-CAM scripts and their 39-stamp selection. Add \texttt{run\_ablation.py}, \texttt{run\_statistics.json}, \texttt{gradcam.py}, \texttt{plot\_gradcam.py}, \texttt{gradcam\_selection.csv} and \texttt{gradcam\_scores.json} to the repository; P3 can then be read from the records.
 \end{enumerate}

@@ -1,0 +1,28 @@
+real lenses in training: False | deflector matching: False | selection: sim | device: cuda
+train 44679 stamps {('companion', 0): 4888, ('plain', 0): 4775, ('procedural', 0): 14644, ('real_artefact', 0): 156, ('real_contaminant', 0): 664, ('sim', 1): 19552}
+val   7094 stamps {('companion', 0): 835, ('plain', 0): 820, ('procedural', 0): 2502, ('real_artefact', 0): 26, ('real_contaminant', 0): 131, ('real_lens', 1): 274, ('sim', 1): 2506}
+GLASSNet 1,204,313 parameters, seed 1234
+no saved state at models/glass/exp_controlled/ctl_A20_s1234.state.pt; starting from epoch 1
+deflector matching: {}
+validation deflector matching: effective n 153 of 820
+ep   1 loss   0.922 det 0.678 | AUC all 0.6128 real 0.6958 matched 0.4946 | TPR@1% all 0.022 real 0.015 | thetaRMSE 0.829 | sel 0.3122 * | 29+12s
+ep   2 loss  -0.764 det 0.672 | AUC all 0.6215 real 0.6198 matched 0.4813 | TPR@1% all 0.021 real 0.007 | thetaRMSE 0.675 | sel 0.3212 * | 26+10s
+ep   3 loss  -0.914 det 0.666 | AUC all 0.6111 real 0.6550 matched 0.5833 | TPR@1% all 0.024 real 0.004 | thetaRMSE 0.995 | sel 0.3182 | 26+10s
+ep   4 loss  -0.953 det 0.662 | AUC all 0.6190 real 0.6233 matched 0.5906 | TPR@1% all 0.027 real 0.000 | thetaRMSE 0.637 | sel 0.3267 * | 27+10s
+ep   5 loss  -0.978 det 0.649 | AUC all 0.6210 real 0.5874 matched 0.6349 | TPR@1% all 0.030 real 0.000 | thetaRMSE 0.600 | sel 0.3322 * | 24+10s
+ep   6 loss  -1.090 det 0.637 | AUC all 0.6348 real 0.6378 matched 0.6631 | TPR@1% all 0.041 real 0.007 | thetaRMSE 0.571 | sel 0.3439 * | 25+7s
+ep   7 loss  -1.119 det 0.625 | AUC all 0.6576 real 0.6938 matched 0.6869 | TPR@1% all 0.047 real 0.015 | thetaRMSE 0.554 | sel 0.3573 * | 20+11s
+ep   8 loss  -1.163 det 0.610 | AUC all 0.6714 real 0.7274 matched 0.7253 | TPR@1% all 0.055 real 0.018 | thetaRMSE 0.540 | sel 0.3679 * | 20+8s
+ep   9 loss  -1.222 det 0.608 | AUC all 0.6837 real 0.7685 matched 0.7463 | TPR@1% all 0.065 real 0.036 | thetaRMSE 0.529 | sel 0.3775 * | 22+11s
+ep  10 loss  -1.266 det 0.602 | AUC all 0.6950 real 0.7880 matched 0.7675 | TPR@1% all 0.065 real 0.033 | thetaRMSE 0.518 | sel 0.3831 * | 25+10s
+ep  11 loss  -1.312 det 0.592 | AUC all 0.7089 real 0.8083 matched 0.7805 | TPR@1% all 0.071 real 0.044 | thetaRMSE 0.506 | sel 0.3924 * | 24+10s
+ep  12 loss  -1.349 det 0.589 | AUC all 0.7160 real 0.8130 matched 0.7885 | TPR@1% all 0.074 real 0.051 | thetaRMSE 0.497 | sel 0.3969 * | 16+7s
+ep  13 loss  -1.353 det 0.578 | AUC all 0.7244 real 0.8319 matched 0.8042 | TPR@1% all 0.078 real 0.047 | thetaRMSE 0.486 | sel 0.4033 * | 23+12s
+ep  14 loss  -1.445 det 0.571 | AUC all 0.7331 real 0.8288 matched 0.8018 | TPR@1% all 0.091 real 0.066 | thetaRMSE 0.480 | sel 0.4140 * | 19+8s
+ep  15 loss  -1.447 det 0.570 | AUC all 0.7401 real 0.8253 matched 0.7996 | TPR@1% all 0.091 real 0.062 | thetaRMSE 0.475 | sel 0.4183 * | 18+8s
+ep  16 loss  -1.514 det 0.552 | AUC all 0.7444 real 0.8291 matched 0.8028 | TPR@1% all 0.096 real 0.055 | thetaRMSE 0.469 | sel 0.4233 * | 18+8s
+ep  17 loss  -1.524 det 0.560 | AUC all 0.7487 real 0.8246 matched 0.8013 | TPR@1% all 0.100 real 0.062 | thetaRMSE 0.464 | sel 0.4277 * | 19+12s
+ep  18 loss  -1.536 det 0.550 | AUC all 0.7517 real 0.8301 matched 0.8054 | TPR@1% all 0.104 real 0.062 | thetaRMSE 0.459 | sel 0.4310 * | 25+11s
+ep  19 loss  -1.544 det 0.555 | AUC all 0.7539 real 0.8330 matched 0.8094 | TPR@1% all 0.104 real 0.069 | thetaRMSE 0.457 | sel 0.4321 * | 23+10s
+ep  20 loss  -1.525 det 0.551 | AUC all 0.7548 real 0.8288 matched 0.8079 | TPR@1% all 0.103 real 0.062 | thetaRMSE 0.455 | sel 0.4326 * | 18+7s
+best epoch 20: {"lr": 0.0, "train_loss": -1.5248, "train_det": 0.551, "train_theta": -1.5415, "train_q": -0.9061, "train_ell": -1.9335, "train_shear": -2.1182, "train_snr": -1.9585, "train_config": 1.0609, "train_seconds": 18.3, "auc_all": 0.7548, "tpr@0.01_all": 0.1032, "tpr@0.1_all": 0.3626, "auc_real": 0.8288, "auc_real_matched": 0.8079, "auc_real_vs_all_neg": 0.7294, "tpr@0.01_real": 0.062, "auc_sim_vs_all_neg": 0.7575, "tpr@0.01_sim": 0.1077, "theta_rmse": 0.4549, "theta_bias": -0.0136, "fp_pointsource@plain1%": 0.346, "fp_companion@plain1%": 0.1868, "selection_sim": 0.4326, "selection_real": 0.3244, "selection": 0.4326, "val_seconds": 7.3}

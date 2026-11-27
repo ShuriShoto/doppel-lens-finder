@@ -1,0 +1,48 @@
+real lenses in training: False | deflector matching: False | selection: sim | device: cuda
+train 44679 stamps {('companion', 0): 4888, ('plain', 0): 4775, ('procedural', 0): 14644, ('real_artefact', 0): 156, ('real_contaminant', 0): 664, ('sim', 1): 19552}
+val   7094 stamps {('companion', 0): 835, ('plain', 0): 820, ('procedural', 0): 2502, ('real_artefact', 0): 26, ('real_contaminant', 0): 131, ('real_lens', 1): 274, ('sim', 1): 2506}
+GLASSNet 1,204,313 parameters, seed 42
+no saved state at models/glass/exp_controlled/ctl_A_s42.state.pt; starting from epoch 1
+deflector matching: {}
+validation deflector matching: effective n 153 of 820
+ep   1 loss   6.623 det 0.679 | AUC all 0.6169 real 0.6919 matched 0.4575 | TPR@1% all 0.029 real 0.102 | thetaRMSE 0.893 | sel 0.3125 * | 20+8s
+ep   2 loss  -0.789 det 0.670 | AUC all 0.6125 real 0.5349 matched 0.4817 | TPR@1% all 0.012 real 0.004 | thetaRMSE 1.130 | sel 0.3161 * | 18+8s
+ep   3 loss  -0.887 det 0.670 | AUC all 0.6221 real 0.5576 matched 0.5208 | TPR@1% all 0.026 real 0.004 | thetaRMSE 0.740 | sel 0.3293 * | 18+8s
+ep   4 loss  -0.965 det 0.652 | AUC all 0.6173 real 0.5626 matched 0.5903 | TPR@1% all 0.027 real 0.000 | thetaRMSE 0.619 | sel 0.3282 | 23+8s
+ep   5 loss  -1.008 det 0.648 | AUC all 0.6255 real 0.5824 matched 0.6226 | TPR@1% all 0.037 real 0.000 | thetaRMSE 0.603 | sel 0.3391 * | 17+8s
+ep   6 loss  -1.083 det 0.635 | AUC all 0.6528 real 0.6699 matched 0.6693 | TPR@1% all 0.044 real 0.004 | thetaRMSE 0.572 | sel 0.3544 * | 18+8s
+ep   7 loss  -1.142 det 0.616 | AUC all 0.6668 real 0.7215 matched 0.7102 | TPR@1% all 0.053 real 0.015 | thetaRMSE 0.562 | sel 0.3646 * | 17+7s
+ep   8 loss  -1.168 det 0.608 | AUC all 0.6840 real 0.7698 matched 0.7272 | TPR@1% all 0.062 real 0.022 | thetaRMSE 0.541 | sel 0.3770 * | 18+7s
+ep   9 loss  -1.235 det 0.599 | AUC all 0.6946 real 0.7699 matched 0.7401 | TPR@1% all 0.071 real 0.040 | thetaRMSE 0.526 | sel 0.3865 * | 17+7s
+ep  10 loss  -1.247 det 0.596 | AUC all 0.7027 real 0.7903 matched 0.7564 | TPR@1% all 0.071 real 0.047 | thetaRMSE 0.516 | sel 0.3899 * | 15+7s
+ep  11 loss  -1.288 det 0.593 | AUC all 0.7127 real 0.8009 matched 0.7660 | TPR@1% all 0.076 real 0.047 | thetaRMSE 0.505 | sel 0.3976 * | 17+8s
+ep  12 loss  -1.346 det 0.578 | AUC all 0.7212 real 0.8106 matched 0.7758 | TPR@1% all 0.083 real 0.047 | thetaRMSE 0.495 | sel 0.4056 * | 16+7s
+ep  13 loss  -1.380 det 0.579 | AUC all 0.7256 real 0.8042 matched 0.7790 | TPR@1% all 0.084 real 0.047 | thetaRMSE 0.489 | sel 0.4088 * | 16+7s
+ep  14 loss  -1.399 det 0.573 | AUC all 0.7319 real 0.8008 matched 0.7741 | TPR@1% all 0.090 real 0.055 | thetaRMSE 0.481 | sel 0.4157 * | 16+7s
+ep  15 loss  -1.387 det 0.579 | AUC all 0.7382 real 0.8094 matched 0.7811 | TPR@1% all 0.088 real 0.040 | thetaRMSE 0.476 | sel 0.4186 * | 17+7s
+ep  16 loss  -1.450 det 0.555 | AUC all 0.7456 real 0.8206 matched 0.7854 | TPR@1% all 0.098 real 0.047 | thetaRMSE 0.470 | sel 0.4269 * | 16+7s
+ep  17 loss  -1.492 det 0.557 | AUC all 0.7536 real 0.8413 matched 0.8002 | TPR@1% all 0.096 real 0.047 | thetaRMSE 0.463 | sel 0.4291 * | 17+7s
+ep  18 loss  -1.490 det 0.551 | AUC all 0.7580 real 0.8461 matched 0.8070 | TPR@1% all 0.100 real 0.047 | thetaRMSE 0.458 | sel 0.4333 * | 16+8s
+ep  19 loss  -1.497 det 0.553 | AUC all 0.7622 real 0.8410 matched 0.8001 | TPR@1% all 0.102 real 0.051 | thetaRMSE 0.454 | sel 0.4365 * | 18+8s
+ep  20 loss  -1.505 det 0.557 | AUC all 0.7687 real 0.8319 matched 0.7933 | TPR@1% all 0.109 real 0.051 | thetaRMSE 0.451 | sel 0.4441 * | 20+10s
+ep  21 loss  -1.530 det 0.550 | AUC all 0.7719 real 0.8345 matched 0.7940 | TPR@1% all 0.110 real 0.051 | thetaRMSE 0.446 | sel 0.4467 * | 20+12s
+ep  22 loss  -1.568 det 0.541 | AUC all 0.7746 real 0.8316 matched 0.7923 | TPR@1% all 0.117 real 0.051 | thetaRMSE 0.442 | sel 0.4519 * | 35+13s
+ep  23 loss  -1.560 det 0.539 | AUC all 0.7791 real 0.8274 matched 0.7866 | TPR@1% all 0.117 real 0.051 | thetaRMSE 0.440 | sel 0.4544 * | 28+12s
+ep  24 loss  -1.602 det 0.543 | AUC all 0.7815 real 0.8235 matched 0.7818 | TPR@1% all 0.120 real 0.051 | thetaRMSE 0.437 | sel 0.4574 * | 41+14s
+ep  25 loss  -1.614 det 0.538 | AUC all 0.7851 real 0.8257 matched 0.7806 | TPR@1% all 0.125 real 0.051 | thetaRMSE 0.434 | sel 0.4620 * | 45+22s
+ep  26 loss  -1.647 det 0.527 | AUC all 0.7875 real 0.8324 matched 0.7826 | TPR@1% all 0.125 real 0.051 | thetaRMSE 0.431 | sel 0.4630 * | 37+14s
+ep  27 loss  -1.644 det 0.532 | AUC all 0.7899 real 0.8336 matched 0.7810 | TPR@1% all 0.122 real 0.047 | thetaRMSE 0.430 | sel 0.4630 * | 35+17s
+ep  28 loss  -1.615 det 0.526 | AUC all 0.7927 real 0.8336 matched 0.7813 | TPR@1% all 0.127 real 0.055 | thetaRMSE 0.428 | sel 0.4668 * | 40+17s
+ep  29 loss  -1.708 det 0.511 | AUC all 0.7955 real 0.8390 matched 0.7853 | TPR@1% all 0.129 real 0.058 | thetaRMSE 0.424 | sel 0.4687 * | 39+16s
+ep  30 loss  -1.656 det 0.525 | AUC all 0.7976 real 0.8357 matched 0.7800 | TPR@1% all 0.133 real 0.062 | thetaRMSE 0.422 | sel 0.4718 * | 39+17s
+ep  31 loss  -1.707 det 0.518 | AUC all 0.8005 real 0.8355 matched 0.7800 | TPR@1% all 0.135 real 0.062 | thetaRMSE 0.420 | sel 0.4743 * | 40+17s
+ep  32 loss  -1.689 det 0.522 | AUC all 0.8028 real 0.8356 matched 0.7799 | TPR@1% all 0.134 real 0.062 | thetaRMSE 0.419 | sel 0.4751 * | 40+19s
+ep  33 loss  -1.731 det 0.500 | AUC all 0.8046 real 0.8345 matched 0.7806 | TPR@1% all 0.134 real 0.062 | thetaRMSE 0.417 | sel 0.4761 * | 40+19s
+ep  34 loss  -1.723 det 0.508 | AUC all 0.8064 real 0.8339 matched 0.7794 | TPR@1% all 0.137 real 0.062 | thetaRMSE 0.416 | sel 0.4788 * | 40+18s
+ep  35 loss  -1.750 det 0.510 | AUC all 0.8076 real 0.8314 matched 0.7784 | TPR@1% all 0.141 real 0.062 | thetaRMSE 0.415 | sel 0.4816 * | 42+22s
+ep  36 loss  -1.741 det 0.505 | AUC all 0.8089 real 0.8293 matched 0.7747 | TPR@1% all 0.140 real 0.062 | thetaRMSE 0.414 | sel 0.4815 | 42+17s
+ep  37 loss  -1.752 det 0.506 | AUC all 0.8104 real 0.8266 matched 0.7710 | TPR@1% all 0.136 real 0.062 | thetaRMSE 0.414 | sel 0.4802 | 40+18s
+ep  38 loss  -1.768 det 0.506 | AUC all 0.8113 real 0.8270 matched 0.7711 | TPR@1% all 0.135 real 0.062 | thetaRMSE 0.413 | sel 0.4800 | 37+16s
+ep  39 loss  -1.769 det 0.502 | AUC all 0.8117 real 0.8265 matched 0.7716 | TPR@1% all 0.136 real 0.066 | thetaRMSE 0.413 | sel 0.4809 | 37+17s
+ep  40 loss  -1.760 det 0.506 | AUC all 0.8122 real 0.8274 matched 0.7730 | TPR@1% all 0.138 real 0.069 | thetaRMSE 0.412 | sel 0.4823 * | 38+17s
+best epoch 40: {"lr": 0.0, "train_loss": -1.7601, "train_det": 0.5056, "train_theta": -1.7357, "train_q": -0.9577, "train_ell": -2.0381, "train_shear": -2.0612, "train_snr": -2.1006, "train_config": 0.9269, "train_seconds": 38.3, "auc_all": 0.8122, "tpr@0.01_all": 0.1385, "tpr@0.1_all": 0.4755, "auc_real": 0.8274, "auc_real_matched": 0.773, "auc_real_vs_all_neg": 0.754, "tpr@0.01_real": 0.0693, "auc_sim_vs_all_neg": 0.8186, "tpr@0.01_sim": 0.146, "theta_rmse": 0.4119, "theta_bias": -0.0059, "fp_pointsource@plain1%": 0.1818, "fp_companion@plain1%": 0.1222, "selection_sim": 0.4823, "selection_real": 0.327, "selection": 0.4823, "val_seconds": 16.8}

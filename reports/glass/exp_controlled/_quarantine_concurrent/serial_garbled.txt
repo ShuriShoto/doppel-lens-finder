@@ -1,0 +1,13 @@
+Wed Nov 25 12:34:45 IST 2026 ctl_A_s1234 process gone; resuming
+Wed Nov 25 12:34:47 IST 2026 start ctl_A_s1234
+Wed Nov 25 12:34:57 IST 2026 end ctl_Wed Nov 25 12:50:06 IST 2026 end ctl_B_s1234 (exit 0)
+Wed Nov 25 12:50:09 IST 2026 start ctl_AW_s1234
+Wed Nov 25 13:22:01 IST 2026 end ctl_AW_s1234 (exit 0)
+Wed Nov 25 13:22:04 IST 2026 start ctl_BnoW_s1234
+Wed Nov 25 13:51:26 IST 2026 end ctl_BnoW_s1234 (exit 0)
+Wed Nov 25 13:51:29 IST 2026 start ctl_A_s7
+Wed Nov 25 14:06:17 IST 2026 end ctl_A_s7 (exit 0)
+Wed Nov 25 14:06:20 IST 2026 start ctl_B_s7
+l_A_s7
+Wed Nov 25 14:05:49 IST 2026 end ctl_A_s7 (exit 0)
+Wed Nov 25 14:05:51 IST 2026 start ctl_B_s7

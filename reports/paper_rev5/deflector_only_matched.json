@@ -1,0 +1,119 @@
+{
+ "negatives": "998 plain test galaxies; 95% stratified bootstrap, 2,000 resamples; weights held fixed",
+ "huang": {
+  "n": 407,
+  "kish_ess": 296.1014257048846,
+  "v2_auc_plain": 0.9303521047008021,
+  "v2_auc_plain_ci95": [
+   0.9131063724500598,
+   0.9473207471453964
+  ],
+  "v2_auc_matched": 0.9216973926869148,
+  "v2_auc_matched_ci95": [
+   0.9012698544653135,
+   0.9402004692415556
+  ],
+  "deflector_only_auc_plain": 0.833866750700418,
+  "deflector_only_auc_plain_ci95": [
+   0.8104843593821549,
+   0.8574301551505961
+  ],
+  "deflector_only_auc_matched": 0.6613209252049581,
+  "deflector_only_auc_matched_ci95": [
+   0.6192673187751077,
+   0.7028427601452714
+  ],
+  "matched_diff_v2_minus_deflector": 0.26037646748195664,
+  "matched_diff_ci95": [
+   0.21955826558018895,
+   0.29806006698738524
+  ]
+ },
+ "slacs_a": {
+  "n": 68,
+  "kish_ess": 477.0618284953446,
+  "v2_auc_plain": 0.7245225745608865,
+  "v2_auc_plain_ci95": [
+   0.6595617706000235,
+   0.7866637687138984
+  ],
+  "v2_auc_matched": 0.7498161997985674,
+  "v2_auc_matched_ci95": [
+   0.6837163935606968,
+   0.8099136440287017
+  ],
+  "deflector_only_auc_plain": 0.31595544029234934,
+  "deflector_only_auc_plain_ci95": [
+   0.2622955469763055,
+   0.37349957267476125
+  ],
+  "deflector_only_auc_matched": 0.5276674169084524,
+  "deflector_only_auc_matched_ci95": [
+   0.45202695262941606,
+   0.6001009801635708
+  ],
+  "matched_diff_v2_minus_deflector": 0.22214878289011497,
+  "matched_diff_ci95": [
+   0.1424160751083872,
+   0.3015413486595551
+  ]
+ },
+ "castles": {
+  "n": 12,
+  "kish_ess": 187.64639380749392,
+  "v2_auc_plain": 0.794255177020708,
+  "v2_auc_plain_ci95": [
+   0.616117651970608,
+   0.9482318804275217
+  ],
+  "v2_auc_matched": 0.7810806448197067,
+  "v2_auc_matched_ci95": [
+   0.5848906134397813,
+   0.9424459919311146
+  ],
+  "deflector_only_auc_plain": 0.5084335337341349,
+  "deflector_only_auc_plain_ci95": [
+   0.27827738810955244,
+   0.7232945056780226
+  ],
+  "deflector_only_auc_matched": 0.5150697848433727,
+  "deflector_only_auc_matched_ci95": [
+   0.281753808714875,
+   0.742983769779742
+  ],
+  "matched_diff_v2_minus_deflector": 0.266010859976334,
+  "matched_diff_ci95": [
+   -0.02909097584113364,
+   0.5548176342867494
+  ]
+ },
+ "bells": {
+  "n": 24,
+  "kish_ess": 103.12100422810613,
+  "v2_auc_plain": 0.91311790247161,
+  "v2_auc_plain_ci95": [
+   0.8398870657982632,
+   0.9626064629258517
+  ],
+  "v2_auc_matched": 0.8825256369069445,
+  "v2_auc_matched_ci95": [
+   0.8002448948237241,
+   0.9483358535855925
+  ],
+  "deflector_only_auc_plain": 0.9604208416833667,
+  "deflector_only_auc_plain_ci95": [
+   0.9121983550434202,
+   0.9928210587842353
+  ],
+  "deflector_only_auc_matched": 0.7833096977573013,
+  "deflector_only_auc_matched_ci95": [
+   0.6611253138710013,
+   0.8949259172467221
+  ],
+  "matched_diff_v2_minus_deflector": 0.09921593914964322,
+  "matched_diff_ci95": [
+   -0.02086652998861215,
+   0.2398917936796128
+  ]
+ }
+}

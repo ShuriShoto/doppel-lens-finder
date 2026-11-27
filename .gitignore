@@ -39,6 +39,8 @@ data/processed/
 data/splits/
 data/unlabeled/
 data/real_lenses/
+# archival SDSS/BOSS spectra (~0.2 MB each); src/glass/spectro.py fetches them again
+data/spectra/
 
 # Downscaled duplicates of the figures, rebuilt on demand by
 # src/analysis/build_assessment_page.py
@@ -47,6 +49,10 @@ reports/figures/web_*.png
 # Resumable training state (optimiser, RNG, live weights; ~19 MB each), written
 # by `src.glass.train --resume` after every epoch. Only the checkpoint ships.
 *.state.pt
+# per-epoch snapshots of the controlled experiments (~3.5 GB); rules are re-applied from them
+models/glass/exp_controlled/*_epochs/
+# runs trained twice at once by duplicate queues (25 Nov 2026); kept for the audit, never analysed
+models/glass/exp_controlled/_quarantine_concurrent/
 *.state.pt.tmp
 
 # ---------------------------------------------------------------------------
@@ -73,3 +79,6 @@ Claude outputs/
 
 # LaTeX build products; the compiled paper is docs/paper_rev4/GLASS_paper_v4.pdf
 docs/paper_rev4/build/
+
+# Local Claude Code settings (machine-specific permissions); never tracked
+.claude/

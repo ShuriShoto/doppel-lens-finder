@@ -116,12 +116,12 @@ class EMA:
 
 
 @torch.no_grad()
-def score_dataset(model, ds, batch_size=256):
+def score_dataset(model, ds, batch_size=256, device="cpu"):
     model.eval()
     loader = DataLoader(ds, batch_size=batch_size, shuffle=False, num_workers=0)
     logits, th, th_true, mask = [], [], [], []
     for x, y, w, t, m in loader:
-        d = M.split_outputs(model(x))
+        d = {k: v.cpu() for k, v in M.split_outputs(model(x.to(device))).items()}
         logits.append(d["detect"][:, 0].numpy())
         th.append(M.denorm(d["theta"][:, 0].numpy(), M.THETA_RANGE))
         th_true.append(M.denorm(t[:, 0].numpy(), M.THETA_RANGE))
@@ -151,8 +151,10 @@ def matched_val_weights(val):
     return w
 
 
-def validation_metrics(model, val, sim_only=False):
-    logit, th, th_true, has_th = score_dataset(model, val)
+def validation_metrics(model, val, sim_only=False, select="auto", device="cpu"):
+    """``select``: "auto" keeps the historical rule (simulated-only selection when
+    ``sim_only``, real-lens-assisted otherwise); "sim" or "real" forces one."""
+    logit, th, th_true, has_th = score_dataset(model, val, device=device)
     y = val.labels
     g = val.meta["group"].to_numpy()
     real_neg = np.isin(g, ["plain", "real_contaminant", "real_artefact"])
@@ -195,15 +197,16 @@ def validation_metrics(model, val, sim_only=False):
         for c in ("pointsource", "companion"):
             if (kind == c).any():
                 out[f"fp_{c}@plain1%"] = float((logit[kind == c] > t1).mean())
-    if sim_only:
-        # Simulation-only models are selected without looking at any real
-        # lens: real-lens metrics above are logged for monitoring only.
-        sel_score = np.nanmean([out["auc_sim_vs_all_neg"], out["tpr@0.01_sim"]])
-    else:
-        sel_score = np.nanmean([out.get("auc_real_matched", out.get("auc_real", out["auc_all"])),
-                                out["tpr@0.01_all"],
-                                out.get("tpr@0.01_real", out["tpr@0.01_all"])])
-    out["selection"] = float(sel_score)
+    # Both rules are always logged, so any stopping rule can be applied afterwards.
+    sel_sim = float(np.nanmean([out["auc_sim_vs_all_neg"], out["tpr@0.01_sim"]]))
+    sel_real = float(np.nanmean([out.get("auc_real_matched", out.get("auc_real", out["auc_all"])),
+                                 out["tpr@0.01_all"],
+                                 out.get("tpr@0.01_real", out["tpr@0.01_all"])]))
+    out["selection_sim"], out["selection_real"] = sel_sim, sel_real
+    use_sim = select == "sim" or (select == "auto" and sim_only)
+    # Simulation-only selection looks at no real lens: the real-lens metrics
+    # above are then logged for monitoring only.
+    out["selection"] = sel_sim if use_sim else sel_real
     return out
 
 
@@ -231,12 +234,15 @@ def _atomic_save(obj, path, attempts=5):
 RESUME_KEYS = ("seed", "epochs", "epoch_size", "batch_size", "lr", "weight_decay", "warmup",
                "patience", "survey", "sim_only", "model_cfg", "val_cap", "shares",
                "kind_weights")
+# Added 25 Nov 2026 for the controlled experiments; checked only when the saved state has them.
+RESUME_KEYS_NEW = ("no_real", "no_match", "select")
 
 
 def train(seed=1234, epochs=40, epoch_size=8192, batch_size=64, lr=1e-3, weight_decay=5e-4,
           warmup=2, patience=12, out_path=None, survey="legacy_dr9", threads=None,
           model_cfg=None, val_cap=7000, shares=None, sim_only=False, resume=False,
-          stop_after=None, kind_weights=None):
+          stop_after=None, kind_weights=None, no_real=None, no_match=None, select="auto",
+          device="cpu", save_every_epoch=False, bank_dir=None):
     """
     ``sim_only``: train without any real lens -- the real catalogue lenses are
     removed from the training set and the sampler, deflector matching (which
@@ -253,14 +259,25 @@ def train(seed=1234, epochs=40, epoch_size=8192, batch_size=64, lr=1e-3, weight_
 
     ``kind_weights``: {kind: multiplier} for sampling within a group (see
     ``BankDataset.group_sampler``), e.g. {"pointsource": 3}.
+
+    The three things ``sim_only`` switches together can be set one at a time
+    (controlled experiments, docs/paper_rev5/PROTOCOL_controlled.md):
+    ``no_real`` removes the real lenses from training, ``no_match`` turns off
+    deflector re-weighting, ``select`` ("sim", "real" or "auto") picks the
+    checkpoint rule. Unset, they follow ``sim_only`` exactly as before.
+    ``save_every_epoch`` keeps the averaged weights of every epoch, so that
+    stopping rules can be compared afterwards. ``device`` "cuda" trains on a GPU.
     """
     kind_weights = dict(kind_weights) if kind_weights else None
+    no_real = bool(sim_only) if no_real is None else bool(no_real)
+    no_match = bool(sim_only) if no_match is None else bool(no_match)
     run_settings = {"seed": seed, "epochs": epochs, "epoch_size": epoch_size,
                     "batch_size": batch_size, "lr": lr, "weight_decay": weight_decay,
                     "warmup": warmup, "patience": patience, "survey": survey,
                     "sim_only": bool(sim_only), "model_cfg": dict(model_cfg or {}),
                     "val_cap": val_cap, "shares": dict(shares) if shares else None,
-                    "kind_weights": kind_weights}
+                    "kind_weights": kind_weights, "no_real": no_real, "no_match": no_match,
+                    "select": select}
     set_seed(seed)
     if threads:
         torch.set_num_threads(threads)
@@ -270,13 +287,28 @@ def train(seed=1234, epochs=40, epoch_size=8192, batch_size=64, lr=1e-3, weight_
     os.makedirs(REPORT_DIR, exist_ok=True)
     tag = os.path.splitext(os.path.basename(out_path))[0]
 
-    bank = load_bank()
+    bank = load_bank(bank_dir) if bank_dir else load_bank()
     from src.glass.data import GROUP_SHARES as _GS
-    groups = [k for k in _GS if k != "real_lens"] if sim_only else None
+    groups = [k for k in _GS if k != "real_lens"] if no_real else None
     tr = BankDataset("train", bank=bank, input_size=profile.input_size, seed=seed, groups=groups)
-    if sim_only:
+    if no_real:
         shares = {k: v for k, v in (shares or _GS).items() if k != "real_lens"}
+        if not no_match:
+            # Re-weighting without real lenses in the sampler: the weights are still
+            # defined by the real training lenses' deflectors (their photometry, not
+            # their images), so fit them on the full training split and carry them over.
+            full = BankDataset("train", bank=bank, input_size=profile.input_size, seed=seed)
+            w_full, info = full.deflector_matching_weights()
+            by_row = dict(zip(full.rows.tolist(), w_full.tolist()))
+            tr._match_w = np.array([by_row[r] for r in tr.rows.tolist()])
+            tr.match_info = {**info, "reference": "real training lenses (photometry only; "
+                                                  "not sampled)"}
+            del full
+    if sim_only:
         print("SIMULATION-ONLY: no real lenses in training, matching or selection", flush=True)
+    print(f"real lenses in training: {not no_real} | deflector matching: {not no_match} | "
+          f"selection: {select}{' (sim)' if select == 'auto' and sim_only else ''} | device: {device}",
+          flush=True)
     va = BankDataset("val", train_mode=False, bank=bank, input_size=profile.input_size)
     if len(va) > val_cap:
         # Fixed, stratified subset: every group kept, larger groups thinned.
@@ -293,7 +325,7 @@ def train(seed=1234, epochs=40, epoch_size=8192, batch_size=64, lr=1e-3, weight_
     print(f"train {len(tr)} stamps {tr.describe()}", flush=True)
     print(f"val   {len(va)} stamps {va.describe()}", flush=True)
 
-    model = M.build_model({**(model_cfg or {}), "in_channels": profile.n_channels})
+    model = M.build_model({**(model_cfg or {}), "in_channels": profile.n_channels}).to(device)
     ema = EMA(model)
     print(f"GLASSNet {M.count_parameters(model):,} parameters, seed {seed}", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
@@ -313,7 +345,8 @@ def train(seed=1234, epochs=40, epoch_size=8192, batch_size=64, lr=1e-3, weight_
     state_path = state_path_for(out_path)
     if resume and os.path.exists(state_path):
         st = torch.load(state_path, map_location="cpu", weights_only=False)
-        diff = {k: (st["settings"].get(k), run_settings[k]) for k in RESUME_KEYS
+        keys = RESUME_KEYS + tuple(k for k in RESUME_KEYS_NEW if k in st["settings"])
+        diff = {k: (st["settings"].get(k), run_settings[k]) for k in keys
                 if st["settings"].get(k) != run_settings[k]}
         if diff:
             raise SystemExit(f"cannot resume {state_path}: settings differ (saved, now): {diff}")
@@ -340,13 +373,15 @@ def train(seed=1234, epochs=40, epoch_size=8192, batch_size=64, lr=1e-3, weight_
         model.train()
         t0 = time.time()
         loader = DataLoader(tr, batch_size=batch_size, sampler=tr.group_sampler(
-            epoch_size, shares or GROUP_SHARES, seed=seed * 1000 + epoch, match=not sim_only,
+            epoch_size, shares or GROUP_SHARES, seed=seed * 1000 + epoch, match=not no_match,
             kind_weights=kind_weights),
             num_workers=0, drop_last=True)
         if epoch == start_epoch:
             print(f"deflector matching: {getattr(tr, 'match_info', {})}", flush=True)
         run = {}
         for x, y, w, t, m in loader:
+            if device != "cpu":
+                x, y, w, t, m = (a.to(device, non_blocking=True) for a in (x, y, w, t, m))
             out = model(x)
             loss, parts = compute_loss(out, y, w, t, m)
             opt.zero_grad(set_to_none=True)
@@ -363,18 +398,26 @@ def train(seed=1234, epochs=40, epoch_size=8192, batch_size=64, lr=1e-3, weight_
                **{f"train_{k}": v / n_b for k, v in run.items()},
                "train_seconds": round(time.time() - t0, 1)}
         t1 = time.time()
-        rec.update(validation_metrics(ema.model, va, sim_only))
+        rec.update(validation_metrics(ema.model, va, sim_only, select=select, device=device))
         rec["val_seconds"] = round(time.time() - t1, 1)
         history.append(rec)
         improved = rec["selection"] > best["selection"]
+        train_cfg = {
+            "epochs": epochs, "epoch_size": epoch_size, "batch_size": batch_size,
+            "lr": lr, "weight_decay": weight_decay, "warmup": warmup,
+            "loss_weights": LOSS_WEIGHTS, "group_shares": shares or GROUP_SHARES,
+            "deflector_matching": getattr(tr, "match_info", {}),
+            "sim_only": bool(sim_only), "kind_weights": kind_weights,
+            "no_real": no_real, "no_match": no_match, "select": select, "device": device,
+            "bank": bank_dir or "data/glass/bank"}
         if improved:
             best, since = dict(rec), 0
-            save_checkpoint(ema.model, out_path, profile, rec, seed, {
-                "epochs": epochs, "epoch_size": epoch_size, "batch_size": batch_size,
-                "lr": lr, "weight_decay": weight_decay, "warmup": warmup,
-                "loss_weights": LOSS_WEIGHTS, "group_shares": shares or GROUP_SHARES,
-                "deflector_matching": getattr(tr, "match_info", {}),
-                "sim_only": bool(sim_only), "kind_weights": kind_weights})
+            save_checkpoint(ema.model, out_path, profile, rec, seed, train_cfg)
+        if save_every_epoch:
+            snap_dir = os.path.splitext(out_path)[0] + "_epochs"
+            os.makedirs(snap_dir, exist_ok=True)
+            save_checkpoint(ema.model, os.path.join(snap_dir, f"ep{epoch:03d}.pt"), profile, rec,
+                            seed, train_cfg)
         else:
             since += 1
         print(f"ep {epoch:3d} loss {rec['train_loss']:7.3f} det {rec['train_det']:.3f} | "
@@ -410,7 +453,7 @@ def save_checkpoint(model, path, profile, val_metrics, seed, train_cfg):
     import sys
     torch.save({
         "format": "glass-v2",
-        "state_dict": model.state_dict(),
+        "state_dict": {k: v.detach().cpu() for k, v in model.state_dict().items()},
         "model_config": model.config,
         "survey": profile.to_dict(),
         "preprocess": {"softening": preprocess.SOFTENING, "max_sigma": preprocess.MAX_SIGMA,
@@ -450,6 +493,20 @@ def main():
     ap.add_argument("--kind-weight", action="append", default=[], metavar="KIND=W",
                     help="sample KIND W times as often within its group (repeatable), "
                          "e.g. --kind-weight pointsource=3")
+    ap.add_argument("--no-real-lenses", action="store_true", default=None,
+                    help="leave real lenses out of training (default: as --sim-only)")
+    ap.add_argument("--real-lenses", dest="no_real_lenses", action="store_false",
+                    help="keep real lenses in training even with --sim-only")
+    ap.add_argument("--no-match", action="store_true", default=None,
+                    help="turn off deflector re-weighting (default: as --sim-only)")
+    ap.add_argument("--match", dest="no_match", action="store_false",
+                    help="keep deflector re-weighting even with --sim-only")
+    ap.add_argument("--select", choices=["auto", "sim", "real"], default="auto",
+                    help="checkpoint rule; auto = sim with --sim-only, real otherwise")
+    ap.add_argument("--device", default="cpu", help="cpu or cuda")
+    ap.add_argument("--bank", default=None, help="stamp bank directory (default data/glass/bank)")
+    ap.add_argument("--save-every-epoch", action="store_true",
+                    help="also keep each epoch's averaged weights in <out>_epochs/")
     args = ap.parse_args()
     kw = {}
     for item in args.kind_weight:
@@ -464,7 +521,9 @@ def main():
           batch_size=args.batch_size, lr=args.lr, patience=args.patience,
           out_path=args.out, survey=args.survey, threads=args.threads, model_cfg=cfg,
           sim_only=args.sim_only, resume=args.resume, stop_after=args.stop_after,
-          kind_weights=kw or None)
+          kind_weights=kw or None, no_real=args.no_real_lenses, no_match=args.no_match,
+          select=args.select, device=args.device, save_every_epoch=args.save_every_epoch,
+          bank_dir=args.bank)
 
 
 if __name__ == "__main__":

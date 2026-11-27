@@ -1,0 +1,14 @@
+{
+  "label": "unused parents",
+  "requested": 12634,
+  "kept": 11540,
+  "rejected": 1094,
+  "seconds": 51927.9,
+  "fetched": 11673,
+  "fetch_rate_per_s": 0.225,
+  "reject_reasons": {
+    "download_failed": 961,
+    "not_covered": 98,
+    "no_central_source": 35
+  }
+}

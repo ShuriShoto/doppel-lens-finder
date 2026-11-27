@@ -79,8 +79,12 @@ def _scale_and_add(stamp, light, rng, profile, contrast=None, floor=None):
 
 
 def _blue_colours(rng):
-    return (float(np.clip(rng.normal(0.75, 0.35), -0.1, 1.7)),
-            float(np.clip(rng.normal(0.75, 0.30), -0.1, 1.5)))
+    # Same prior as the lensed galaxy sources (simulate.source_colour_means), so that a
+    # companion cannot be told from an arc by colour.
+    from src.glass.simulate import source_colour_means
+    gr_mean, rz_mean = source_colour_means()
+    return (float(np.clip(rng.normal(gr_mean, 0.35), -0.1, 1.7)),
+            float(np.clip(rng.normal(rz_mean, 0.30), -0.1, 1.5)))
 
 
 def _deflector_colours(stamp, pixel_scale):

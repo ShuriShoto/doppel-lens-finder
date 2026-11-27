@@ -1,0 +1,60 @@
+\section{Strong lensing and statistical background}\label{sec:bg}
+
+\subsection{How a gravitational lens forms an image}\label{sec:lenseq}
+
+In the thin-lens approximation the true angular position of a source $\boldsymbol\beta$ and the observed position of an image $\boldsymbol\theta$ are related by
+\begin{equation}\label{eq:lens}
+\boldsymbol\beta=\boldsymbol\theta-\boldsymbol\alpha(\boldsymbol\theta),
+\end{equation}
+where $\boldsymbol\alpha$ is the deflection produced by the projected mass (Schneider et al., 1992; Narayan and Bartelmann, 1996). The deflection depends on where the light passes, so equation~(\ref{eq:lens}) is non-linear and one source position can satisfy it at several $\boldsymbol\theta$; those solutions are the multiple images. Whether a lens can produce them depends on how its projected surface density compares with a critical value, expressed through the convergence
+\begin{equation}\label{eq:kappa}
+\kappa(\boldsymbol\theta)=\frac{\Sigma(\boldsymbol\theta)}{\Sigma_{\rm cr}},\qquad \Sigma_{\rm cr}=\frac{c^2}{4\pi G}\,\frac{D_{\rm s}}{D_{\rm l}D_{\rm ls}},
+\end{equation}
+where $D_{\rm l}$, $D_{\rm s}$ and $D_{\rm ls}$ are the angular-diameter distances to the lens, to the source and between them. For an isolated, non-singular lens, $\kappa>1$ somewhere in the lens plane is sufficient for some source position to be multiply imaged; it is not necessary, because external shear from the lens's environment can produce multiple images where $\kappa<1$ everywhere (Subramanian and Cowling, 1986). In practice the condition confines galaxy-scale strong lensing to the most massive early-type galaxies that happen to lie close to the line of sight to a background source.
+
+\para{The deflector model.} Every simulated deflector is a singular isothermal ellipsoid (SIE; Kormann et al., 1994; Keeton, 2001) with external shear. Lensing and stellar dynamics agree that the total density profiles of massive early-type galaxies are close to isothermal inside the Einstein radius (Koopmans et al., 2006; Treu, 2010). For axis ratio $q$, no core and the major axis along $x$,
+\begin{equation}\label{eq:sie}
+\kappa(x,y)=\frac{\tE}{2\sqrt{q^2x^2+y^2}},
+\end{equation}
+and the deflection follows analytically,
+\begin{equation}\label{eq:alpha}
+\alpha_x=\frac{\tE}{\sqrt{1-q^2}}\arctan\!\left(\frac{\sqrt{1-q^2}\,x}{\psi}\right),\qquad
+\alpha_y=\frac{\tE}{\sqrt{1-q^2}}\,{\rm arctanh}\!\left(\frac{\sqrt{1-q^2}\,y}{\psi}\right),
+\end{equation}
+with $\psi=\sqrt{q^2x^2+y^2}$. As $q\to1$ both reduce to $|\boldsymbol\alpha|=\tE$, and unit tests check the ray tracer against this limit. Neighbouring galaxies and line-of-sight structure are folded in as an external shear. Substructure inside the deflector is not modelled.
+
+\subsection{The Einstein radius and its convention}\label{sec:thetaE}
+
+For a round deflector with the source exactly behind it, the image is a ring of angular radius
+\begin{equation}\label{eq:thetaE}
+\tE=\left[\frac{4GM(<\tE)}{c^2}\,\frac{D_{\rm ls}}{D_{\rm l}D_{\rm s}}\right]^{1/2}.
+\end{equation}
+For the massive early-type galaxies that dominate known samples it is about an arcsecond: SLACS quotes a median of 1.17\as\ over 0.69--1.78\as\ for its secure systems (Bolton et al., 2008). That is also roughly the width of the atmospheric blur in ground-based imaging (Section~\ref{sec:seeing}).
+
+Once the deflector is flattened there is no ring to measure, and $\tE$ becomes a matter of convention. For an SIE the shear equals the convergence at every point, so the tangential critical curve is the contour $\kappa=1/2$; with the normalisation of equation~(\ref{eq:sie}) it is an ellipse with semi-minor axis $\tE$ and semi-major axis $\tE/q$. The curve is exactly an ellipse only without external shear; the shear our simulator adds ($|\gamma|\lesssim0.1$) distorts it slightly, and the label is defined by the SIE alone. The area-equivalent radius, the radius of the circle with the same area as the critical curve, is $\theta_{\rm E}^{\rm eff}=\tE/\sqrt q$. Model~\mS\ is trained on the semi-minor axis, Doppel on the area-equivalent radius; a network reproduces the convention of its training labels, so its output must be converted before it is compared with radii quoted in another convention.
+
+\subsection{From an angle to a mass}\label{sec:mass}
+
+Rearranging equation~(\ref{eq:thetaE}) gives the projected mass inside the Einstein radius,
+\begin{equation}\label{eq:ME}
+M_{\rm E}=\frac{c^2}{4G}\,\frac{D_{\rm l}D_{\rm s}}{D_{\rm ls}}\,\tE^2,
+\end{equation}
+which we evaluate in a flat $\Lambda$CDM cosmology with $H_0=70$~km\,s$^{-1}$\,Mpc$^{-1}$ and $\Omega_m=0.3$, the convention of the SLACS analyses (Bolton et al., 2008; Auger et al., 2009). It is correct for the area-equivalent radius; given the semi-minor axis of a flattened lens it underestimates the mass by a factor $q$. To first order a fractional error $\varepsilon$ in $\tE$ becomes $2\varepsilon$ in mass (Appendix~\ref{app:s} examines the higher-order terms for model~\mS).
+
+\subsection{What the atmosphere does to an arcsecond}\label{sec:seeing}
+
+The Legacy Surveys deliver a point spread function of about 1.2\as\ FWHM, sampled at 0.262\as\ per pixel. A ring with $\tE=1.2$\as\ has a radius equal to one seeing FWHM, so the whole system is about two resolution elements across. Convolution leaves not a ring but a faintly brightened annulus pressed against the galaxy's own light. Below roughly $\tE\approx1.3$\as\ the lensed images lie within about one FWHM of the deflector centroid and are hard to separate from its light. This is a practical limit for searches of imaging at this resolution and depth, not an absolute one: subtracting a model of the deflector, modelling the PSF explicitly, deeper or sharper imaging and spectroscopic selection all recover such systems, and SLACS itself was found in spectra. How much of the limit a given method recovers is an empirical question (Section~\ref{sec:rqc}).
+
+\subsection{Two statistical frameworks}\label{sec:stats}
+
+\para{Detection is a ranking problem.} With prevalence $\pi$ of lenses in the target population, the purity of a candidate list is
+\begin{equation}\label{eq:purity}
+P=\frac{{\rm TPR}\,\pi}{{\rm TPR}\,\pi+{\rm FPR}\,(1-\pi)}.
+\end{equation}
+At ${\rm TPR}=0.67$ and ${\rm FPR}=0.006$, equation~(\ref{eq:purity}) gives $P\simeq0.10$ for $\pi=10^{-3}$ and $P\simeq0.011$ for $\pi=10^{-4}$: even a good classifier returns a list that is mostly false positives, so human inspection is part of the instrument. These figures assume that the false-positive rate measured on held-out test galaxies holds on the sky, which Section~\ref{sec:search} tests. We therefore always quote completeness at a stated false-positive rate. We also report the area under the ROC curve, ${\rm AUC}=P(s_{\rm lens}>s_{\text{non-lens}})$, which measures ranking quality without a threshold (Hanley and McNeil, 1982; Fawcett, 2006), alongside completeness rather than instead of it, since AUC weights every false-positive rate equally, including rates at which nobody would run a search (Saito and Rehmsmeier, 2015). A classifier trained on a re-weighted sample does not emit a calibrated posterior for the sky, so we treat its output as a ranking statistic.
+
+\para{Regression needs an error bar that varies.} Measuring $\tE$ is easy for a bright, well-separated ring and close to impossible for a faint arc blended into its deflector. Both models therefore predict a mean $\mu$ and a variance $s^2$ for each system and are trained under the Gaussian negative log-likelihood (Nix and Weigend, 1994),
+\begin{equation}\label{eq:nll}
+\mathcal L_\theta=\frac12\left[\frac{(\mu-t)^2}{s^2}+\ln s^2\right],
+\end{equation}
+against a target $t$. If the variances are honest, the standardised residual $z=(\theta_{\rm pred}-\theta_{\rm true})/\sigma_{\rm pred}$ has unit dispersion, and discarding the systems the network flags as uncertain should improve the precision of those that remain.

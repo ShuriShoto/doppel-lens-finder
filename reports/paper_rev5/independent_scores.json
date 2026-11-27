@@ -1,0 +1,106 @@
+{
+ "model": "GLASS v2.3 (models/glass/ensemble.json)",
+ "device": "cuda",
+ "tf32": false,
+ "bells": {
+  "n": 24,
+  "recall_at_frozen_thresholds": {
+   "candidate": {
+    "k": 13,
+    "n": 24,
+    "recall": 0.5416666666666666,
+    "wilson95": [
+     0.35074553553106635,
+     0.7210894164831857
+    ]
+   },
+   "high": {
+    "k": 5,
+    "n": 24,
+    "recall": 0.20833333333333334,
+    "wilson95": [
+     0.0924468910478809,
+     0.40470844485235474
+    ]
+   },
+   "very_high": {
+    "k": 2,
+    "n": 24,
+    "recall": 0.08333333333333333,
+    "wilson95": [
+     0.023158327842973503,
+     0.258492152014506
+    ]
+   }
+  },
+  "auc_plain": 0.91311790247161,
+  "auc_matched": 0.8825256369069445,
+  "matched_effective_n": 103.12100422810613,
+  "deflector_only_auc_plain": 0.9604208416833667,
+  "artefact_flags": 1,
+  "note": "frozen independent set; scored once"
+ },
+ "huang_confirmed_subset": {
+  "n": 27,
+  "n_rest": 380,
+  "recall_confirmed": {
+   "candidate": {
+    "k": 25,
+    "n": 27,
+    "recall": 0.9259259259259259,
+    "wilson95": [
+     0.7663002270926937,
+     0.9794457783026165
+    ]
+   },
+   "high": {
+    "k": 21,
+    "n": 27,
+    "recall": 0.7777777777777778,
+    "wilson95": [
+     0.5924270453692919,
+     0.8939290451059105
+    ]
+   },
+   "very_high": {
+    "k": 19,
+    "n": 27,
+    "recall": 0.7037037037037037,
+    "wilson95": [
+     0.515189666191624,
+     0.8414714668235244
+    ]
+   }
+  },
+  "recall_rest": {
+   "candidate": {
+    "k": 304,
+    "n": 380,
+    "recall": 0.8,
+    "wilson95": [
+     0.7568684428137897,
+     0.837126580133176
+    ]
+   },
+   "high": {
+    "k": 250,
+    "n": 380,
+    "recall": 0.6578947368421053,
+    "wilson95": [
+     0.6088270424085974,
+     0.703801917037174
+    ]
+   },
+   "very_high": {
+    "k": 181,
+    "n": 380,
+    "recall": 0.4763157894736842,
+    "wilson95": [
+     0.4265876813087122,
+     0.5265179747744221
+    ]
+   }
+  },
+  "note": "subset of the reused Huang test benchmark that SLF I confirmed with HST; not independent"
+ }
+}

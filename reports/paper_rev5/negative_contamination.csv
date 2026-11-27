@@ -1,0 +1,7 @@
+name,ra,dec,split,lens_match
+Pp213.3101p23.7002,213.310132,23.700163,train,"Legacy Surveys DR9 series (Storfer+ 2024, project table)"
+Pp235.6931p16.4977,235.693065,16.49771,train,128-lens compilation (Shu+ 2018)
+Pp194.1365p29.5910,194.136534,29.591032,train,"Legacy Surveys (Hsu+ 2025, project table)"
+Pp338.3933p30.2064,338.393306,30.206436,train,"Legacy Surveys (Hsu+ 2025, project table)"
+Pp131.9791p29.4257,131.979092,29.425684,train,S4TM (Shu+ 2017)
+Pp246.2193p42.7059,246.219349,42.705898,test,HSC PDR2 (Shu+ 2022)

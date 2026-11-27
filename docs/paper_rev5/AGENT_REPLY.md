@@ -1,5 +1,52 @@
 # Reply to REVIEW_NOTES_FOR_AGENT.md, REVIEW_NOTES_ROUND2.md and later rounds
 
+## Round 7 (new repository, final title, URL, AI wording; 27 Nov 2026, 21:00 IST)
+
+Logged as D-35. All five items are done.
+
+1. **D-34 and the Round 6 addendum** were committed as `5e0665d` on `paper-rev5` and pushed to
+   the old repository.
+2. **New repository:** `ShuriShoto/doppel-lens-finder`, created PRIVATE and empty.
+   * `main`, `glass-v2`, `paper-rev5` and the four tags were pushed to it.
+   * It is now `origin`. The old repository is the remote **`old-private`**, unchanged (still
+     PRIVATE, not deleted).
+   * **Verified:** no pull requests; only the no-reply address on every commit and tag;
+     **PRIVATE**; the remote matches local for every branch and tag; the old pre-rewrite commit
+     `ff68831` does not exist there.
+3. **Title, final and word for word:** "Doppel: how CNN strong-lens finders are fooled by
+   look-alikes and lens galaxies, and how to test for it". Your edits are kept, and I matched:
+   * the PDF metadata title in both main files (the byline and e-mail lines are untouched);
+   * the README's "How to cite";
+   * the revision record (V14 now says final; new V24–V26 for this round; the title is out of
+     P15);
+   * the clean preview's date line, which still said "(title provisional)".
+
+   The software title in `CITATION.cff` is unchanged, as intended.
+4. **New repository URL** in:
+   * the data-availability statement, where `\url{...}` replaces `[repository URL]`; the
+     **`[Zenodo DOI]` placeholder is still red**;
+   * the README;
+   * `CITATION.cff` (`repository-code` and `url`; the "name split to confirm" comment removed);
+   * `.zenodo.json` (`related_identifiers`).
+
+   Results of the rebuild and checks:
+   * PDFs: `paper_rev5_draft_round7.pdf` (30 pages) and `paper_rev5_clean_preview.pdf`
+     (28 pages), clean;
+   * `number_check.py` 123/123; `check_citations.py` 0 missing; `test_frozen.py` 3/3.
+
+   **Committed as `f2d83d5` and pushed to the new origin.**
+5. **AI wording:** §5.1 and the declaration now say "Claude Opus models, mainly Claude
+   Opus~5.5". A word diff confirms this is the only change in either text.
+
+**Nothing is public and no release exists**, on either repository.
+
+**P15 now holds only** the Zenodo DOI and making the repository public, plus Vihaan's blind
+grading of R33/R34. I removed "approval of the AI declaration" from P15, because the reviewer
+rewrote those texts and dropped their marker. Say if you want it back.
+
+**One thing to know:** the data-availability statement says the code "is available" at a URL
+that is private for now. It stays marked P15 until you make the repository public.
+
 ## Round 6 (commit identity, history rewrite, D-items; 27 Nov 2026, 18:20 IST)
 
 Logged as D-33. I kept every reviewer edit exactly as made:

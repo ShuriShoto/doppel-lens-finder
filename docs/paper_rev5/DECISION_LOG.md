@@ -670,3 +670,43 @@ model run.
   public, the authors should either ask GitHub Support to remove the cached views and the PR
   references to the old commits (GitHub's documented step after a history rewrite), or publish a
   fresh repository containing only the rewritten history. Their decision.
+
+### D-35 (27 Nov, 21:00): round 7 — new repository, final title, URL, AI wording
+* **Commit and push of D-34:** `5e0665d` on `paper-rev5`, pushed to the old repository.
+* **New repository:** `ShuriShoto/doppel-lens-finder`, created with `gh` as PRIVATE and empty
+  (no README, no licence).
+  * `main`, `glass-v2`, `paper-rev5` and tags v2.0–v2.3 pushed to it.
+  * It is now `origin`. The old repository is the remote `old-private`, kept as it was
+    (PRIVATE, not deleted).
+  * The upstream of every branch is the new origin.
+* **Verification of the new repository:**
+  * no pull requests;
+  * every commit and tag uses only the no-reply address;
+  * PRIVATE;
+  * `ls-remote` matches local, peeled tags included;
+  * the pre-rewrite commit `ff68831` is not found there.
+* **Title final** (reviewer's addendum): "Doppel: how CNN strong-lens finders are fooled by
+  look-alikes and lens galaxies, and how to test for it". The reviewer set it in both main files,
+  in `CITATION.cff` (preferred-citation) and in `.zenodo.json`. It is kept word for word.
+  * Matched in the PDF metadata (`pdftitle`) of both main files and in the README's "How to
+    cite".
+  * Revision record: V14 now says the title is final; new items V24–V26 cover round 7.
+  * The clean preview's date line lost its leftover "(title provisional)".
+* **Repository URL** `https://github.com/ShuriShoto/doppel-lens-finder`, used in:
+  * the data-availability statement, where `[repository URL]` becomes `\url{...}`; the
+    `[Zenodo DOI]` placeholder stays red, and so does the P15 marker;
+  * the README;
+  * `CITATION.cff` (`repository-code`, `url`; header comments updated, with the name split
+    confirmed);
+  * `.zenodo.json` (`related_identifiers`, `isSupplementTo`; titles unchanged).
+* **P15 reduced** to two items: the Zenodo DOI and making the repository public, and Vihaan's
+  blind grading of R33/R34. The title is removed from P15. So is approval of the AI texts: the
+  reviewer rewrote them, dropped their P15 marker, and set the model wording in round 7.
+* **AI wording:** in §5.1 and the declaration, "model Claude Opus~5.5" becomes "Claude Opus
+  models, mainly Claude Opus~5.5". Nothing else in either text changed (checked by word diff).
+* **Rebuilt:** `paper_rev5_draft_round7.pdf` (30 pages) and `paper_rev5_clean_preview.pdf`
+  (28 pages), with no errors and no undefined references.
+* **Checks:** number_check 123/123; check_citations 0 missing (the one "unused" entry is the
+  Jørgensen accent artefact); test_frozen 3/3.
+* **Commit `f2d83d5`**, pushed to the new origin. The repository is still PRIVATE, with no PRs
+  and no releases.

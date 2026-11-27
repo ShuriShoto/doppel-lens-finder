@@ -710,3 +710,9 @@ model run.
   Jørgensen accent artefact); test_frozen 3/3.
 * **Commit `f2d83d5`**, pushed to the new origin. The repository is still PRIVATE, with no PRs
   and no releases.
+
+### D-36 (27 Nov): Vihaan's grading of R33 and R34 confirmed blind
+* Vihaan has confirmed (relayed by Manan) that he graded R33 and R34 himself, blind, without
+  seeing any results. The item is removed from P15.
+* The approval of the AI declaration stays out of P15, as decided in D-35.
+* P15 now holds only the Zenodo DOI and making the repository public.

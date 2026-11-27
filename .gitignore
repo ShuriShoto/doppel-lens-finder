@@ -82,3 +82,6 @@ docs/paper_rev4/build/
 
 # Local Claude Code settings (machine-specific permissions); never tracked
 .claude/
+
+# Reviewer backups of edited TeX files (kept outside the repository)
+*.before_*.tex

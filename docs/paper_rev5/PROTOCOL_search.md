@@ -69,3 +69,8 @@ al. 2024, pinned commit; it also carries Stein+22), because the MLD site refuses
 needs a login and is not yet covered. Any graded object found in an added catalogue is reported
 as a recovered known lens or candidate, never as new (R45: CS82 candidate, graded C by both).
 The "by hand" check of SLED listed above was not done; that is recorded here.
+
+**27 Nov 2026: SLED checked for the three candidates (D-37).** No threshold, selection or
+grading rule changes. The reviewer searched SLED in the authors' signed-in session (cone radius
+in degrees, verified on a known entry): no lens, candidate or contaminant within 5′ of ranks 6,
+27 or 41. The other graded galaxies were not searched in SLED.

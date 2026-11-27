@@ -716,3 +716,30 @@ model run.
   seeing any results. The item is removed from P15.
 * The approval of the AI declaration stays out of P15, as decided in D-35.
 * P15 now holds only the Zenodo DOI and making the repository public.
+
+### D-37 (27 Nov): SLED checked for the three candidates; P14 closed
+* **Check** (`REVIEW_NOTES_ROUND7_SLED.md`): the reviewer searched SLED (19,431 entries) on
+  27 Nov in Manan's signed-in session. Entries private to other users are not visible.
+  * The cone radius is in degrees, verified on a known entry.
+  * No lens, candidate or contaminant lies within 20″ or 5′ of ranks 6, 27 or 41.
+  * Only these three were searched; the other graded galaxies were not.
+* **Paper:**
+  * §6.4: the "requires a login and was not checked [P14]" sentence is removed from "Known
+    lenses". The result is stated in "Candidates", right after "none is within 20″ of any
+    catalogue we checked", in the reviewer's wording ("Nor does the Strong Lens Database …
+    within 5′ of any of the three"). It sits there because "the three" are defined in that
+    paragraph.
+  * The SLED clause is removed from the discussion's grading paragraph. Conclusion 7 now says
+    "none in any catalogue we checked, SLED included".
+  * Revision record: V12 points to the new V27; P14 is removed.
+  * The "Known lenses" list for the 11,540 galaxies is unchanged, because SLED was not searched
+    for them.
+* **Citation not added:** Crossref has no record of a SLED paper by Vernardos et al. (2024) in
+  MNRAS. Searches covered the title, "SLED", and all 36 Vernardos records since mid-2023; arXiv
+  has none either. The SLED site asks for no citation. SLED stays cited by its URL.
+* **Trackers:** REVISION_BACKLOG B4 is marked done for the three candidates. CHECKLIST C-50 is
+  updated. PROTOCOL_search.md gets a dated amendment, with no rule changes.
+* **Vihaan's R33/R34 confirmation** was already handled in D-36 (`e0101a2`); nothing more was
+  needed.
+* **Rebuilt:** draft 30 pages, clean preview 28 pages, with no errors.
+* **Checks:** number_check 123/123; check_citations 0 missing; test_frozen 3/3.

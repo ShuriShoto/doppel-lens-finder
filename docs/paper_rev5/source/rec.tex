@@ -21,7 +21,7 @@ A red marker \textcolor{red!75!black}{\textsf{\scriptsize[P$n$]}} in the text po
 \item \textbf{Grading recomputed with Vihaan's complete grades} (R33 = X, R34 = A): hidden-check AUCs 0.94 and 0.90, $\kappa=0.49$ overall and 0.29 on search objects; the three candidates are unchanged.
 \item \textbf{A matched AUC is judged against the deflector-only baseline on the same weighted galaxies, not against 0.5} (post hoc). The baseline keeps 0.661 (Huang) and 0.783 (BELLS) after matching. Doppel exceeds it by 0.26 on the Huang candidates and 0.22 on SLACS, but by an unresolved 0.10 on BELLS. The simulation-only arms exceed it only on SLACS, so conclusion 4 now says that realistic simulations alone carry less lens signal than their AUCs suggest.
 \item \textbf{Arc light in the deflector descriptors} (post hoc): simulated lenses score below their own parents with the deflector-only model in 94 per cent of pairs, so the baseline contains no lens signal through this route (Section~\ref{sec:rqa_doppel}).
-\item \textbf{Cross-match extended}: the Master Lens Database (through lenscat) and Stein et al. (2022); one graded galaxy (rank 45, graded C by both) is a known CS82 candidate. SLED is not checked.
+\item \textbf{Cross-match extended}: the Master Lens Database (through lenscat) and Stein et al. (2022); one graded galaxy (rank 45, graded C by both) is a known CS82 candidate. SLED was checked later (V27).
 \end{enumerate}
 
 \para{Day-4 build.}
@@ -48,10 +48,10 @@ A red marker \textcolor{red!75!black}{\textsf{\scriptsize[P$n$]}} in the text po
 \item \textbf{Title final}, set by the reviewer on the authors' instruction: ``Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it''. The old subtitle and the title's P15 marker are removed; the software keeps its own title in \texttt{CITATION.cff}.
 \item \textbf{New repository}: the code moved to a fresh private repository, \url{https://github.com/ShuriShoto/doppel-lens-finder}, holding only the rewritten history; the old repository is kept, private. The data-availability statement, \texttt{CITATION.cff}, \texttt{.zenodo.json} and the README point to it. The Zenodo DOI is still a placeholder.
 \item \textbf{AI models}: Section~\ref{sec:ai} and the declaration now name ``Claude Opus models, mainly Claude Opus~5.5''.
+\item \textbf{SLED checked}: searched on 27 November 2026 by the reviewer in the authors' signed-in session (cone radius in degrees, verified on a known entry). No lens, candidate or contaminant lies within 5$^{\prime}$ of any of the three candidates; Section~\ref{sec:search}, the discussion and conclusion~7 say so, and P14 is closed. Only the three candidates were searched. The suggested citation (Vernardos et al., 2024, MNRAS) has no Crossref record, so SLED is cited by its URL.
 \end{enumerate}
 
 \subsection*{Open items}
 \begin{enumerate}[label=P\arabic*.,leftmargin=2.4em,itemsep=2pt,start=14]
-\item[P14.] \hypertarget{P14}{}SLED requires a login and has not been checked for the three candidates or the other search galaxies. Sign in and check, or record the check as not done.
 \item[P15.] \hypertarget{P15}{}Authors' decisions still open: the Zenodo DOI for the data-availability statement, and making the repository (\url{https://github.com/ShuriShoto/doppel-lens-finder}, private for now) public.
 \end{enumerate}

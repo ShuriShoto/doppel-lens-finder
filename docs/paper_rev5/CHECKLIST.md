@@ -86,7 +86,7 @@ HST source library, quasar specialist, survey-scale conformal FDR (D-02).
 | C-47 | Name clash check (ADS, ASCL) | done: no clash (D-25) |
 | C-48 | Headline table with 95% intervals for both models, incl. model S on BELLS | done (D-29), `docs/paper_rev5/scripts/headline_ci95.py` |
 | C-49 | Grading recomputed with Vihaan's complete file (R33 X, R34 A) | done (D-23 amendment): candidates unchanged |
-| C-50 | Cross-match with the Master Lens Database (via lenscat) and SLED | MLD done (D-30; R45 = known CS82 candidate); **SLED blocked: needs a login** |
+| C-50 | Cross-match with the Master Lens Database (via lenscat) and SLED | MLD done (D-30; R45 = known CS82 candidate); **SLED done for the three candidates (D-37): nothing within 5′** |
 | C-51 | Matched AUCs judged against the deflector-only baseline (post hoc) | done (D-30); text changed |
 | C-52 | Arc-light test of the deflector-only baseline (post hoc) | done (D-31): lens scores below its parent in 94% of pairs |
 | C-53 | Hotspot diagnosis from catalogue values (review A3) | done (D-31): imaging explains part; rest unexplained |

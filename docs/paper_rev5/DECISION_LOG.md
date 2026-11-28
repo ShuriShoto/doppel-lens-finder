@@ -743,3 +743,67 @@ model run.
   needed.
 * **Rebuilt:** draft 30 pages, clean preview 28 pages, with no errors.
 * **Checks:** number_check 123/123; check_citations 0 missing; test_frozen 3/3.
+
+### D-38 (28 Nov): round 8 final read, F1–F13
+All 13 items applied (`REVIEW_NOTES_ROUND8_FINAL_READ.md`); none changes a result. Commit
+`4a4987d` on `paper-rev5`, pushed to the private origin.
+
+**F6, 1,645 against 1,659.** `calibration_population.json` gives `train_all` n_total 1,659 and
+n_measured 1,645. `excess_light` returns nothing when fewer than 4 pixels in the 1–4″ ring
+exceed 3σ after the azimuthal median is subtracted, or when the excess flux is not positive in
+every band.
+* Re-running the rule on all 1,659 shows that **all 14 fail the first condition**: 0–3 pixels
+  above 3σ, no detectable non-axisymmetric excess. They are 7 Huang+20, 5 Huang+21 and
+  2 Jacobs+19. All the stamps are finite.
+* §3.4 now reads "the 1,645 of the 1,659 real training lenses (§3.5) that have a detectable
+  excess (at least four pixels above 3σ)".
+* `number_check.py`'s count check follows the new wording, still taking both numbers from the
+  JSON.
+* The same rule leaves 404 of the 407 Huang test candidates measured. §3.4 still says "the 407";
+  this is unchanged and offered to the authors.
+
+**F8, quasar contrasts.** The stored paired intervals (`controlled_vs_deflector.json`, 2,000
+resamples, seed 7) reproduce exactly from the cached logits:
+
+| Model | Lead over the deflector-only baseline | Paired 95% interval | Resolved? |
+|---|---|---|---|
+| Arm B | +0.363 | 0.070 to 0.622 | yes |
+| Arm BnoW | +0.350 | 0.030 to 0.633 | yes |
+| Arm A | +0.309 | −0.060 to +0.628 | no |
+| Doppel v2.3 | +0.266 | −0.029 to +0.555 | no |
+
+* The Doppel v2.3 row comes from `deflector_only_matched.json`, which uses the same paired
+  bootstrap with seed 5.
+* Over ten other bootstrap seeds, the lower bound stays above zero for B (+0.077 to +0.109) and
+  BnoW (+0.036 to +0.072), and below zero for A (−0.046 to −0.015).
+* So "resolved" is correct for B and BnoW but narrow, and all of these quasar differences agree
+  within their intervals.
+* §7 now gives both intervals, calls the result "resolved only narrowly", and notes that
+  Doppel's +0.27 and arm A's +0.31 are not resolved.
+
+**Other verifications:**
+* **F7:** ranks 1–45 contain 5 galaxies excluded before review: known lenses at ranks 5, 15
+  and 42, and artefacts at ranks 30 and 33. The clause says "five of the top 45".
+* **F10:** the bank builder writes rows in completion order (`Pool.imap_unordered`;
+  `check_cal_bank.py`, PROTOCOL_controlled.md). This is now explained in the text.
+* **F11:** the SIM rule chose epoch 40 in 8 of the 9 forty-epoch runs of A, AW and A_cal. A_cal
+  seed 42 chose epoch 37. A20 runs only 20 epochs.
+
+**Wording:**
+* **F9:** "not resolvably higher" in conclusion 4 and §9.1. I made the same change to the §7
+  paragraph heading ("do not resolvably beat the deflector"), which had the same issue.
+* **F1–F5, F12** applied as written.
+
+**F13:** Manan recalls only an RTX 4060; the summary of the original ablation run records says
+RTX 4050. This cannot be reconciled, and the GPU affects no result.
+* Appendix A.2 now reads "on a laptop GPU with PyTorch 2.11".
+* §9.3 keeps the RTX 4060 on which the timing was measured this month.
+* No other file in the build names the 4050. The leftover Day-3 files in `source/` (`back.tex`,
+  `s3.tex`, `s4.tex`, `s5b.tex`; not compiled; also archived in `source_day3/`) still do. They
+  are left as historical text.
+
+**Build and checks:**
+* Revision record V28–V32 added. README points to `paper_rev5_draft_round8.pdf`.
+* `paper_rev5_draft_round8.pdf` (30 pages) and `paper_rev5_clean_preview.pdf` (28 pages), with
+  no errors, no undefined references and no overfull boxes.
+* number_check 123/123; check_citations 0 missing; test_frozen 3/3.

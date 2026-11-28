@@ -1,5 +1,62 @@
 # Reply to REVIEW_NOTES_FOR_AGENT.md, REVIEW_NOTES_ROUND2.md and later rounds
 
+## Round 8 (final read, F1–F13; 28 Nov 2026)
+
+Logged as D-38. **All 13 items are applied.** Committed as `4a4987d` on `paper-rev5` and pushed
+to the private origin (still PRIVATE, no releases).
+* PDFs: `paper_rev5_draft_round8.pdf` (30 pages) and `paper_rev5_clean_preview.pdf` (28 pages),
+  with no errors, no undefined references and no overfull boxes.
+* Checks: `number_check.py` 123/123, `check_citations.py` 0 missing, `test_frozen.py` 3/3.
+
+### F6: 1,645 against 1,659
+The difference is the measurement's detection rule.
+* The excess-light measurement returns nothing for a stamp with fewer than four pixels above 3σ
+  in the 1–4″ ring.
+* I re-ran it on all 1,659 training lenses. Exactly 14 fail, all for that reason (0–3 pixels;
+  7 Huang+20, 5 Huang+21, 2 Jacobs+19). None fails on colour, and none has bad pixels.
+* §3.4 now says "the 1,645 of the 1,659 real training lenses (Section 3.5) that have a
+  detectable excess (at least four pixels above 3σ)".
+* `number_check.py`'s check was updated to the new wording, with both numbers still read from
+  the stored output.
+* **Same issue, not changed:** the same rule measures 404 of the 407 Huang test candidates,
+  while §3.4 says "the 407 Huang et al. (2021) candidates have median…". Say if you want "404 of
+  the 407" there too.
+
+### F8: the quasar interval
+On the 12 quasars, against the deflector-only baseline (paired 95 per cent intervals):
+
+| Model | Lead | Paired 95% interval | Resolved? |
+|---|---|---|---|
+| Arm B | +0.36 | 0.07 to 0.62 | yes |
+| Arm BnoW | +0.35 | 0.03 to 0.63 | yes |
+| Arm A | +0.31 | −0.06 to +0.63 | no |
+| Doppel v2.3 | +0.27 | −0.03 to +0.56 | no |
+
+* The stored values reproduce exactly from the cached scores. Over ten other bootstrap seeds,
+  the lower bounds stay above zero for B and BnoW (lowest +0.036) and below zero for A.
+* So "resolved" is correct for the two arms with real positives, but only narrowly. The four
+  quasar differences all agree within their intervals, so v2.3's unresolved +0.27 does not
+  contradict the arms' +0.35–0.36.
+* §7 now gives both intervals, says "resolved only narrowly", and notes that Doppel's +0.27 and
+  arm A's +0.31 on the same quasars are not resolved.
+
+### The other items
+* **F1–F5 and F12:** applied as written.
+* **F7:** the ranks are checked. Ranks 1–45 hold five galaxies excluded before review: known
+  lenses at ranks 5, 15 and 42, and artefacts at 30 and 33. The clause says "(five of the top
+  45)".
+* **F9:** "not resolvably higher" in conclusion 4 and §9.1. I made the same change to the §7
+  paragraph heading, which said "do no better than the deflector".
+* **F10:** the clause now says the bank builder writes stamps as its parallel workers finish, so
+  the same seed visits them in a different order.
+* **F11:** "eight of the nine 40-epoch simulation-only runs (arms A, AW and A_cal, three seeds
+  each)". Checked: A_cal seed 42 is the exception, at epoch 37.
+* **F13:** A.2 now says "on a laptop GPU with PyTorch 2.11", and §9.3 keeps the RTX 4060.
+  * No other compiled file names the 4050.
+  * The leftover Day-3 files in `source/` (`back.tex`, `s3.tex`, `s4.tex`, `s5b.tex`) still do.
+    They are not part of the build and are left as historical text.
+* **Revision record:** V28–V32. The README points to the round-8 PDF.
+
 ## Round 7 (new repository, final title, URL, AI wording; 27 Nov 2026, 21:00 IST)
 
 Logged as D-35. All five items are done.

@@ -958,3 +958,35 @@ of §1, the RQ3 opening, the headline caption, §10.2 and the last sentence of t
   cited in Appendix A.3, but the checker cannot parse `J\o rgensen`; it reported the same at
   HEAD.
 * `test_frozen.py` passes 3/3, before and after the edits.
+
+### D-42 (28 Nov): abstract wording (authors)
+The authors revised the abstract (`v5_abstract.tex`). No number and no analysis changed.
+* **Their five edits:**
+  * Doppel's training data is now "realistic simulations, real galaxies and real lens
+    candidates".
+  * The resolution limit is back in the abstract. It now reads "…at a validation-fixed threshold,
+    though lenses with Einstein radii below about 1.3 arcsec are largely missed."
+  * "add about 0.24 in AUC only" became "add about 0.24 only".
+  * "In a blind search" became "In a search".
+  * "three checks for any lens finder:" became "three checks:".
+* **Two further changes,** made because the five edits came to 252 words, over the 250 limit:
+  * "a classifier that sees only the deflector scores 0.90" became "a deflector-only classifier
+    scores 0.90". The abstract already uses that name twice afterwards.
+  * The limit clause first read "lenses smaller than the seeing disc (about 1.3 arcsec)". The
+    authors chose the Einstein-radius wording above, because the paper gives 1.2″ as the seeing
+    and uses 1.3″ as the Einstein-radius limit (§9, §10).
+* **Checked:** the abstract is 247 words, counted the same way as before (limit 250), so the
+  "247 words" in `READINESS.md`, `submission/README_submission.md` and revision-record item V35
+  still holds. "Largely missed" matches §9: at the high threshold Doppel recovers 5.9 per cent
+  of SLACS (median θE 1.17″) and 21 per cent of BELLS.
+* **Not changed:** the first paragraph of the conclusions still says "a blind search of 11,540
+  unseen galaxies". The introduction calls it a search with blind grading.
+* **Build and checks:**
+  * `paper_rev5_draft_round9.pdf` (30 pages), `paper_rev5_clean_preview.pdf` (28) and
+    `submission/Doppel_manuscript.pdf` (30) were rebuilt with three passes each. No errors and
+    no undefined references. The same 1.9 pt overfull box remains in the `elsarticle` page-1
+    footer.
+  * `number_check.py` passes 123/123.
+  * `check_citations.py` finds 0 missing. Its one "unused" entry is the Jørgensen false
+    positive (D-41).
+  * `test_frozen.py` passes 3/3.

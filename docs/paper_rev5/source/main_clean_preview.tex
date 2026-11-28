@@ -38,7 +38,7 @@ November 2026 \quad$\cdot$\quad Preview without the revision record
 \end{center}
 
 \begin{abstract}
-\noindent Strong gravitational lenses are rare, so an automated search must rank candidates at a controlled false-positive rate. We test what a convolutional neural network trained on simulated lenses in DESI Legacy Surveys images of SDSS-selected galaxies learns, and how its real-lens performance should be measured. A first, simulation-only model reaches an area under the ROC curve (AUC) of 0.95 on simulated lenses and 0.74 on 407 imaging-selected candidates against its own negatives, but 0.50 against real galaxies matched in deflector properties. A second model, Doppel, trained on realistic arcs, ordinary galaxies, look-alikes and lower-graded real candidates, reaches a matched AUC of 0.922, 0.26 above a classifier that sees only the deflector. At a validation-fixed threshold it recovers 66.6 per cent of those candidates and 5 of 24 independent BELLS lenses, on which its lead over the deflector-only classifier is not resolved. A pre-specified retraining experiment shows that realistic simulations alone beat that baseline only on spectroscopically selected SLACS lenses, that real training lenses add about 0.24 only on the sample sharing their selection, and that no simulation-only stopping rule helps. Lenses with Einstein radii below one seeing disc (about 1.3 arcsec) are largely missed. On 11,540 unseen galaxies the threshold flags 0.48 per cent, near the 0.60 per cent predicted, but 3.1 per cent in one region of sharper, deeper imaging. Blind grading by both authors yields three unconfirmed candidates. Real-lens AUCs need ordinary-galaxy negatives and a deflector-only baseline.
+\noindent \input{v5_abstract}
 \end{abstract}
 
 \noindent\textbf{Keywords:} strong gravitational lensing; convolutional neural networks; simulation-based training; model evaluation; selection effects; DESI Legacy Imaging Surveys
@@ -50,7 +50,8 @@ November 2026 \quad$\cdot$\quad Preview without the revision record
 \input{v5_s5_protocol}
 \input{v5_s6_rqa}
 \input{v5_s7_rqb}
-\input{v5_s8_rqc}
+\input{v5_s8_sky}
+\input{v5_s9_limits}
 \input{v5_s9_discussion}
 \input{v5_s10_conclusions}
 \input{v5_declarations}

@@ -1,0 +1,37 @@
+[Date]
+
+To the Editors, Astronomy and Computing
+
+Dear Editors,
+
+We submit the manuscript "Doppel: how CNN strong-lens finders are fooled by look-alikes and lens
+galaxies, and how to test for it" for consideration as a Full Length Article.
+
+Convolutional neural networks are now the standard way to find strong gravitational lenses, and
+they are usually validated by a score against known lenses. We show that such a score can be
+earned without finding lenses. A network we trained on simulations ranked 407 real lens
+candidates with an AUC of 0.74 against its own negatives and 0.50 against matched real galaxies,
+and a classifier given only the lens galaxy's brightness and colour, with no arc, scored 0.90 on
+the first test. We then built a second network, Doppel, and tested it in three ways that we
+propose as general checks: a deflector-only baseline on the same negatives, an independent
+sample of 24 BELLS lenses with a controlled retraining experiment, and realised flag rates in a
+blind search of 11,540 unseen galaxies. Each check changed a conclusion we would otherwise have
+drawn. The paper reports where Doppel passes and where it does not.
+
+We believe the work fits Astronomy and Computing because it is about how machine-learning tools
+for astronomy should be evaluated, and it builds on two papers in this journal: the sensitivity
+probes of Jacobs et al. (2022) and the LUMA lens finder of Donatiello et al. The code, trained
+models, evaluation outputs and the scripts that reproduce every number are public at
+https://github.com/ShuriShoto/doppel-lens-finder and archived at [Zenodo DOI].
+
+The manuscript is original, has not been published and is not under consideration elsewhere.
+Both authors have approved it. We have no competing interests and received no funding. Our use
+of an AI coding assistant is described in Section 5.1 and in the declaration before the
+references. [Optional: We are secondary-school students and carried out this work
+independently.]
+
+Yours faithfully,
+
+Manan Mathur Chakravarthy (corresponding author, manan.m.chakravarthy@gmail.com)
+Vihaan Kshirsagar
+Heritage International Xperiential School, Gurugram, Haryana, India

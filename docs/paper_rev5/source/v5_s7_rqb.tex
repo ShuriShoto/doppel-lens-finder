@@ -1,4 +1,4 @@
-\section{RQ-B: what transfers from simulations to real lenses}\label{sec:rqb}
+\section{RQ2: what transfers from simulations to real lenses}\label{sec:rqb}
 
 Doppel is trained partly on real lenses, so its results do not show what realistic simulations achieve on their own. An earlier version of this paper compared a simulation-only variant of the pipeline (two seeds, stopped after 35 epochs, matched AUC 0.675 on the Huang candidates) with release v2.1 (three seeds, 40 epochs, 0.898). That comparison changed the real training lenses together with the number of seeds and ensemble members, the training length, the checkpoint rule, the deflector re-weighting and the calibration, and its simulator had been tuned to the colours of the Huang evaluation sample (Section~\ref{sec:proto}). It could not show what the real lenses contribute, and overlapping intervals were not evidence that two models perform alike. We therefore ran a controlled experiment, under a protocol written down before the first run and amended only before any test result was seen (\texttt{docs/paper\_rev5/PROTOCOL\_controlled.md}).
 

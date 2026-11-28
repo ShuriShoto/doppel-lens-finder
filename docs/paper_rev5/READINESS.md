@@ -1,37 +1,30 @@
-# Readiness assessment (Day 5, 26 Nov 2026)
+# Readiness assessment (28 Nov 2026, after review round 9)
 
-**Verdict: scientifically ready for author approval. Not yet ready to submit.** What remains
-consists of decisions only the authors can make, plus a handful of optional improvements. No
-analysis in the paper is unexecuted or unverified.
+**Verdict: ready to submit once the authors have done the four things below.** No analysis in the
+paper is unexecuted or unverified. Of the author decisions in the 26 Nov assessment, only the
+Zenodo DOI and making the repository public remain.
 
 ## Ready
 | Area | Status | Evidence |
 |---|---|---|
-| Claims match evidence | yes | `CLAIM_REGISTER.md`; every SB/MJ blocker closed or disclosed (`BLOCKERS.md`) |
+| Claims match evidence | yes | `CLAIM_REGISTER.md`, `BLOCKERS.md`; final reads in rounds 8 and 9 (D-38, D-41) |
 | Numbers match the repository | 123/123 automated checks | `scripts/number_check.py` → `reports/paper_rev5/number_check.json` |
-| Citations ↔ references | no cited work missing; no uncited entries | `scripts/check_citations.py`; new entries checked on Crossref or the publisher |
-| Pre-registration honoured | yes; amendments dated; post hoc analyses labelled | `PROTOCOL_controlled.md`, `PROTOCOL_search.md`, `PROTOCOL_independent.md`, D-30, D-31 |
-| Frozen models unchanged | yes | `tests/test_frozen.py` 3/3; v2.3 test-split regression 3.3e-7 (GPU, TF32 off) |
-| Journal format | abstract 239 words (limit 250); 6 keywords; highlights 5 × ≤ 84 characters; declaration sections present | `highlights.txt`, `main.tex` |
-| Length | 27 pages including appendices and revision record (about 18 of main text) | `paper_rev5_draft_day5.pdf` |
-| Referee-style pass | done; three sentences added | `REFEREE_REPORT.md` |
+| Citations ↔ references | 0 missing; 91 references; new entries checked on arXiv, Crossref or INSPIRE | `scripts/check_citations.py` (its one "unused" entry, Jørgensen et al. 1995, is cited in Appendix A.3; the checker cannot parse the name) |
+| Pre-specification honoured | yes; amendments dated; post hoc analyses labelled; the renumbered research questions are disclosed in §1 | `PROTOCOL_*.md`, D-30, D-31, D-41 |
+| Frozen models unchanged | yes | `tests/test_frozen.py` 3/3 |
+| Journal format | `elsarticle` build with line numbers; abstract 247 words (limit 250); 6 keywords; 5 highlights of ≤ 84 characters; declaration sections present | `source/doppel_els.tex` → `submission/Doppel_manuscript.pdf`; `submission/README_submission.md` |
+| Length | 30 pages in the `elsarticle` preprint layout, including appendices | `submission/Doppel_manuscript.pdf` |
+| Repository | fresh private repository with a clean history; its URL is in the paper, README, `CITATION.cff` and `.zenodo.json` | D-40 |
+| Author decisions made | title; byline and corresponding author; CRediT, funding, competing interests; survey acknowledgements; AI declaration; MIT licence; Vihaan's blind grading of R33/R34 confirmed; SLED checked | D-33 to D-37 |
 
-## Blocking submission (authors; marked P15 in the draft)
-1. Title (provisional now) and corresponding author.
-2. CRediT roles; funding statement; competing-interests declaration.
-3. Code and data: make the repository public at submission with a persistent identifier (e.g.
-   Zenodo) and a licence, or write the Option C statement of why not. The data-availability
-   paragraph is a marked draft until then.
-4. The Legacy Surveys and SDSS-IV acknowledgement texts, pasted from the official pages.
-5. Read Elsevier's current generative-AI policy and approve or edit the declaration draft.
-6. Confirm that Vihaan graded R33 and R34 without seeing any results.
-
-## Should be done before submission (authors, or the agent on request)
-* **SLED check** (P14): needs a login. Otherwise record it as not done; the text already says so.
-* **Proofreading by both authors.** The draft has been rebuilt many times in three days.
-* **`elsarticle` conversion**: encouraged, not required. About an hour, after approval.
-* **Relabel three v2-era figures** ("v2"/"v1" → "Doppel"/"model S"): needs a figure-script
-  change; after approval.
+## Blocking submission (authors; P15 in the record build)
+1. Make `ShuriShoto/doppel-lens-finder` public. Keep `doppel-lens-finder-stale` and
+   `old-private` private (D-40).
+2. Add the Zenodo DOI to Data availability, `submission/cover_letter.txt`, `CITATION.cff`,
+   `.zenodo.json` and the README, then rebuild `submission/Doppel_manuscript.pdf`.
+3. In the cover letter, fill in the date, and keep or delete the optional sentence.
+4. Both authors proofread `submission/Doppel_manuscript.pdf`. Check the journal's Guide for
+   Authors on the day of submission.
 
 ## Optional, not needed for this paper (listed in `REFEREE_REPORT.md`)
 * A stronger population baseline. One option is scoring Doppel on azimuthally symmetrised stamps,

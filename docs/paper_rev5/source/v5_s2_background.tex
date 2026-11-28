@@ -33,14 +33,6 @@ For the massive early-type galaxies that dominate known samples it is about an a
 
 Once the deflector is flattened there is no ring to measure, and $\tE$ becomes a matter of convention. For an SIE the shear equals the convergence at every point, so the tangential critical curve is the contour $\kappa=1/2$; with the normalisation of equation~(\ref{eq:sie}) it is an ellipse with semi-minor axis $\tE$ and semi-major axis $\tE/q$. The curve is exactly an ellipse only without external shear; the shear our simulator adds ($|\gamma|\lesssim0.1$) distorts it slightly, and the label is defined by the SIE alone. The area-equivalent radius, the radius of the circle with the same area as the critical curve, is $\theta_{\rm E}^{\rm eff}=\tE/\sqrt q$. Model~\mS\ is trained on the semi-minor axis, Doppel on the area-equivalent radius; a network reproduces the convention of its training labels, so its output must be converted before it is compared with radii quoted in another convention.
 
-\subsection{From an angle to a mass}\label{sec:mass}
-
-Rearranging equation~(\ref{eq:thetaE}) gives the projected mass inside the Einstein radius,
-\begin{equation}\label{eq:ME}
-M_{\rm E}=\frac{c^2}{4G}\,\frac{D_{\rm l}D_{\rm s}}{D_{\rm ls}}\,\tE^2,
-\end{equation}
-which we evaluate in a flat $\Lambda$CDM cosmology with $H_0=70$~km\,s$^{-1}$\,Mpc$^{-1}$ and $\Omega_m=0.3$, the convention of the SLACS analyses (Bolton et al., 2008; Auger et al., 2009). It is correct for the area-equivalent radius; given the semi-minor axis of a flattened lens it underestimates the mass by a factor $q$. To first order a fractional error $\varepsilon$ in $\tE$ becomes $2\varepsilon$ in mass (Appendix~\ref{app:s} examines the higher-order terms for model~\mS).
-
 \subsection{What the atmosphere does to an arcsecond}\label{sec:seeing}
 
 The Legacy Surveys deliver a point spread function of about 1.2\as\ FWHM, sampled at 0.262\as\ per pixel. A ring with $\tE=1.2$\as\ has a radius equal to one seeing FWHM, so the whole system is about two resolution elements across. Convolution leaves not a ring but a faintly brightened annulus pressed against the galaxy's own light. Below roughly $\tE\approx1.3$\as\ the lensed images lie within about one FWHM of the deflector centroid and are hard to separate from its light. This is a practical limit for searches of imaging at this resolution and depth, not an absolute one: subtracting a model of the deflector, modelling the PSF explicitly, deeper or sharper imaging and spectroscopic selection all recover such systems, and SLACS itself was found in spectra. How much of the limit a given method recovers is an empirical question (Section~\ref{sec:rqc}).

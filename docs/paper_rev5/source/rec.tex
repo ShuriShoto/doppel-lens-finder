@@ -60,6 +60,16 @@ A red marker \textcolor{red!75!black}{\textsf{\scriptsize[P$n$]}} in the text po
 \item Appendix~\ref{app:s}: the GPU of the original ablation runs is no longer named (the authors recall only an RTX~4060, the run-record summary says RTX~4050); Section~\ref{sec:disc} keeps the RTX~4060 on which the timing was measured.
 \end{enumerate}
 
+\para{Review round 9 (28 Nov): final draft in the journal's format.} No analysis and no number changed.
+\begin{enumerate}[label=V\arabic*.,leftmargin=2.4em,itemsep=2pt,start=33]
+\item \textbf{Research questions renumbered} to match the paper's three findings: RQ1, the score (Section~\ref{sec:rqa}; the old RQ-A without the search); RQ2, the training data (Section~\ref{sec:rqb}; the old RQ-B); RQ3, the sky (Section~\ref{sec:search}, the search, now its own section). The old RQ-C is now the section ``Limits set by resolution and by the method'' (Section~\ref{sec:rqc}), its text unchanged. The introduction states the questions anew and says they were sharpened as the work proceeded. Conclusions 5--7 are reordered (the sky, the candidates, the limits). Earlier entries of this record use the old labels and numbering; the protocol files never used the labels.
+\item \textbf{Headline figure} (Fig.~\ref{fig:headline}): the matched AUCs of model~\mS, the deflector-only model and Doppel on all four samples, drawn from stored outputs only. Fig.~\ref{fig:v2neg} uses a copy without its footer, which still said ``bluer than any real galaxy''; the trajectory figure's ``rev 4'' labels read ``earlier''.
+\item \textbf{Three checks for a lens finder} (Section~\ref{sec:checks}), built from the recommendations of the discussion; the introduction and conclusions point to it. New abstract (247 words), ending on the three checks.
+\item \textbf{Moved}: the angle-to-mass conversion to Appendix~\ref{app:regres} and the model-\mS\ ROC figure (Fig.~\ref{fig:roc}) to Appendix~\ref{app:s}.
+\item \textbf{Two references added and checked}: Pearce-Casey et al. (2025), cited in its published version (A\&A 696, A214; twenty networks, highest purity 11 per cent on real \textit{Euclid} imaging, checked against the paper); and Fogliardi et al. (2026, arXiv:2611.17420), checked against the full text: its introduction argues that hard negatives may matter as much as the architecture, and it reports ROC AUC but ranks by precision at high recall, which the sentence in Section~\ref{sec:disc} now says.
+\item \textbf{Submission build}: \texttt{doppel\_els.tex} in Elsevier's \texttt{elsarticle} class (version 3.3), with frontmatter, highlights, keywords and line numbers, inputs the same section files; its PDF and the cover letter, highlights and declaration of interest are in \texttt{docs/paper\_rev5/submission/}. This document remains the record build.
+\end{enumerate}
+
 \subsection*{Open items}
 \begin{enumerate}[label=P\arabic*.,leftmargin=2.4em,itemsep=2pt,start=14]
 \item[P15.] \hypertarget{P15}{}Authors' decisions still open: the Zenodo DOI for the data-availability statement, and making the repository (\url{https://github.com/ShuriShoto/doppel-lens-finder}, private for now) public.

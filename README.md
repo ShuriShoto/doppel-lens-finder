@@ -134,7 +134,7 @@ frozen file are in `docs/paper_rev5/FROZEN_MANIFEST.csv`, and `python -m pytest 
 checks them and re-scores part of the test split against the stored scores.
 
 The current paper source (revision 5, draft for author approval) is in
-`docs/paper_rev5/source/` (PDF `docs/paper_rev5/paper_rev5_draft_round8.pdf`). The
+`docs/paper_rev5/source/` (record PDF `docs/paper_rev5/paper_rev5_draft_round9.pdf`; the journal-format manuscript is `docs/paper_rev5/submission/Doppel_manuscript.pdf`, built from `doppel_els.tex`). The
 pre-specified protocols (`PROTOCOL_*.md`) and the decision log are in `docs/paper_rev5/`.
 Scripts in `docs/paper_rev5/scripts/` (run from the repository root) reproduce the revision-5
 results from stored outputs:
@@ -142,7 +142,7 @@ results from stored outputs:
 | Script | Reproduces |
 |---|---|
 | `eval_controlled.py`, `controlled_vs_deflector.py`, `fig_trajectories.py` | the controlled experiment (Section 7 of the paper); needs the per-epoch snapshots, which are not committed (re-train with `run_controlled.sh`) |
-| `headline_ci95.py`, `deflector_only_matched.py`, `matching_diagnostics.py`, `deflector_arc_leakage.py` | the real-lens table with 95% intervals, the deflector-only baselines and the matching checks |
+| `headline_ci95.py`, `deflector_only_matched.py`, `matching_diagnostics.py`, `deflector_arc_leakage.py`, `fig_headline_baseline.py` | the real-lens table with 95% intervals, the deflector-only baselines, the headline figure and the matching checks |
 | `score_independent.py`, `build_independent_set.py` | the independent BELLS sample |
 | `hotspot_diagnosis.py`, `crossmatch_lenscat.py`, `grading_round2.py` | the search flag rates, the hotspot, known-lens recovery and the grading |
 | `number_check.py`, `check_citations.py` | every quoted number against the stored outputs (123 checks), and citations against references |

@@ -1,7 +1,7 @@
 # Completion checklist: paper rev 5
 
 Status: **done**, **running**, **planned**, **blocked** (with owner), **inconclusive**, **unnecessary**.
-Nothing is marked done unless it was executed. Updated 25 Nov 2026, 14:50 IST. Deadline: **author approval on Sun 29 Nov 2026** (D-17).
+Nothing is marked done unless it was executed. Updated 28 Nov 2026 (round 9). Deadline: **author approval on Sun 29 Nov 2026** (D-17).
 
 ## Priority 1: integrity
 
@@ -58,10 +58,10 @@ Nothing is marked done unless it was executed. Updated 25 Nov 2026, 14:50 IST. D
 | C-29 | Restructured rev-5 manuscript (new source folder; rev 4 untouched) | done: Day-4 build `paper_rev5_draft_day4.pdf` (D-31) |
 | C-30 | Literature additions and verification (from the reviewer's register) | done: 11 references added, each checked on arXiv/Crossref (D-29) |
 | C-31 | Figures regenerated from recorded data, with scripts | done: new figures from recorded data (trajectories, candidates); five rev-4 figures dropped (D-31) |
-| C-32 | Survey acknowledgements | **blocked: authors paste official text** |
-| C-33 | Licence | **blocked: authors** |
-| C-34 | AI-use statement | drafted in the paper; **authors approve** (D-31) |
-| C-35 | Title | provisional title in the draft; **authors decide** |
+| C-32 | Survey acknowledgements | done: official texts and image credit (revision record V18) |
+| C-33 | Licence | done: MIT, both authors (D-33) |
+| C-34 | AI-use statement | done: the reviewer's wording kept on the authors' instruction (D-34); models named (D-35) |
+| C-35 | Title | done: final title (D-35) |
 | C-36 | Referee-style report and readiness assessment | done: `REFEREE_REPORT.md`, `READINESS.md` (D-32) |
 | C-37 | Future-development roadmap (separate document) | **after submission** (D-26) |
 
@@ -96,6 +96,16 @@ HST source library, quasar specialist, survey-scale conformal FDR (D-02).
 | C-57 | Citation/reference cross-check | done: 0 missing (`check_citations.py`, D-32) |
 | C-58 | Approval build and clean preview | done: `paper_rev5_draft_day5.pdf`, `paper_rev5_clean_preview.pdf` |
 | C-59 | Commit identity: history rewritten to the GitHub no-reply address; local user.email set | done (D-33) |
-| C-60 | First commit of this week's work on `paper-rev5` | done: `161ac6f` (D-33); not pushed |
-| C-61 | Review rounds 4–6: D2, D3, D4, D6, D7, D8, D10 | done (D-33); changes not yet committed |
+| C-60 | First commit of this week's work on `paper-rev5` | done: `161ac6f` (D-33); pushed (D-34), now in the fresh repository (D-40) |
+| C-61 | Review rounds 4–6: D2, D3, D4, D6, D7, D8, D10 | done (D-33); committed and pushed (D-34) |
 | C-62 | Release files (LICENSE, CITATION.cff, .zenodo.json) | prepared; **release and making public: authors** |
+
+## Added 28 Nov (round 9)
+
+| ID | Task | Status |
+|---|---|---|
+| C-63 | Round 9: RQ1–RQ3, search as its own section, headline figure, three checks, abstract, moves | done by the reviewer; checked against the stored results, two corrections (D-41) |
+| C-64 | Verify Pearce-Casey et al. and Fogliardi et al. | done: published version cited (A&A 696, A214); Fogliardi title completed and sentence corrected (D-41) |
+| C-65 | Elsevier submission build (`doppel_els.tex`) and `submission/` package | done (D-41); cover letter date and optional sentence: **authors** |
+| C-66 | Zenodo DOI; making the repository public | **authors** (P15); then rebuild `submission/Doppel_manuscript.pdf` |
+| C-67 | Proofreading of the submission PDF | **authors** |

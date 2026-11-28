@@ -878,3 +878,83 @@ fresh repository under the same name, so the URL cited everywhere stays the same
 * **Not changed (authors' decision):** the revision-4 paper, the Day-3 draft files and
   `docs/HANDOFF.md` still link to the old GLASS repository. They are historical text and stay as
   they are.
+
+### D-41 (28 Nov): round 9, final draft in the journal's format
+The reviewer restructured the paper and built the Elsevier manuscript
+(`REVIEW_NOTES_ROUND9_FINAL_DRAFT.md`). I checked the changes and committed them with the
+corrections below. No analysis and no number changed.
+
+**The reviewer's changes, kept:**
+* The research questions are now RQ1 (the score), RQ2 (the training data) and RQ3 (the sky).
+* The search is its own section (`v5_s8_sky.tex`). The old RQ-C is a plain "Limits" section
+  (`v5_s9_limits.tex`) with unchanged text.
+* New material: the headline figure (`fig_headline_baseline.py`, stored outputs only); §10.2,
+  "Three checks for a lens finder"; and a new abstract (247 words).
+* Moves: §2.3 to Appendix A.3, and the model-S ROC figure to A.1.
+* Figure fixes: Fig. 1 without its footer, and the trajectory labels changed to "earlier".
+* The `elsarticle` build `doppel_els.tex` (class 3.3) and the `submission/` package.
+
+**Item 8, the two references:**
+* **Pearce-Casey et al.** The first author is R. Pearce-Casey.
+  * The paper is published as A&A 696, A214 (2025), DOI 10.1051/0004-6361/202453152
+    (INSPIRE and Crossref). It is now cited in that version, as 2025.
+  * The full text confirms 20 networks and a highest purity of 11 per cent on real ERO imaging.
+* **Fogliardi et al.** (arXiv:2611.17420, 12 Nov 2026; no journal version yet). The arXiv title
+  begins "Euclid Data Release 1 (DR1).", which the reference now includes. Against the full text:
+  * "Hard negatives may matter as much as the architecture" holds as "argues". Their introduction
+    says it ("may be as important as the choice of network architecture itself"). Their
+    ablations keep the architecture fixed.
+  * "Measures precision at high recall rather than ROC AUC" was wrong. They report ROC AUC as one
+    of their ablation metrics, but rank models by weighted precision at high recall. They argue
+    that ROC curves are too optimistic when non-lenses vastly outnumber lenses. The sentence now
+    says this.
+
+**Item 2, the new passages against the stored results.** The passages are the abstract, the end
+of §1, the RQ3 opening, the headline caption, §10.2 and the last sentence of the conclusions.
+* **Headline figure:**
+  * The values and intervals come from `headline_ci95.json` and `deflector_only_matched.json`.
+  * Model S and the deflector-only model use the same weights (the same Kish ESS per sample).
+  * Paired differences, Doppel minus the deflector-only model:
+    * Huang: +0.26 (0.22 to 0.30), resolved;
+    * SLACS: +0.22 (0.14 to 0.30), resolved;
+    * quasars: +0.27 (−0.03 to +0.55), not resolved;
+    * BELLS: +0.10 (−0.02 to +0.24), not resolved.
+
+    The caption says exactly this.
+* **Abstract:** "that threshold" is correct. The 66.6 per cent and the 0.48 per cent are both at
+  the high threshold (0.895). The abstract's 0.90 is the deflector-only AUC against the companion
+  negatives (§6).
+* **§10.2:**
+  * "At most 0.02 on SLACS" and "nothing resolved on BELLS" match §7.
+  * "About ten times" is 3.11 against 0.32 per cent.
+  * The deflector-only model uses four descriptors from the stamp's central 7×7 pixels, so
+    "measured from the test stamps themselves" holds.
+* **Two changes:**
+  * The headline figure was cited only from Fig. 1's caption. §6 now cites it where the paired
+    differences are given.
+  * The third sentence of RQ3 called the search "the first measurement of Doppel's false-positive
+    rate on ordinary galaxies", but the same section gives 0.60 per cent on the 998 plain test
+    galaxies. It now says "on ordinary galaxies outside its own data splits".
+
+**Other items:**
+* **Protocol files:** none of the `PROTOCOL_*.md` files uses the RQ-A/B/C labels, so no mapping
+  line was added. The mapping is recorded here and in revision-record item V33.
+* **Item 4:** `source_superseded/v5_s8_rqc.tex` was identical, apart from line endings, to the
+  committed `v5_s8_rqc.tex`. I deleted it; git history keeps it.
+* **Records:**
+  * revision record V33–V38;
+  * CHECKLIST C-63–C-67, with six stale statuses brought up to date;
+  * READINESS rewritten for 28 Nov;
+  * README: points to the round-9 and submission PDFs, and lists `fig_headline_baseline.py`.
+
+**Build and checks:**
+* PDFs, with no errors and no undefined references:
+  * `paper_rev5_draft_round9.pdf` (30 pages);
+  * `paper_rev5_clean_preview.pdf` (28 pages);
+  * `submission/Doppel_manuscript.pdf` (30 pages, three passes). One 1.9 pt overfull box remains
+    in the page-1 footer of `elsarticle`.
+* `number_check.py` passes 123/123.
+* `check_citations.py` finds 0 missing. Its one "unused" entry, Jørgensen et al. (1995), is
+  cited in Appendix A.3, but the checker cannot parse `J\o rgensen`; it reported the same at
+  HEAD.
+* `test_frozen.py` passes 3/3, before and after the edits.

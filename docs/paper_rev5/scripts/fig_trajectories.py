@@ -34,7 +34,7 @@ COL = {"A": "#2a78d6", "AW": "#eb6834", "B": "#1baf7a", "BnoW": "#eda100",
        "A20": "#e87ba4", "A_cal": "#008300", "rev4": "#7a7a75"}
 LABEL = {"A": "A: sim only", "AW": "AW: + re-weighting", "B": "B: + real lenses, re-weighted",
          "BnoW": "BnoW: + real lenses", "A20": "A20: 20-epoch budget",
-         "A_cal": "A_cal: colours from training lenses", "rev4": "rev-4 sim-only (2 seeds)"}
+         "A_cal": "A_cal: colours from training lenses", "rev4": "earlier sim-only runs (2 seeds)"}
 SEEDS = (1234, 7, 42)
 
 
@@ -61,7 +61,7 @@ def draw(ax, arm, key, files, dashed=False):
     if not dashed:
         ax.fill_between(x, lo, hi, color=COL[arm], alpha=0.15, lw=0)
     ax.plot(x, m, color=COL[arm], lw=1.8, ls="--" if dashed else "-", label=f"{LABEL[arm]} (n={n})")
-    ax._end_labels = getattr(ax, "_end_labels", []) + [(x[-1] + 0.4, m[-1], arm if arm != "rev4" else "rev 4")]
+    ax._end_labels = getattr(ax, "_end_labels", []) + [(x[-1] + 0.4, m[-1], arm if arm != "rev4" else "earlier")]
 
 
 def place_labels(ax, min_gap=0.035, window=6):

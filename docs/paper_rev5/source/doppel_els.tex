@@ -1,0 +1,63 @@
+%% Doppel manuscript in Elsevier's elsarticle class, for submission to Astronomy and Computing.
+%% Build: pdflatex doppel_els (twice). Section files are shared with main.tex (the record build).
+\documentclass[preprint,10pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{txfonts}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,array,enumitem,xcolor,caption,microtype}
+\usepackage{xurl}
+\usepackage{lineno}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it},pdfauthor={Manan Mathur Chakravarthy and Vihaan Kshirsagar}}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{nosep,leftmargin=1.6em}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.8}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\newcommand{\as}{$^{\prime\prime}$}
+\newcommand{\tE}{\theta_{\rm E}}
+\newcommand{\mS}{\textsf{S}}
+\newcommand{\mG}{\textsf{G}}
+\newcommand{\Msun}{M_\odot}
+\DeclareRobustCommand{\pend}[1]{}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\journal{Astronomy and Computing}
+\begin{document}
+\begin{frontmatter}
+\title{Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it}
+\author[hixs]{Manan Mathur Chakravarthy\corref{cor1}}
+\ead{manan.m.chakravarthy@gmail.com}
+\author[hixs]{Vihaan Kshirsagar}
+\ead{vihaankshirsagar@gmail.com}
+\cortext[cor1]{Corresponding author.}
+\affiliation[hixs]{organization={Heritage International Xperiential School}, city={Gurugram}, state={Haryana}, country={India}}
+\begin{abstract}
+\input{v5_abstract}
+\end{abstract}
+\begin{highlights}
+\item A simulation-trained lens finder's AUC fell from 0.74 to 0.50 against real galaxies
+\item A deflector-only classifier, not 0.5, is the reference for a matched real-lens AUC
+\item Real training lenses help only on test lenses found the same way (+0.24 AUC)
+\item On independent BELLS lenses the network does not resolvably beat the deflector model
+\item False-positive rate on 11,540 new galaxies matched tests, except in one sky region
+\end{highlights}
+\begin{keyword}
+strong gravitational lensing \sep convolutional neural networks \sep simulation-based training \sep model evaluation \sep selection effects \sep DESI Legacy Imaging Surveys
+\end{keyword}
+\end{frontmatter}
+\linenumbers
+\input{v5_s1_intro}
+\input{v5_s2_background}
+\input{v5_s3_data}
+\input{v5_s4_models}
+\input{v5_s5_protocol}
+\input{v5_s6_rqa}
+\input{v5_s7_rqb}
+\input{v5_s8_sky}
+\input{v5_s9_limits}
+\input{v5_s9_discussion}
+\input{v5_s10_conclusions}
+\input{v5_declarations}
+\input{v5_references}
+\input{v5_appendix}
+\end{document}

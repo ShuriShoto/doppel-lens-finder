@@ -1,0 +1,16 @@
+# Submission package: Astronomy and Computing (Full Length Article)
+
+Check the journal's live Guide for Authors once more on the day of submission.
+
+| What the submission system asks for | File |
+|---|---|
+| Manuscript (PDF for review) | `Doppel_manuscript.pdf` |
+| LaTeX source | `../source/doppel_els.tex`, the `v5_*.tex` files it inputs, `elsarticle.cls`, and the `figs/` it uses |
+| Highlights (separate file, 3–5 bullets, each ≤ 85 characters) | `highlights.txt` |
+| Cover letter | `cover_letter.txt` (fill in the date and the Zenodo DOI; keep or delete the bracketed sentence) |
+| Declaration of interest | `declaration_of_interest.txt` |
+| Abstract (≤ 250 words) | in the manuscript; 247 words |
+| Keywords (1–7) | in the manuscript; 6 |
+| CRediT, funding, data availability, generative-AI declaration | in the manuscript, before the references |
+
+Still to fill in before submitting: the Zenodo DOI (Data availability, cover letter, CITATION.cff, .zenodo.json, README).

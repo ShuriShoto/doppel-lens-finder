@@ -1001,3 +1001,61 @@ The authors revised the abstract (`v5_abstract.tex`). No number and no analysis 
 * The three PDFs were rebuilt: 30, 28 and 30 pages, with no errors and no undefined references.
   `number_check.py` passes 123/123. `check_citations.py` finds 0 missing; its one "unused" entry
   is the known Jørgensen false positive (D-41). `test_frozen.py` passes 3/3.
+
+### D-44 (28 Nov): public repository; release v2.3-paper on Zenodo; the DOI in place
+The authors made `ShuriShoto/doppel-lens-finder` public. They published GitHub release
+`v2.3-paper` at commit `99f8726` on `main`, which Zenodo archived.
+* **Zenodo, checked through the public API and doi.org:**
+  * Version DOI 10.5281/zenodo.24632994 is record 24632994. Concept DOI 10.5281/zenodo.24632993
+    resolves to it. It is the only version; status is published; date 2026-11-28.
+  * The metadata matches `.zenodo.json`:
+    * title;
+    * creators, in order: "Chakravarthy, Manan Mathur", then "Kshirsagar, Vihaan", with the
+      school affiliation;
+    * licence `mit-license`, which is MIT;
+    * version 2.3, keywords and related identifier;
+    * a description that names the paper word for word.
+  * The archived file is `ShuriShoto/doppel-lens-finder-v2.3-paper.zip` (310,127,811 bytes). Only
+    its last 64 kB was read, by an HTTP range request:
+    * its zip comment is `99f872633f98b69aea6ef2bb058e7b1ae9fce4a5`;
+    * its top folder is `ShuriShoto-doppel-lens-finder-99f8726`;
+    * it has 1,528 entries, the number of files and folders at `99f8726` plus the root.
+  * The tag `v2.3-paper` points to `99f8726`.
+* **On the public GitHub page, not signed in:**
+  * "Cite this repository" and "MIT license" are shown.
+  * None of the 11 rewritten pre-D-39 commits in `teacher_rewrite_commit_map.txt` is reachable.
+    The commit page, short hash, tree and `.patch` give 404, and the API returns 422. The
+    current commit gives 200.
+  * `doppel-lens-finder-stale` and `old-private` are still PRIVATE.
+* **The DOI, in five places:**
+  * Data availability now ends "…; the version used here is archived on Zenodo as release
+    v2.3-paper (https://doi.org/10.5281/zenodo.24632994)". The red placeholder and the [P15]
+    marker are gone, and P15 in the record build reads "Resolved".
+  * `submission/cover_letter.txt`: the DOI URL.
+  * `CITATION.cff`: `doi`, `date-released: 2026-11-28`, and `identifiers` with both DOIs. The
+    to-do comment is removed. `version` stays "2.3", as in the Zenodo record.
+  * `.zenodo.json`: the DOI is added to the description. There is deliberately no `doi` key,
+    because Zenodo would try to reuse that DOI for the next release.
+  * README:
+    * the badge, which points to the concept DOI;
+    * "How to cite" names release v2.3-paper and gives both DOIs;
+    * "Reproducing the paper" names the GitHub release `v2.3-paper` (commit `99f8726`). "Release
+      v2.3" still names the model release (`models/glass/ensemble.json`), as in the paper.
+* **"Blind" belongs to the grading:**
+  * the §3 data table now says "search and blind grading";
+  * the cover letter now says "a search of 11,540 unseen galaxies with blind grading".
+* **Records:** CHECKLIST C-66 done; READINESS lists two remaining items for the authors (the
+  cover-letter date and optional sentence, and proofreading); `submission/README_submission.md`
+  updated.
+* **Line endings:** `test_frozen.py` failed once after the build. When `main` was
+  fast-forwarded (D-43 session), the checkout recreated `reports/grading/grades_manan_final.csv`
+  and `grades_vihaan_final.csv` with CRLF endings (`core.autocrlf=true`). The committed blobs
+  match the manifest. The two files were restored from git, and the test passes. A fresh clone
+  on Windows with Git's default settings would hit the same failure on every frozen text file.
+* **Build and checks:**
+  * The three PDFs were rebuilt: 30, 28 and 30 pages, with no errors and no undefined
+    references. The same 1.9 pt footer box remains.
+  * `number_check.py` passes 123/123.
+  * `check_citations.py` finds 0 missing; its one "unused" entry is the Jørgensen false
+    positive.
+  * `test_frozen.py` passes 3/3.

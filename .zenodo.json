@@ -13,7 +13,7 @@
       "affiliation": "Heritage International Xperiential School, Gurugram, Haryana, India"
     }
   ],
-  "description": "Code, trained checkpoints and evaluation outputs for the paper 'Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it'. The paper uses release v2.3 (models/glass/ensemble.json). Scripts in docs/paper_rev4/scripts/ and docs/paper_rev5/scripts/ reproduce its numbers; the pre-specified protocols and the decision log are in docs/paper_rev5/.",
+  "description": "Code, trained checkpoints and evaluation outputs for the paper 'Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it'. The paper uses release v2.3 (models/glass/ensemble.json). Scripts in docs/paper_rev4/scripts/ and docs/paper_rev5/scripts/ reproduce its numbers; the pre-specified protocols and the decision log are in docs/paper_rev5/. The version used in the paper is release v2.3-paper, https://doi.org/10.5281/zenodo.24632994.",
   "keywords": [
     "strong gravitational lensing",
     "convolutional neural networks",

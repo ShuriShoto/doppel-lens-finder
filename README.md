@@ -1,5 +1,7 @@
 # Doppel (formerly GLASS) — strong gravitational lens finder
 
+[![DOI](https://zenodo.org/badge/github/1475435745.svg)](https://doi.org/10.5281/zenodo.24632993)
+
 The project is now called **Doppel**. Code, module and file names (`src/glass`, `models/glass`,
 `python -m src.glass ...`) keep the old name until after the paper is submitted; the rename will
 keep the old names as aliases.
@@ -121,15 +123,18 @@ same stamps with a paired bootstrap.
 
 Manan Mathur Chakravarthy and Vihaan Kshirsagar, *Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it*
 (in preparation for Astronomy and Computing). Code: <https://github.com/ShuriShoto/doppel-lens-finder>.
-Machine-readable metadata: [`CITATION.cff`](CITATION.cff). A DOI will be added when the code is
-archived.
+The version used in the paper is archived on Zenodo as release v2.3-paper:
+<https://doi.org/10.5281/zenodo.24632994> (all versions: <https://doi.org/10.5281/zenodo.24632993>).
+Machine-readable metadata: [`CITATION.cff`](CITATION.cff).
 
 Licence: [MIT](LICENSE), copyright 2026 Manan Mathur Chakravarthy and Vihaan Kshirsagar.
 
 ## Reproducing the paper
 
 **The paper uses release v2.3**, `models/glass/ensemble.json` (members
-`glass_s1234_e90ps3.pt`, `glass_s7_e90ps3.pt`, `glass_s42_e90ps3.pt`). The hashes of every
+`glass_s1234_e90ps3.pt`, `glass_s7_e90ps3.pt`, `glass_s42_e90ps3.pt`). The repository as used
+for the paper is the GitHub release `v2.3-paper` (commit `99f8726`), archived on Zenodo
+(<https://doi.org/10.5281/zenodo.24632994>). The hashes of every
 frozen file are in `docs/paper_rev5/FROZEN_MANIFEST.csv`, and `python -m pytest tests -q`
 checks them and re-scores part of the test split against the stored scores.
 

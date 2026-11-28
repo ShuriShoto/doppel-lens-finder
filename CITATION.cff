@@ -1,11 +1,18 @@
 # Citation metadata for the Doppel lens finder (formerly GLASS).
-# Add the Zenodo DOI and the release date when the repository is made public
-# (the authors do this).
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 type: software
 title: "Doppel: a residual-network lens finder for DESI Legacy Surveys imaging"
 version: "2.3"
+doi: 10.5281/zenodo.24632994
+date-released: 2026-11-28
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24632994
+    description: "Release v2.3-paper, the version used in the paper"
+  - type: doi
+    value: 10.5281/zenodo.24632993
+    description: "All versions"
 license: MIT
 repository-code: "https://github.com/ShuriShoto/doppel-lens-finder"
 url: "https://github.com/ShuriShoto/doppel-lens-finder"

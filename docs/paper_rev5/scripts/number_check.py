@@ -176,7 +176,7 @@ def main():
     c("Huang excess colours", f"$g-r=+{CP['huang2021_test_407']['g_r']['median']:.2f}$ and $r-z=+{CP['huang2021_test_407']['r_z']['median']:.2f}$ at a median significance of {round(CP['huang2021_test_407']['excess_snr']['median'])}")
     ta = CP["train_all"]["g_r"]
     c("training lenses 0.82", f"$g-r=+{ta['median']:.2f}$ (95 per cent interval {ta['median_lo95']:.2f}--{ta['median_hi95']:.2f})")
-    c("training lenses count", f"the {CP['train_all']['n_measured']:,} real training lenses")
+    c("training lenses count", f"the {CP['train_all']['n_measured']:,} of the {CP['train_all']['n_total']:,} real training lenses")
     vs = CP["v2_simulations_as_recorded"]
     c("v2 sims colours", f"(${vs['g_r']['median']:+.2f}$, ${vs['r_z']['median']:+.2f}$ and {round(vs['excess_snr']['median'])})")
     e1 = CB["excess_light_test_sims"]

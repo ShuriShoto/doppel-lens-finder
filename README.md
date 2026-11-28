@@ -134,7 +134,7 @@ frozen file are in `docs/paper_rev5/FROZEN_MANIFEST.csv`, and `python -m pytest 
 checks them and re-scores part of the test split against the stored scores.
 
 The current paper source (revision 5, draft for author approval) is in
-`docs/paper_rev5/source/` (PDF `docs/paper_rev5/paper_rev5_draft_round7.pdf`). The
+`docs/paper_rev5/source/` (PDF `docs/paper_rev5/paper_rev5_draft_round8.pdf`). The
 pre-specified protocols (`PROTOCOL_*.md`) and the decision log are in `docs/paper_rev5/`.
 Scripts in `docs/paper_rev5/scripts/` (run from the repository root) reproduce the revision-5
 results from stored outputs:

@@ -107,5 +107,5 @@ HST source library, quasar specialist, survey-scale conformal FDR (D-02).
 | C-63 | Round 9: RQ1–RQ3, search as its own section, headline figure, three checks, abstract, moves | done by the reviewer; checked against the stored results, two corrections (D-41) |
 | C-64 | Verify Pearce-Casey et al. and Fogliardi et al. | done: published version cited (A&A 696, A214); Fogliardi title completed and sentence corrected (D-41) |
 | C-65 | Elsevier submission build (`doppel_els.tex`) and `submission/` package | done (D-41); cover letter date and optional sentence: **authors** |
-| C-66 | Zenodo DOI; making the repository public | done: public; release v2.3-paper archived, DOI 10.5281/zenodo.24632994 in the five places; manuscript rebuilt (D-44) |
+| C-66 | Zenodo DOI; making the repository public | done: public; release v2.3-paper.1 archived, DOI 10.5281/zenodo.24634626 cited (D-46; v2.3-paper, D-44, lacked the dataset manifest); manuscript rebuilt |
 | C-67 | Proofreading of the submission PDF | **authors** |

@@ -23,7 +23,7 @@ for astronomy should be evaluated, and it builds on two papers in this journal: 
 probes of Jacobs et al. (2022) and the LUMA lens finder of Donatiello et al. The code, trained
 models, evaluation outputs and the scripts that reproduce every number are public at
 https://github.com/ShuriShoto/doppel-lens-finder and archived at
-https://doi.org/10.5281/zenodo.24632994.
+https://doi.org/10.5281/zenodo.24634626.
 
 The manuscript is original, has not been published and is not under consideration elsewhere.
 Both authors have approved it. We have no competing interests and received no funding. Our use

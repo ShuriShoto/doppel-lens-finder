@@ -124,8 +124,8 @@ same stamps with a paired bootstrap.
 
 Manan Mathur Chakravarthy and Vihaan Kshirsagar, *Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it*
 (in preparation for Astronomy and Computing). Code: <https://github.com/ShuriShoto/doppel-lens-finder>.
-The version used in the paper is archived on Zenodo as release v2.3-paper:
-<https://doi.org/10.5281/zenodo.24632994> (all versions: <https://doi.org/10.5281/zenodo.24632993>).
+The version used in the paper is archived on Zenodo as release v2.3-paper.1:
+<https://doi.org/10.5281/zenodo.24634626> (all versions: <https://doi.org/10.5281/zenodo.24632993>).
 Machine-readable metadata: [`CITATION.cff`](CITATION.cff).
 
 Licence: [MIT](LICENSE), copyright 2026 Manan Mathur Chakravarthy and Vihaan Kshirsagar.
@@ -134,8 +134,8 @@ Licence: [MIT](LICENSE), copyright 2026 Manan Mathur Chakravarthy and Vihaan Ksh
 
 **The paper uses release v2.3**, `models/glass/ensemble.json` (members
 `glass_s1234_e90ps3.pt`, `glass_s7_e90ps3.pt`, `glass_s42_e90ps3.pt`). The repository as used
-for the paper is the GitHub release `v2.3-paper` (commit `99f8726`), archived on Zenodo
-(<https://doi.org/10.5281/zenodo.24632994>). The hashes of every
+for the paper is the GitHub release `v2.3-paper.1` (commit `23dce50`), archived on Zenodo
+(<https://doi.org/10.5281/zenodo.24634626>). The hashes of every
 frozen file are in `docs/paper_rev5/FROZEN_MANIFEST.csv`, and `python -m pytest tests -q`
 checks them and re-scores part of the test split against the stored scores. Text files pass
 with either line ending; checkpoints and other binary files must match exactly. The

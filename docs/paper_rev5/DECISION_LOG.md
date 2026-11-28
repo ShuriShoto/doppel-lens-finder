@@ -1130,3 +1130,40 @@ public repository into a temporary folder outside OneDrive.
   * `number_check.py` in the LF clone: 123/123.
 * **GitHub's source zip of `main`:** 310,251,789 bytes, zip comment `8229984…`, 1,529 entries,
   no `.git`, with `data/manifest.csv` included. `test_frozen.py`: 2 passed and 1 skipped.
+
+### D-46 (29 Nov): the paper cites release v2.3-paper.1
+The authors published GitHub release `v2.3-paper.1` from `main` (tag at `23dce50`, published
+2026-11-28T18:47Z), and Zenodo archived it. The `v2.3-paper` tag still points to `99f8726`.
+* **Zenodo, checked through the public API and doi.org:**
+  * Record 24634626 has DOI 10.5281/zenodo.24634626 and version "v2.3-paper.1", and it is
+    published.
+  * The authors are "Chakravarthy, Manan Mathur", then "Kshirsagar, Vihaan". The licence is
+    `mit-license`, which is MIT.
+  * The description is the one D-45 set.
+  * The all-versions DOI, 10.5281/zenodo.24632993, now resolves to this record. It lists two
+    versions: v2.3-paper.1 and 2.3, the latter being v2.3-paper.
+  * The archive is `ShuriShoto/doppel-lens-finder-v2.3-paper.1.zip` (310,294,871 bytes). Its
+    file list was read by two HTTP range requests:
+    * the zip comment is `23dce50f…`, and the top folder is
+      `ShuriShoto-doppel-lens-finder-23dce50`;
+    * it has 1,529 entries, among them `data/manifest.csv` (664,433 bytes, the committed copy
+      with LF), `tests/test_frozen.py` and `FROZEN_MANIFEST.csv`.
+* **New DOI:** 10.5281/zenodo.24634626 replaces 10.5281/zenodo.24632994, naming release
+  v2.3-paper.1, in:
+  * Data availability;
+  * `submission/cover_letter.txt`;
+  * `CITATION.cff` (`doi`, `identifiers`, and `version: "v2.3-paper.1"`; `date-released` stays
+    2026-11-28, the release date in UTC);
+  * the README ("How to cite", and "Reproducing the paper", which now gives commit `23dce50`).
+* **Kept as they are:** the all-versions DOI, 10.5281/zenodo.24632993, and the README badge.
+* **Old DOI kept on purpose in two places:**
+  * `.zenodo.json`, whose description says v2.3-paper.1 adds to release v2.3-paper;
+  * P15 in the record build, which now says v2.3-paper.1 replaces v2.3-paper, because v2.3-paper
+    lacked model S's dataset manifest.
+* **Records:** READINESS and CHECKLIST C-66 now give the v2.3-paper.1 DOI.
+* **Build and checks:**
+  * The three PDFs were rebuilt: 31, 29 and 30 pages, with no errors and no undefined
+    references. The same 1.9 pt footer box remains.
+  * The submission PDF and the clean preview each link only the new DOI.
+  * `number_check.py` passes 123/123. `check_citations.py` finds 0 missing; its one "unused"
+    entry is the Jørgensen false positive. `test_frozen.py` passes 3/3.

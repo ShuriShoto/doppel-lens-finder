@@ -21,7 +21,7 @@ __pycache__/
 # ---------------------------------------------------------------------------
 data/cutouts/
 data/simulated/
-data/manifest.csv
+# data/manifest.csv (model S's dataset manifest) is committed: it is a frozen file.
 data/raw/
 
 # GLASS v2 data: ~1.6 GB training bank plus downloaded stamps, all regenerable

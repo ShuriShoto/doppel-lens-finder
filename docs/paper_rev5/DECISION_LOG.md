@@ -1059,3 +1059,62 @@ The authors made `ShuriShoto/doppel-lens-finder` public. They published GitHub r
   * `check_citations.py` finds 0 missing; its one "unused" entry is the Jørgensen false
     positive.
   * `test_frozen.py` passes 3/3.
+
+### D-45 (28 Nov): the frozen-file test works on a fresh clone; dataset manifest committed; ready for v2.3-paper.1
+**Why.** `test_frozen.py` failed after `main` was fast-forwarded (D-44). Checking every frozen
+file's committed copy against `FROZEN_MANIFEST.csv` found:
+* **Line endings:**
+  * 129 of the 164 hashes were recorded from Windows copies with CRLF line endings, while Git
+    stores those files with LF. Converted back to CRLF, all 129 match.
+  * Two files, the grading CSVs, were hashed with LF.
+  * So a Windows clone failed on 2 files, while a Linux or Mac clone, or the v2.3-paper zip on
+    Zenodo, failed on 129.
+* **Missing file:** `data/manifest.csv` was listed in the manifest but excluded by `.gitignore`
+  and never committed, so every clone failed on it as "missing".
+* **No stamp bank:** the re-scoring check needs the 3.3 GB stamp bank, which is not distributed.
+* A `.gitattributes` with `* -text` was considered and rejected. Checkouts would then be LF
+  everywhere, so the 129 would fail on every platform, including this working tree.
+
+**Changes:**
+* **`tests/test_frozen.py`:**
+  * A text file (.csv, .json, .txt, .md, .tex, .py, .yaml, .yml, .cff) passes if its bytes, or
+    the same bytes with the other line ending, have the recorded hash. Any other file
+    (checkpoints, .npy/.npz, images, PDFs) must match byte for byte.
+  * The re-scoring check is skipped, with a message, when `data/glass/bank/X.npy` or
+    `meta.csv` is absent.
+  * The manifest is unchanged, and so is every stored file.
+* **Checking the rule on all 164 frozen files,** using temporary copies:
+  * The 132 text files pass in their stored form and in both line-ending forms, and fail with
+    one byte changed.
+  * The 32 binary files pass only byte for byte. One changed byte, or LF converted to CRLF,
+    makes them fail.
+* **`data/manifest.csv`** (model S's dataset manifest, 6,114 rows) is now committed, and its
+  `.gitignore` line removed. It was checked first:
+  * all paths are relative (`data/simulated/…`, `data/cutouts/…`);
+  * the parameter columns are numeric;
+  * the parents are galaxy or SLACS identifiers;
+  * there are no absolute paths, user names, e-mail or web addresses, and no non-ASCII bytes.
+* **`data/glass/bank/meta.csv`** (23 MB) is not committed. Every paper script that uses it
+  calls `load_bank()`, which also opens the 3.5 GB `X.npy`, so without the stamp bank no script
+  can use the table alone. The scripts are nine in `docs/paper_rev5/scripts/` and three in
+  `docs/paper_rev4/scripts/`. The README now says the bank commands regenerate both files.
+* **Data availability** now names "the dataset manifest of model S (`data/manifest.csv`)". It
+  lists "Doppel's training stamp bank and its table (`data/glass/bank/`)" among the files not
+  included.
+* **README:**
+  * the manuscript source is called "the source of the submitted manuscript";
+  * the test paragraph explains the line-ending rule and the skip.
+* **`.zenodo.json`,** for the next release:
+  * `version` is "v2.3-paper.1";
+  * the description says this release is the one the paper cites, and what it adds to
+    v2.3-paper.
+* **Grading CSVs:** both were re-checked out from Git, so `git status` shows no changes.
+
+**Checks:** the three PDFs were rebuilt, with no errors and no undefined references. The record
+build is now 31 pages and the clean preview 29, because Data availability is longer; the
+submission PDF is still 30. `number_check.py` passes 123/123, `check_citations.py` finds 0
+missing, and `test_frozen.py` passes 3/3 in this working tree, with the stamp bank present.
+
+The `v2.3-paper` tag and its release are unchanged. The authors will create release
+v2.3-paper.1 from `main`. Its DOI then replaces 10.5281/zenodo.24632994 in Data availability, the
+cover letter, `CITATION.cff` and the README.

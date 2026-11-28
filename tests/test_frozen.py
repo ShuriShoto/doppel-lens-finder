@@ -2,9 +2,12 @@
 Guards for the paper's frozen artefacts (paper rev 5, review round 2, section A.3).
 
 1. Every file listed in docs/paper_rev5/FROZEN_MANIFEST.csv still has its recorded SHA-256.
+   Text files (.csv, .json, .txt, ...) pass with either line ending; all other files
+   (checkpoints, .npy/.npz, images, PDFs) must match byte for byte.
 2. GLASS v2.3 still produces the stored test-split scores (reports/glass/scored_test.csv)
    through the default inference path, so no change to shared code has moved the paper's
-   model.
+   model. This needs the stamp bank (data/glass/bank/X.npy and meta.csv, about 3.5 GB),
+   which is not in the repository; without it the check is skipped.
 
     python -m pytest tests/test_frozen.py -q
         manifest + 400 test stamps on the CPU (about 1 minute; tolerance 1e-5)
@@ -35,6 +38,24 @@ def _sha256(path):
     return h.hexdigest()
 
 
+# Git stores text files with LF, most hashes were recorded from Windows copies with CRLF, and a
+# clone, an archive download or an unzip can give either. A text file therefore passes if its
+# bytes, or the same bytes with the other line ending, have the recorded hash. Any other file
+# must match exactly.
+TEXT_SUFFIXES = {".csv", ".json", ".txt", ".md", ".tex", ".py", ".yaml", ".yml", ".cff"}
+
+
+def _matches(path, sha256):
+    if _sha256(path) == sha256:
+        return True
+    if os.path.splitext(path)[1].lower() not in TEXT_SUFFIXES:
+        return False
+    with open(path, "rb") as f:
+        lf = f.read().replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    return sha256 in {hashlib.sha256(lf).hexdigest(), hashlib.sha256(crlf).hexdigest()}
+
+
 def test_frozen_manifest_unchanged():
     with open(MANIFEST, newline="") as f:
         rows = list(csv.DictReader(f))
@@ -44,7 +65,7 @@ def test_frozen_manifest_unchanged():
         p = os.path.join(ROOT, r["path"])
         if not os.path.exists(p):
             bad.append((r["path"], "missing"))
-        elif _sha256(p) != r["sha256"]:
+        elif not _matches(p, r["sha256"]):
             bad.append((r["path"], "changed"))
     assert not bad, f"frozen files changed: {bad}"
 
@@ -58,8 +79,12 @@ def test_inference_default_is_v23():
 
 def test_v23_scores_reproduce():
     torch = pytest.importorskip("torch")
-    from src.glass.data import load_bank
+    from src.glass.data import BANK_DIR, load_bank
     from src.glass.predict import ENSEMBLE_PATH, GlassPredictor
+
+    if not all(os.path.exists(os.path.join(BANK_DIR, f)) for f in ("X.npy", "meta.csv")):
+        pytest.skip("stamp bank data/glass/bank/ (X.npy, meta.csv) not present; it is not in the "
+                    "repository and is rebuilt by python -m src.glass.bank (README)")
 
     ref = pd.read_csv(os.path.join(ROOT, "reports", "glass", "scored_test.csv"))
     full = os.environ.get("GLASS_REGRESSION_FULL") == "1"

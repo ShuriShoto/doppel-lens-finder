@@ -990,3 +990,14 @@ The authors revised the abstract (`v5_abstract.tex`). No number and no analysis 
   * `check_citations.py` finds 0 missing. Its one "unused" entry is the Jørgensen false
     positive (D-41).
   * `test_frozen.py` passes 3/3.
+
+### D-43 (28 Nov): "blind" belongs to the grading (authors)
+* The first paragraph of the conclusions said "a blind search of 11,540 unseen galaxies". It now
+  says "a search of 11,540 unseen galaxies with blind grading", matching the introduction and the
+  abstract (D-42).
+* Two places were not changed, because the authors asked only for the conclusions:
+  * the search row of the data table in §3 ("blind search and grading");
+  * `submission/cover_letter.txt` ("blind search of 11,540 unseen galaxies").
+* The three PDFs were rebuilt: 30, 28 and 30 pages, with no errors and no undefined references.
+  `number_check.py` passes 123/123. `check_citations.py` finds 0 missing; its one "unused" entry
+  is the known Jørgensen false positive (D-41). `test_frozen.py` passes 3/3.

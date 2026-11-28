@@ -847,3 +847,34 @@ RTX 4050. This cannot be reconciled, and the GPU affects no result.
   `doppel-lens-finder` by hash, including the one with the name. Before the repository is made
   public, either ask GitHub Support to remove the cached views and dereference those commits, or
   publish a fresh repository containing only the rewritten history.
+
+### D-40 (28 Nov): fresh repository; clean to publish
+D-39's force-push left the pre-rewrite commits reachable by hash on GitHub. The authors chose a
+fresh repository under the same name, so the URL cited everywhere stays the same.
+* **Rename:** the repository D-39 force-pushed to is now `ShuriShoto/doppel-lens-finder-stale`,
+  still PRIVATE. Its local remote is `stale-private`. Neither it nor `old-private` was deleted.
+* **New repository:** `ShuriShoto/doppel-lens-finder`, created on 28 Nov, empty and PRIVATE (no
+  README, no licence). It is now `origin`. `main`, `glass-v2`, `paper-rev5` and tags v2.0–v2.3
+  are pushed, and the default branch is `main`.
+* **Checks on the new repository:**
+  * **Refs:** `ls-remote` matches local for every branch and tag, peeled tags included, and holds
+    nothing else. No PRs, no releases; PRIVATE.
+  * **Fresh mirror clone at `83c2714` (32 commits):**
+    * Every commit and tag carries only the no-reply address.
+    * `log -S` and `-G` (any case), and `git grep -a -i` over every commit, find no occurrence of
+      the teacher's name. It is in no commit or tag message.
+    * The personal e-mail appears nowhere, and a scan for access tokens and private keys finds
+      nothing.
+  * **Old hashes:** all 11 old commits in `teacher_rewrite_commit_map.txt` return "No commit
+    found" on the new repository, by full or short hash. The stale repository still serves 10 of
+    them; the eleventh was never pushed.
+* **URL:** `https://github.com/ShuriShoto/doppel-lens-finder` resolves to the new repository. The
+  paper source, both PDFs, the README, `CITATION.cff` and `.zenodo.json` need no change.
+* **Clean to publish**, on one condition: `doppel-lens-finder-stale` and `old-private` must stay
+  private. Both still hold the name, and `old-private` also has the old personal e-mail.
+  * Push only to `origin`.
+  * Never push `--all` or `--mirror` from this clone, because its remote-tracking refs for
+    `stale-private` and `old-private` carry the old history.
+* **Not changed (authors' decision):** the revision-4 paper, the Day-3 draft files and
+  `docs/HANDOFF.md` still link to the old GLASS repository. They are historical text and stay as
+  they are.

@@ -604,7 +604,7 @@ model run.
 * **Local identity:** `user.email` set locally to the no-reply; the global setting is unchanged.
 
 **First commit.**
-* `8d3f6a2` on the new branch `paper-rev5`: this week's work, 458 files, 145 MB, no file over
+* `161ac6f` on the new branch `paper-rev5`: this week's work, 458 files, 145 MB, no file over
   7.7 MB, text stored with LF endings.
 * The large data stays ignored. Scanned before staging: no personal address, no credentials.
 * Nothing pushed.
@@ -655,10 +655,10 @@ model run.
   byte before the original was deleted. `*.before_*.tex` is now git-ignored.
 * Both PDFs rebuilt with no errors and no undefined references (30 and 28 pages).
   number_check 123/123; check_citations 0 missing.
-* Commit `75969fa` on `paper-rev5`.
+* Commit `83b9790` on `paper-rev5`.
 * **Push, as instructed by Manan:**
   * force-pushed `main` (3ce07ee), `glass-v2` (f6a21ab) and tags v2.0–v2.3;
-  * pushed `paper-rev5` (75969fa) normally, with upstream set.
+  * pushed `paper-rev5` (83b9790) normally, with upstream set.
 * **Verification:**
   * `git ls-remote` matches local for every branch and tag, peeled tag targets included, and the
     remote has no other branch or tag;
@@ -672,7 +672,7 @@ model run.
   fresh repository containing only the rewritten history. Their decision.
 
 ### D-35 (27 Nov, 21:00): round 7 — new repository, final title, URL, AI wording
-* **Commit and push of D-34:** `5e0665d` on `paper-rev5`, pushed to the old repository.
+* **Commit and push of D-34:** `4c01119` on `paper-rev5`, pushed to the old repository.
 * **New repository:** `ShuriShoto/doppel-lens-finder`, created with `gh` as PRIVATE and empty
   (no README, no licence).
   * `main`, `glass-v2`, `paper-rev5` and tags v2.0–v2.3 pushed to it.
@@ -708,7 +708,7 @@ model run.
   (28 pages), with no errors and no undefined references.
 * **Checks:** number_check 123/123; check_citations 0 missing (the one "unused" entry is the
   Jørgensen accent artefact); test_frozen 3/3.
-* **Commit `f2d83d5`**, pushed to the new origin. The repository is still PRIVATE, with no PRs
+* **Commit `4512792`**, pushed to the new origin. The repository is still PRIVATE, with no PRs
   and no releases.
 
 ### D-36 (27 Nov): Vihaan's grading of R33 and R34 confirmed blind
@@ -739,14 +739,14 @@ model run.
   has none either. The SLED site asks for no citation. SLED stays cited by its URL.
 * **Trackers:** REVISION_BACKLOG B4 is marked done for the three candidates. CHECKLIST C-50 is
   updated. PROTOCOL_search.md gets a dated amendment, with no rule changes.
-* **Vihaan's R33/R34 confirmation** was already handled in D-36 (`e0101a2`); nothing more was
+* **Vihaan's R33/R34 confirmation** was already handled in D-36 (`1429eae`); nothing more was
   needed.
 * **Rebuilt:** draft 30 pages, clean preview 28 pages, with no errors.
 * **Checks:** number_check 123/123; check_citations 0 missing; test_frozen 3/3.
 
 ### D-38 (28 Nov): round 8 final read, F1–F13
 All 13 items applied (`REVIEW_NOTES_ROUND8_FINAL_READ.md`); none changes a result. Commit
-`4a4987d` on `paper-rev5`, pushed to the private origin.
+`0973748` on `paper-rev5`, pushed to the private origin.
 
 **F6, 1,645 against 1,659.** `calibration_population.json` gives `train_all` n_total 1,659 and
 n_measured 1,645. `excess_light` returns nothing when fewer than 4 pixels in the 1–4″ ring
@@ -807,3 +807,43 @@ RTX 4050. This cannot be reconciled, and the GPU affects no result.
 * `paper_rev5_draft_round8.pdf` (30 pages) and `paper_rev5_clean_preview.pdf` (28 pages), with
   no errors, no undefined references and no overfull boxes.
 * number_check 123/123; check_citations 0 missing; test_frozen 3/3.
+
+### D-39 (28 Nov): 404 of 407; teacher's name removed from history
+* **§3.4:** "the 404 of the 407 Huang et al. (2021) candidates that have a detectable excess
+  (at least four pixels above 3σ)", in the F6 wording.
+  * The three unmeasured candidates have 0–2 ring pixels above 3σ, the same rule as the 14
+    training lenses.
+  * `number_check.py` has no check on this phrase and is unchanged (123/123).
+  * Both PDFs rebuilt (30 and 28 pages); check_citations 0 missing; test_frozen 3/3.
+* **History rewrite (authors' decision not to name their teacher):**
+  * **Backup:** `.git` zipped to
+    `repo_backups\gravitational_lensing_cnn_dotgit_20261128_before_teacher_rewrite.zip`
+    (283 MB, testzip OK), with the old refs and tree listing.
+  * **Method:** `git filter-repo --replace-text` on a fresh `--no-local` mirror outside
+    OneDrive, holding branches and tags only. There were two literal rules, applied in order:
+    the phrase "physics teacher, [name]," → "physics teacher,", so that line does not read
+    "the authors' physics teacher, the authors' physics teacher"; then "[name]" → "the authors'
+    physics teacher".
+  * **Where the name was:** only in two lines of `REVIEW_NOTES_ROUND6.md`, added in the first
+    `paper-rev5` commit. It was in no commit or tag message.
+  * **Compressed files:** a scan of all 85 in history (24 PDFs via pdftotext and their inflated
+    streams, 6 zips, 1 xlsx, 54 npz) found no occurrence.
+* **Result:**
+  * The 11 `paper-rev5` commits were rewritten; `main`, `glass-v2` and tags v2.0–v2.3 keep
+    their hashes.
+  * Of 1,433 files, only `REVIEW_NOTES_ROUND6.md` differs.
+  * `git log --all -S` and `-G` (any case) find nothing, and neither does `git grep -a -i`
+    over all 31 commits. Every commit and tag carries only the no-reply address.
+* **Push:**
+  * Rewritten refs fetched back and the working tree synced; nothing was uncommitted.
+  * `origin` removed and re-added; all branches and tags force-pushed to `doppel-lens-finder`.
+    `ls-remote` matches local for every ref.
+  * The repository is PRIVATE, with no PRs and no releases. `old-private` was not touched; it
+    still holds the old history, name included.
+* **Commit hashes quoted in these logs:** six quoted hashes (D-33 to D-38, the Round 6–8
+  replies and CHECKLIST C-60) are replaced by their rewritten equivalents. The old→new map is in
+  `repo_backups\teacher_rewrite_commit_map.txt`.
+* **Not yet clean to publish:** GitHub still serves the pre-rewrite commits of
+  `doppel-lens-finder` by hash, including the one with the name. Before the repository is made
+  public, either ask GitHub Support to remove the cached views and dereference those commits, or
+  publish a fresh repository containing only the rewritten history.

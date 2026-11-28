@@ -2,7 +2,7 @@
 
 ## Round 8 (final read, F1–F13; 28 Nov 2026)
 
-Logged as D-38. **All 13 items are applied.** Committed as `4a4987d` on `paper-rev5` and pushed
+Logged as D-38. **All 13 items are applied.** Committed as `0973748` on `paper-rev5` and pushed
 to the private origin (still PRIVATE, no releases).
 * PDFs: `paper_rev5_draft_round8.pdf` (30 pages) and `paper_rev5_clean_preview.pdf` (28 pages),
   with no errors, no undefined references and no overfull boxes.
@@ -61,7 +61,7 @@ On the 12 quasars, against the deflector-only baseline (paired 95 per cent inter
 
 Logged as D-35. All five items are done.
 
-1. **D-34 and the Round 6 addendum** were committed as `5e0665d` on `paper-rev5` and pushed to
+1. **D-34 and the Round 6 addendum** were committed as `4c01119` on `paper-rev5` and pushed to
    the old repository.
 2. **New repository:** `ShuriShoto/doppel-lens-finder`, created PRIVATE and empty.
    * `main`, `glass-v2`, `paper-rev5` and the four tags were pushed to it.
@@ -91,7 +91,7 @@ Logged as D-35. All five items are done.
      (28 pages), clean;
    * `number_check.py` 123/123; `check_citations.py` 0 missing; `test_frozen.py` 3/3.
 
-   **Committed as `f2d83d5` and pushed to the new origin.**
+   **Committed as `4512792` and pushed to the new origin.**
 5. **AI wording:** §5.1 and the declaration now say "Claude Opus models, mainly Claude
    Opus~5.5". A word diff confirms this is the only change in either text.
 
@@ -130,7 +130,7 @@ The only changes I made in `main.tex`, `main_clean_preview.tex` and `v5_declarat
      commit or tag object contains the personal address;
    * `origin` is re-added and not fetched; `.git` shrank from 532 to 150 MB.
 4. **Local `user.email`** is the no-reply address. The global setting is untouched.
-5. **This week's work is committed:** `8d3f6a2` on the new branch `paper-rev5`, 458 files,
+5. **This week's work is committed:** `161ac6f` on the new branch `paper-rev5`, 458 files,
    LF endings. `.claude/` is not tracked and is now in `.gitignore`.
 
 **Nothing is pushed.**
@@ -182,7 +182,7 @@ is your decision. The paper currently relies only on the decision log.
 * Backups:
   * the five `*.before_*.tex` files are moved to `repo_backups\reviewer_tex_backups\`;
   * `*.before_*.tex` is git-ignored.
-* Both PDFs compile cleanly. Committed as `75969fa` on `paper-rev5`.
+* Both PDFs compile cleanly. Committed as `83b9790` on `paper-rev5`.
 * Pushes:
   * `main`, `glass-v2` and tags v2.0–v2.3 were force-pushed;
   * `paper-rev5` was pushed normally.

@@ -1118,3 +1118,15 @@ missing, and `test_frozen.py` passes 3/3 in this working tree, with the stamp ba
 The `v2.3-paper` tag and its release are unchanged. The authors will create release
 v2.3-paper.1 from `main`. Its DOI then replaces 10.5281/zenodo.24632994 in Data availability, the
 cover letter, `CITATION.cff` and the README.
+
+**Fresh-clone and archive tests (29 Nov).** These were run on commit `8229984`, taken from the
+public repository into a temporary folder outside OneDrive.
+* **Two fresh clones,** one with `core.autocrlf=true` (text files checked out with CRLF) and one
+  with `false` (LF). In both, `git status` is clean and the code is imported from the clone
+  itself.
+  * `test_frozen.py`: 2 passed and 1 skipped, because there is no stamp bank.
+  * With the re-scoring check pointed at the authors' stamp bank (read only, nothing copied):
+    3 passed in each.
+  * `number_check.py` in the LF clone: 123/123.
+* **GitHub's source zip of `main`:** 310,251,789 bytes, zip comment `8229984…`, 1,529 entries,
+  no `.git`, with `data/manifest.csv` included. `test_frozen.py`: 2 passed and 1 skipped.

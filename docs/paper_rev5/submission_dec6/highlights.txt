@@ -1,0 +1,5 @@
+A simulation-trained lens finder's AUC fell from 0.74 to 0.50 against real galaxies
+A deflector-only classifier, not 0.5, is the reference for a matched real-lens AUC
+Real training lenses help only on test lenses found the same way (+0.24 AUC)
+On independent BELLS lenses the network does not resolvably beat the deflector model
+False-positive rate on 11,540 new galaxies matched tests, except in one sky region

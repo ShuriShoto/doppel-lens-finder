@@ -605,6 +605,106 @@
   "pass": true
  },
  {
+  "label": "S own-negatives AUC",
+  "fragment": "an AUC of 0.740 on the 407 imaging-selected candidates",
+  "pass": true
+ },
+ {
+  "label": "S own-negatives AUC, abstract",
+  "fragment": "(AUC) of 0.74 against its own simulated negatives",
+  "pass": true
+ },
+ {
+  "label": "graphic: model S matched AUC",
+  "fragment": "0.50",
+  "pass": true
+ },
+ {
+  "label": "graphic: deflector-only matched AUC",
+  "fragment": "0.66",
+  "pass": true
+ },
+ {
+  "label": "graphic: Doppel matched AUC",
+  "fragment": "0.92",
+  "pass": true
+ },
+ {
+  "label": "graphic: lens signal",
+  "fragment": "lens signal +0.26",
+  "pass": true
+ },
+ {
+  "label": "graphic: Huang gain from real training lenses",
+  "fragment": "+0.25",
+  "pass": true
+ },
+ {
+  "label": "graphic: Huang sample size",
+  "fragment": "Huang (407)",
+  "pass": true
+ },
+ {
+  "label": "graphic: SLACS gain from real training lenses",
+  "fragment": "+0.02",
+  "pass": true
+ },
+ {
+  "label": "graphic: SLACS sample size",
+  "fragment": "SLACS (68)",
+  "pass": true
+ },
+ {
+  "label": "graphic: quasars gain from real training lenses",
+  "fragment": "+0.04",
+  "pass": true
+ },
+ {
+  "label": "graphic: quasars sample size",
+  "fragment": "quasars (12)",
+  "pass": true
+ },
+ {
+  "label": "graphic: BELLS gain from real training lenses",
+  "fragment": "-0.02",
+  "pass": true
+ },
+ {
+  "label": "graphic: BELLS sample size",
+  "fragment": "BELLS (24)",
+  "pass": true
+ },
+ {
+  "label": "graphic: predicted flag rate",
+  "fragment": "0.60%",
+  "pass": true
+ },
+ {
+  "label": "graphic: search flag rate",
+  "fragment": "0.48%",
+  "pass": true
+ },
+ {
+  "label": "graphic: hotspot flag rate",
+  "fragment": "3.1%",
+  "pass": true
+ },
+ {
+  "label": "graphic: search size",
+  "fragment": "search, 11,540 galaxies",
+  "pass": true
+ },
+ {
+  "label": "graphic: model S own negatives",
+  "fragment": "model S scored 0.74.",
+  "pass": true
+ },
+ {
+  "label": "graphic: candidates",
+  "fragment": "3 unconfirmed candidates",
+  "pass": true
+ },
+ {
   "label": "negative contamination",
   "fragment": "Six of Doppel's 7,054 parent galaxies",
   "pass": true

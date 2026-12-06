@@ -1167,3 +1167,51 @@ The authors published GitHub release `v2.3-paper.1` from `main` (tag at `23dce50
   * The submission PDF and the clean preview each link only the new DOI.
   * `number_check.py` passes 123/123. `check_citations.py` finds 0 missing; its one "unused"
     entry is the Jørgensen false positive. `test_frozen.py` passes 3/3.
+
+### D-47 (6 Dec): the submitted package; the graphical abstract's numbers checked
+The authors submitted on 6 Dec from `submission_dec6/`, which is committed as submitted.
+* **The submitted text** is `submission_dec6/manuscript/doppel.tex` (4 Dec). Vihaan Kshirsagar
+  is the corresponding author, and the AI statement covers the graphical abstract.
+  `source/` still holds the 28 Nov text, and its changes were not carried back into the
+  `v5_*.tex` files. `submission/README_submission.md` now says so.
+* **Not committed:** `submission/Doppel_source.zip`, built from the 28 Nov text, and
+  `Doppel_AstronComput_submission.zip`, which duplicates `submission_dec6/`. Both are in
+  `.git/info/exclude`. Two empty leftover lock files in `.git/` were deleted.
+* **Graphical abstract** (`submission/graphical_abstract.{png,pdf,tiff}`, 3070 x 1227 px,
+  600 dpi; its script is `scripts/fig_graphical_abstract.py`):
+  * Model S's AUC against its own negatives is read from `reports/reproduction/headline.json`
+    (0.7399), no longer typed by hand. The script stops if it does not round to 0.74.
+  * The script records the texts it draws in `reports/paper_rev5/graphical_abstract_text.json`.
+  * `number_check.py` computes each number the graphic prints and checks it against that file.
+    It also checks model S's own-negatives AUC in the text (0.740 in Section 6.1, 0.74 in the
+    abstract). That adds 20 checks, so the total is 143.
+  * `submission_dec6/graphical_abstract/` holds a different version (3070 x 1559 px) made by
+    its own script.
+* **`number_check.py` on a single file:** given the path of a .tex file, it checks that file
+  and writes `reports/paper_rev5/number_check_<name>.json`, leaving `number_check.json`
+  alone.
+  * On `submission_dec6/manuscript/doppel.tex` it passes 143/143. That is the reviewer's
+    123/123 plus the 20 new checks.
+  * On the 28 Nov source it also passes 143/143.
+  * Changing one number in a copy of `doppel.tex` gave the expected FAIL.
+* **DOIs in the reference list of `doppel.tex`:** it has 93 references, 83 of them with a DOI.
+  * All 83 resolve at doi.org. 75 were checked in Crossref and 8 (the arXiv ones) in DataCite.
+  * Every title matches its registry record: 75 exactly, and 8 with differences of typography
+    only (Unicode hyphens and dashes, $z\approx1$, $5.3\sigma$).
+  * Every first author matches. Six needed a look by hand:
+    * Astropy is "The Astropy Collaboration" in Crossref.
+    * The three Euclid DR1 preprints list "Euclid Collaboration" first in DataCite, then the
+      named author.
+    * Crossref has no authors for Jørgensen et al. (1995); its title, year and page match.
+    * Crossref lists Kendall et al. (2018) in reverse order, Cipolla first; the paper itself
+      lists Kendall first.
+  * The 10 references without a DOI were not checked.
+  * The title of Rojas et al. (2022) in `doppel.tex` matches Crossref. The 28 Nov
+    `v5_references.tex` gives a different title, which is wrong; it was left as it is.
+* **Checks:** `test_frozen.py` passes 3/3.
+  * On the source, `check_citations.py` finds 0 missing, with the Jørgensen false positive as
+    its one "unused" entry.
+  * On a copy of `doppel.tex` split into text and reference list, it finds 92 distinct
+    citations and 93 references, with 0 missing and the same one "unused" entry.
+  * A scan of every committed file, including PDF text and streams and the docx, finds no
+    teacher's name and no personal e-mail.

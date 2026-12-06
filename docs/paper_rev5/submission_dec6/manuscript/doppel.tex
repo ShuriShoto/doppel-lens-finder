@@ -1,0 +1,856 @@
+%% Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it
+%% M. Mathur Chakravarthy and V. Kshirsagar. Single-file manuscript for Astronomy and Computing (elsarticle).
+%% Build: pdflatex doppel (run twice). Needs elsarticle.cls and the figures/ folder alongside.
+\documentclass[preprint,10pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{txfonts}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,array,enumitem,xcolor,caption,microtype}
+\usepackage{xurl}
+\usepackage{lineno}
+\usepackage{placeins}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it},pdfauthor={Manan Mathur Chakravarthy and Vihaan Kshirsagar}}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{nosep,leftmargin=1.6em}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.8}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\newcommand{\as}{$^{\prime\prime}$}
+\newcommand{\tE}{\theta_{\rm E}}
+\newcommand{\mS}{\textsf{S}}
+\newcommand{\mG}{\textsf{G}}
+\newcommand{\Msun}{M_\odot}
+\DeclareRobustCommand{\pend}[1]{}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\journal{Astronomy and Computing}
+\begin{document}
+\begin{frontmatter}
+\title{Doppel: how CNN strong-lens finders are fooled by look-alikes and lens galaxies, and how to test for it}
+\author[hixs]{Manan Mathur Chakravarthy}
+\ead{manan.m.chakravarthy@gmail.com}
+\author[hixs]{Vihaan Kshirsagar\corref{cor1}}
+\ead{vihaankshirsagar@gmail.com}
+\cortext[cor1]{Corresponding author.}
+\affiliation[hixs]{organization={Heritage International Xperiential School}, addressline={Heritage Avenue, near Sector 58}, city={Gurugram}, postcode={122102}, state={Haryana}, country={India}}
+\begin{abstract}
+%% ---- v5_abstract ----
+Convolutional neural networks (CNNs) are the standard tool for finding strong gravitational lenses, but the scores used to validate them can measure something other than lens finding. We test this with two CNN lens finders for SDSS-selected galaxies in DESI Legacy Surveys imaging. The first, trained only on simulations, ranks 407 imaging-selected lens candidates with an area under the ROC curve (AUC) of 0.74 against its own simulated negatives but 0.50 against real galaxies matched in deflector properties; a deflector-only classifier scores 0.90 on the first test. The second, Doppel, trained on realistic simulations, real galaxies and real lens candidates, reaches a matched AUC of 0.922, 0.26 above the deflector-only classifier, and recovers 66.6 per cent of the candidates at a validation-fixed threshold, though lenses with Einstein radii below about 1.3 arcsec are largely missed. On 24 independent BELLS lenses its lead over the deflector-only classifier is not resolved. A pre-specified retraining experiment shows that real training lenses add about 0.24 only on the sample sharing their selection, and that realistic simulations alone beat the deflector-only baseline only on SLACS lenses. In a search of 11,540 unseen galaxies that threshold flags 0.48 per cent, near the 0.60 per cent predicted, but 3.1 per cent in one region of sharper, deeper imaging; grading by both authors yields three unconfirmed candidates. We recommend three checks: a deflector-only baseline on the same negatives, a test sample that does not share the training selection, and realised flag rates on unseen sky.
+\end{abstract}
+\begin{highlights}
+\item A simulation-trained lens finder's AUC fell from 0.74 to 0.50 against real galaxies
+\item A deflector-only classifier, not 0.5, is the reference for a matched real-lens AUC
+\item Real training lenses help only on test lenses found the same way (+0.24 AUC)
+\item On independent BELLS lenses the network does not resolvably beat the deflector model
+\item False-positive rate on 11,540 new galaxies matched tests, except in one sky region
+\end{highlights}
+\begin{keyword}
+strong gravitational lensing \sep convolutional neural networks \sep simulation-based training \sep model evaluation \sep selection effects \sep DESI Legacy Imaging Surveys
+\end{keyword}
+\end{frontmatter}
+\linenumbers
+%% ---- v5_s1_intro ----
+\section{Introduction}\label{sec:intro}
+
+Strong gravitational lensing occurs when a massive galaxy lies almost exactly between the observer and a more distant source, so that the source appears as an arc, a ring or several images around the deflector. The angular scale of the system, the Einstein radius $\tE$, measures the projected mass inside it with no assumption about dynamics or stellar populations. Samples of lenses have constrained the near-isothermal total density profiles of massive early-type galaxies (Koopmans et al., 2006; Treu, 2010), detected dark substructure (Vegetti et al., 2012), and measured the Hubble constant from time delays (Refsdal, 1964; Wong et al., 2020). Each of these applications is limited by the number of known systems.
+
+That number is about to change. The DESI Legacy Imaging Surveys cover $\sim$14,000~deg$^2$ in $g$, $r$ and $z$ at 0.262\as\ per pixel (Dey et al., 2019). \textit{Euclid} will image more than a billion galaxies at 0.1\as\ resolution (Laureijs et al., 2011; Euclid Collaboration et al., 2025), and its first 63~deg$^2$ already yielded 497 galaxy--galaxy strong-lens candidates, 250 of them grade A (Euclid Collaboration et al., 2026), and its first data release has since produced 15,072 grade A and B candidates in about 2,000~deg$^2$ (Lines et al., 2026). The Rubin Observatory's LSST began survey operations in 2026 (Ivezi\'c et al., 2019; University of Washington, 2026). Forecasts predict of order $10^5$ detectable lenses in each of \textit{Euclid} and LSST (Collett, 2015). Among more than $10^9$ galaxies, that is roughly one lens in $10^4$; among the massive early-type galaxies that do most of the lensing the fraction is higher, and we adopt $10^{-4}$--$10^{-3}$ for the SDSS-selected targets of this work.
+
+\para{From inspection to learned classifiers.} Most known lenses were found or confirmed by eye. Visual inspection is sensitive but does not scale: the Space Warps project needed about 37,000 volunteers and 11 million classifications to search 160~deg$^2$ (Marshall et al., 2016; More et al., 2016). Early automated methods searched for the geometry of an arc (Lenzen et al., 2004; Seidel and Bartelmann, 2007) or subtracted the deflector and looked for residual blue features (Gavazzi et al., 2014; Joseph et al., 2014; Sonnenfeld et al., 2018); feature-based classifiers (Bom et al., 2017; Hartley et al., 2017) were only as good as their hand-designed inputs. Convolutional neural networks (CNNs) now dominate. Petrillo et al. (2017, 2019) and Jacobs et al. (2017) trained CNNs on simulated arcs painted onto real survey galaxies, CMU DeepLens (Lanusse et al., 2018) brought deep residual networks (He et al., 2016) to lens finding, and the Strong Gravitational Lens Finding Challenge (Metcalf et al., 2019) showed the best automated methods outperforming human inspection on common simulated data; CNNs have also been used to estimate lens parameters directly from images (Hezaveh et al., 2017). Large searches followed in DES (Jacobs et al., 2019; Rojas et al., 2022), Pan-STARRS (Ca\~nameras et al., 2020), HSC (Ca\~nameras et al., 2021), the Legacy Surveys (Huang et al., 2020, 2021; Storfer et al., 2024; Inchausti et al., 2026) and \textit{Euclid} Q1 and DR1 (Euclid Collaboration et al., 2026; Lines et al., 2026). Table~\ref{tab:lit} summarises representative searches. In most of them a network trained largely on simulations produces a ranked shortlist, and human experts make the final grade.
+
+How such networks should be evaluated has itself become a subject of study, and this paper builds on that work. Ca\~nameras et al. (2024) compared many networks, training sets and preprocessing choices on Hyper Suprime-Cam imaging against 189 real lenses and 70,910 real non-lenses, and found that preprocessing choices, the image stretch among them, change the result. More et al. (2024) benchmarked networks from four teams on the same Hyper Suprime-Cam data and found that each performed best on its own test sample. Gonz\'alez et al. (2025) compared three machine-learning searches of the Dark Energy Survey and found that their highest-ranked candidates barely overlap, while combining them raised completeness. Herle et al. (2024) showed, on \textit{Euclid}-like simulations, that lens finders prefer larger Einstein radii and more concentrated sources. Jacobs et al. (2022) introduced sensitivity probes for lens finders, which perturb an input and measure the change in score, and found a strong sensitivity to colour. Donatiello et al. (2027) presented a compact CNN trained on simulated lenses and evaluated it by its recall of real candidates. More generally, a network trained to separate two classes uses whatever separates them most easily, whether or not it is the intended signal (Geirhos et al., 2020).
+
+\begin{table}[t]
+\caption{Representative CNN lens searches and the setting of this work. Yields are as reported by each study; they are not directly comparable because surveys, selections and grading differ.}\label{tab:lit}
+\centering\small
+\begin{tabular}{@{}p{3.0cm}p{2.8cm}p{3.3cm}p{5.8cm}@{}}
+\toprule
+\textbf{Study} & \textbf{Imaging} & \textbf{Training data} & \textbf{Reported outcome}\\
+\midrule
+Metcalf et al. (2019) & simulated \textit{Euclid}- and KiDS-like & challenge simulations & best automated methods beat human inspection\\
+Jacobs et al. (2019) & DES & simulated lenses & 399 probable or definite lenses from 7.9\,M sources\\
+Ca\~nameras et al. (2020) & Pan-STARRS & mock lenses on real LRGs & 330 new high-quality candidates after visual grading\\
+Huang et al. (2021) & Legacy Surveys & real lenses and candidates & $>$1,200 new candidates, human-graded\\
+Euclid Collaboration et al. (2026) & \textit{Euclid} Q1, 63~deg$^2$ & ML ensemble and experts & 497 candidates, 250 grade A\\
+Lines et al. (2026) & \textit{Euclid} DR1, $\sim$2,000~deg$^2$ & five ML networks, citizen scientists and experts & 15,072 grade A and B candidates\\
+This work & Legacy Surveys DR9, SDSS-selected targets & simulated arcs on real galaxies; real candidates (Doppel only) & matched AUC against a deflector-only baseline; validation-fixed completeness; one independent sample; controlled retraining; a graded search of 11,540 galaxies\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\para{Open problems.} Four difficulties recur in this literature and shaped the present work.
+\begin{enumerate}
+\item \textit{The simulation-to-reality gap.} A network that learns a property of the simulation rather than of lensing can score highly on simulated test data and fail on the sky. When twenty networks were applied to real \textit{Euclid} imaging of the Perseus field, the highest lens purity any of them reached was about 11 per cent (Pearce-Casey et al., 2025).
+\item \textit{Shortcut learning} (Geirhos et al., 2020). If the negatives are easy, the network can separate the classes using ``blue light near a red galaxy'', which is exactly what spirals, rings, mergers and chance companions provide in real searches (Jacobs et al., 2019; Ca\~nameras et al., 2020; Wilde et al., 2022).
+\item \textit{Selection functions.} Spectroscopically selected samples such as SLACS (Bolton et al., 2008) favour small, faint systems that are hard to see from the ground, and samples found by a CNN favour what CNNs find. Performance on one real sample does not predict performance on another.
+\item \textit{Metrics and uncertainties.} AUC is dominated by easy cases, while a survey is limited by the false-positive rate at the threshold actually used (Saito and Rehmsmeier, 2015). Few published scores carry error bars or report training-seed variability.
+\end{enumerate}
+
+\para{This work.} We report two models. The first, model~\mS, is a compact residual CNN trained only on simulated lenses injected into real Legacy Surveys stamps of SDSS-selected galaxies, each paired with the same galaxy carrying an unlensed companion. It passed every test we first set it and then failed on the sky, and we use it as a cautionary baseline. The second, Doppel, corrects what model~\mS\ exposed: it uses realistic arcs, ordinary galaxies and look-alikes as negatives, and lower-graded real candidates as positives, and it is the principal model of this paper. Thresholds are fixed on validation data, and every completeness is quoted at a stated false-positive rate. We use the two models to ask whether the scores that validate a lens finder measure lens finding, in three questions.
+\begin{description}[leftmargin=1.6em,labelindent=0pt]
+\item[RQ1 (the score).] What does a real-lens AUC measure? How much of it survives when the negatives are ordinary galaxies, and how much can a classifier that sees only the deflector reproduce?
+\item[RQ2 (the training data).] What do realistic simulations, real positive examples and deflector re-weighting each contribute to performance on real lenses, and do simulated-validation metrics track real-lens performance during training?
+\item[RQ3 (the sky).] Do thresholds fixed on validation data realise the same false-positive rate on unseen galaxies, and what do the highest-ranked objects turn out to be?
+\end{description}
+We also measure what this imaging cannot deliver: how completeness falls as the Einstein radius approaches the seeing, and which lens parameters can be recovered (Section~\ref{sec:rqc}). The questions were sharpened as the work proceeded, after model~\mS\ failed on real galaxies; the analyses that were fixed before their results were seen are identified in Section~\ref{sec:proto}.
+
+The real-lens samples do not all have the same standing (Section~\ref{sec:proto}). The largest, from Huang et al. (2021), consists of candidates found by a CNN search of the same imaging and graded by eye; it has been used to compare releases of Doppel, which also trains on other candidates from the same catalogues. A sample of 24 BELLS lenses confirmed by spectroscopy and space-based imaging is independent of every training catalogue and of every development decision. A pre-specified controlled experiment retrains Doppel with and without real lenses (Section~\ref{sec:rqb}), and a search of 11,540 unseen galaxies with blind grading measures how the thresholds behave on the sky (Section~\ref{sec:search}). This is a validation study, and it reports no confirmed new lens. Its practical output is three checks that any lens finder can be given (Section~\ref{sec:checks}).
+
+Section~\ref{sec:bg} sets out the lensing and statistical background, Section~\ref{sec:data} the data, Section~\ref{sec:models} the models and Section~\ref{sec:proto} the evaluation protocol. Sections~\ref{sec:rqa}, \ref{sec:rqb} and \ref{sec:search} answer RQ1, RQ2 and RQ3, Section~\ref{sec:rqc} sets out the limits of the imaging and the method, Section~\ref{sec:disc} discusses the results, and Section~\ref{sec:concl} concludes. \ref{app:s} gives the detailed analysis of model~\mS. Earlier versions of this work, and the code repository, used the name GLASS.
+%% ---- v5_s2_background ----
+\section{Strong lensing and statistical background}\label{sec:bg}
+
+\subsection{How a gravitational lens forms an image}\label{sec:lenseq}
+
+In the thin-lens approximation the true angular position of a source $\boldsymbol\beta$ and the observed position of an image $\boldsymbol\theta$ are related by
+\begin{equation}\label{eq:lens}
+\boldsymbol\beta=\boldsymbol\theta-\boldsymbol\alpha(\boldsymbol\theta),
+\end{equation}
+where $\boldsymbol\alpha$ is the deflection produced by the projected mass (Schneider et al., 1992; Narayan and Bartelmann, 1996). The deflection depends on where the light passes, so equation~(\ref{eq:lens}) is non-linear and one source position can satisfy it at several $\boldsymbol\theta$; those solutions are the multiple images. Whether a lens can produce them depends on how its projected surface density compares with a critical value, expressed through the convergence
+\begin{equation}\label{eq:kappa}
+\kappa(\boldsymbol\theta)=\frac{\Sigma(\boldsymbol\theta)}{\Sigma_{\rm cr}},\qquad \Sigma_{\rm cr}=\frac{c^2}{4\pi G}\,\frac{D_{\rm s}}{D_{\rm l}D_{\rm ls}},
+\end{equation}
+where $D_{\rm l}$, $D_{\rm s}$ and $D_{\rm ls}$ are the angular-diameter distances to the lens, to the source and between them. For an isolated, non-singular lens, $\kappa>1$ somewhere in the lens plane is sufficient for some source position to be multiply imaged; it is not necessary, because external shear from the lens's environment can produce multiple images where $\kappa<1$ everywhere (Subramanian and Cowling, 1986). In practice the condition confines galaxy-scale strong lensing to the most massive early-type galaxies that happen to lie close to the line of sight to a background source.
+
+\para{The deflector model.} Every simulated deflector is a singular isothermal ellipsoid (SIE; Kormann et al., 1994; Keeton, 2001) with external shear. Lensing and stellar dynamics agree that the total density profiles of massive early-type galaxies are close to isothermal inside the Einstein radius (Koopmans et al., 2006; Treu, 2010). For axis ratio $q$, no core and the major axis along $x$,
+\begin{equation}\label{eq:sie}
+\kappa(x,y)=\frac{\tE}{2\sqrt{q^2x^2+y^2}},
+\end{equation}
+and the deflection follows analytically,
+\begin{equation}\label{eq:alpha}
+\alpha_x=\frac{\tE}{\sqrt{1-q^2}}\arctan\!\left(\frac{\sqrt{1-q^2}\,x}{\psi}\right),\qquad
+\alpha_y=\frac{\tE}{\sqrt{1-q^2}}\,{\rm arctanh}\!\left(\frac{\sqrt{1-q^2}\,y}{\psi}\right),
+\end{equation}
+with $\psi=\sqrt{q^2x^2+y^2}$. As $q\to1$ both reduce to $|\boldsymbol\alpha|=\tE$, and unit tests check the ray tracer against this limit. Neighbouring galaxies and line-of-sight structure are folded in as an external shear. Substructure inside the deflector is not modelled.
+
+\subsection{The Einstein radius and its convention}\label{sec:thetaE}
+
+For a round deflector with the source exactly behind it, the image is a ring of angular radius
+\begin{equation}\label{eq:thetaE}
+\tE=\left[\frac{4GM(<\tE)}{c^2}\,\frac{D_{\rm ls}}{D_{\rm l}D_{\rm s}}\right]^{1/2}.
+\end{equation}
+For the massive early-type galaxies that dominate known samples it is about an arcsecond: SLACS quotes a median of 1.17\as\ over 0.69--1.78\as\ for its secure systems (Bolton et al., 2008). That is also roughly the width of the atmospheric blur in ground-based imaging (Section~\ref{sec:seeing}).
+
+Once the deflector is flattened there is no ring to measure, and $\tE$ becomes a matter of convention. For an SIE the shear equals the convergence at every point, so the tangential critical curve is the contour $\kappa=1/2$; with the normalisation of equation~(\ref{eq:sie}) it is an ellipse with semi-minor axis $\tE$ and semi-major axis $\tE/q$. The curve is exactly an ellipse only without external shear; the shear our simulator adds ($|\gamma|\lesssim0.1$) distorts it slightly, and the label is defined by the SIE alone. The area-equivalent radius, the radius of the circle with the same area as the critical curve, is $\theta_{\rm E}^{\rm eff}=\tE/\sqrt q$. Model~\mS\ is trained on the semi-minor axis, Doppel on the area-equivalent radius; a network reproduces the convention of its training labels, so its output must be converted before it is compared with radii quoted in another convention.
+
+\subsection{What the atmosphere does to an arcsecond}\label{sec:seeing}
+
+The Legacy Surveys deliver a point spread function of about 1.2\as\ FWHM, sampled at 0.262\as\ per pixel. A ring with $\tE=1.2$\as\ has a radius equal to one seeing FWHM, so the whole system is about two resolution elements across. Convolution leaves not a ring but a faintly brightened annulus pressed against the galaxy's own light. Below roughly $\tE\approx1.3$\as\ the lensed images lie within about one FWHM of the deflector centroid and are hard to separate from its light. This is a practical limit for searches of imaging at this resolution and depth, not an absolute one: subtracting a model of the deflector, modelling the PSF explicitly, deeper or sharper imaging and spectroscopic selection all recover such systems, and SLACS itself was found in spectra. How much of the limit a given method recovers is an empirical question (Section~\ref{sec:rqc}).
+
+\subsection{Two statistical frameworks}\label{sec:stats}
+
+\para{Detection is a ranking problem.} With prevalence $\pi$ of lenses in the target population, the purity of a candidate list is
+\begin{equation}\label{eq:purity}
+P=\frac{{\rm TPR}\,\pi}{{\rm TPR}\,\pi+{\rm FPR}\,(1-\pi)}.
+\end{equation}
+At ${\rm TPR}=0.67$ and ${\rm FPR}=0.006$, equation~(\ref{eq:purity}) gives $P\simeq0.10$ for $\pi=10^{-3}$ and $P\simeq0.011$ for $\pi=10^{-4}$: even a good classifier returns a list that is mostly false positives, so human inspection is part of the instrument. These figures assume that the false-positive rate measured on held-out test galaxies holds on the sky, which Section~\ref{sec:search} tests. We therefore always quote completeness at a stated false-positive rate. We also report the area under the ROC curve, ${\rm AUC}=P(s_{\rm lens}>s_{\text{non-lens}})$, which measures ranking quality without a threshold (Hanley and McNeil, 1982; Fawcett, 2006), alongside completeness rather than instead of it, since AUC weights every false-positive rate equally, including rates at which nobody would run a search (Saito and Rehmsmeier, 2015). A classifier trained on a re-weighted sample does not emit a calibrated posterior for the sky, so we treat its output as a ranking statistic.
+
+\para{Regression needs an error bar that varies.} Measuring $\tE$ is easy for a bright, well-separated ring and close to impossible for a faint arc blended into its deflector. Both models therefore predict a mean $\mu$ and a variance $s^2$ for each system and are trained under the Gaussian negative log-likelihood (Nix and Weigend, 1994),
+\begin{equation}\label{eq:nll}
+\mathcal L_\theta=\frac12\left[\frac{(\mu-t)^2}{s^2}+\ln s^2\right],
+\end{equation}
+against a target $t$. If the variances are honest, the standardised residual $z=(\theta_{\rm pred}-\theta_{\rm true})/\sigma_{\rm pred}$ has unit dispersion, and discarding the systems the network flags as uncertain should improve the precision of those that remain.
+%% ---- v5_s3_data ----
+\section{Data}\label{sec:data}
+
+A CNN learns whatever separates its two classes most easily. If anything other than lensing morphology separates them (colour, brightness, image source, the host-galaxy population) the network will learn that instead, score well on held-out data built the same way, and fail on the sky. This section describes the data of both models and the samples used to judge them (Table~\ref{tab:data}).
+
+\begin{table}[t]
+\caption{The data. Model~\mS's simulated splits derive from 1,501 SDSS-selected parent galaxies, each contributing three simulated lenses and one companion-injected negative (plus SLACS grade-X systems). Doppel's stamp bank derives from 7,054 parents and contains simulated lenses, real candidates, plain galaxies and look-alikes. Splits are by parent galaxy. Model~\mS\ never uses the real-lens samples for training, model selection or threshold choice; Section~\ref{sec:proto} sets out how Doppel used them.}\label{tab:data}
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.0cm}r>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+\textbf{Set} & \textbf{Content} & \textbf{Stamps} & \textbf{Use}\\
+\midrule
+Model \mS, train / val. / test & 3:1 simulated lenses : companion negatives & 4,217 / 952 / 877 & fitting / checkpoint and thresholds / simulated evaluation\\
+Doppel, train & 19,552 simulated lenses, 1,385 real candidates, 25,127 negatives & 46,064 & fitting\\
+Doppel, validation & 3,228 simulated, 274 real candidates, 5,513 negatives & 9,015 & checkpoint, calibration, thresholds\\
+Doppel, test & 3,093 simulated lenses; 5,286 negatives, 998 of them plain galaxies & 8,379 & simulated evaluation; negatives for every real-lens AUC\\
+\midrule
+Huang et al. (2021), score $\ge3$ & lens candidates, imaging selection & 407 & benchmark (reused)\\
+SLACS grade A & lenses, spectroscopic selection & 68 & benchmark\\
+CASTLES & lensed quasars & 12 & out-of-distribution benchmark\\
+BELLS, HST-confirmed & lenses, spectroscopic selection & 24 & independent test, scored once\\
+Search sample & unused SDSS-selected galaxies & 11,540 & search and blind grading\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Imaging and target galaxies}
+
+Targets come from the SDSS DR16 spectroscopic catalogue (York et al., 2000; Gunn et al., 2006; Eisenstein et al., 2011; Ahumada et al., 2020). Model~\mS's 1,501 parent galaxies have $0.15<z_{\rm spec}<0.35$ and $r<18.5$, resembling the SLACS deflectors; they turned out to be 70 per cent at right ascension 0--$30^\circ$, because the catalogue query returned its first rows rather than a random sample. For Doppel the catalogue was queried in right-ascension slices across the footprint and extended to luminous red galaxies at $z\sim0.5$ and $r\sim20.5$, giving 18,294 galaxies, of which 5,553 new parents passed the quality gates and joined the 1,501 of model~\mS. All images are FITS cutouts from the DESI Legacy Imaging Surveys DR9 in $g$, $r$ and $z$ at the native 0.262\as\ per pixel, stored as $96\times96$-pixel (25.2\as) arrays in nanomaggies (1 nanomaggy $=3.631~\mu$Jy). We use FITS rather than the service's JPEG cutouts because those are stretched and quantised to 8 bits, which puts a realistic arc below one quantisation unit. A stamp is kept only if a source is detected within 2\as\ of the centre at $\ge8\sigma$ ($\ge5\sigma$ for real lenses), at most 20 per cent of pixels are exactly zero, and all pixels are finite.
+
+\subsection{Real-lens samples}\label{sec:realsamples}
+
+The real-lens samples have deliberately different selection functions. SLACS (Bolton et al., 2006, 2008) found candidates as second-redshift emission lines in SDSS spectra and confirmed them with HST imaging; the 68 grade-A systems that pass the gates form a sample, with published SIE radii of median 1.17\as\ (0.69--1.78\as), and 42 grade-X systems (ruled out by imaging) serve as hard negatives. The Huang et al. (2021) catalogue lists 1,312 Legacy Surveys candidates found by a residual network and given a mean visual-inspection score (2 to 4 in the catalogue); the 415 scored at least 3, of which 407 pass the gates, form an imaging-selected sample at the resolution of our training data. They are candidates, not confirmed lenses: 27 of the 407 have since been confirmed with HST imaging (Huang et al., 2026), and the rest have not been followed up. Because they were found by a CNN, this sample may favour lenses that CNNs find easy. CASTLES (Mu\~noz et al., 1998) contributes 12 lensed quasars; since the simulator of model~\mS\ produces no point-like images, for that model they are an out-of-distribution test. All catalogue positions are queried programmatically from VizieR (Ochsenbein et al., 2000).
+
+A fourth sample was added in this revision because the first three have all been used to judge the models (Section~\ref{sec:proto}). It consists of the 25 BELLS lenses confirmed with HST imaging (Brownstein et al., 2012), selected, like SLACS, from second-redshift emission lines, here in BOSS spectra (Dawson et al., 2013; Smee et al., 2013), with deflectors at redshift $\sim0.5$; positions are from the compilation of Shu et al. (2018). Its selection rules were written down and fixed before any system was scored. A system is excluded if it lies within 20\as\ of any real training lens, any entry of the catalogues Doppel trains or is tested on, any SLACS or CASTLES system, any parent galaxy of either model or any search galaxy, or if its stamp cross-correlates with a training or evaluation stamp centred within 60\as. One system was excluded, a galaxy that Doppel had used as a parent, and so as a negative; the remaining 24 pass the gates. We first planned to use the 51 HST-confirmed lenses of the DESI Strong Lens Foundry (Huang et al., 2026), but all 51 lie within 20\as\ of objects already in our data.
+
+\subsection{Search sample}\label{sec:searchsample}
+
+The search sample is every galaxy of Doppel's 18,294-galaxy catalogue query that is not within 3\as\ of a parent of either model or of model~\mS's earlier held-out set: 12,634 galaxies. Known lenses were not removed, so that recovering them is a check. Of the 12,634, 11,540 passed the gates (961 downloads failed, 98 lay outside the imaging footprint and 35 had no central source). The search, its thresholds, review budget and grading rule were fixed in a protocol written before any search galaxy was scored (Section~\ref{sec:search}).
+
+\subsection{Simulated lenses}\label{sec:sims}
+
+Real lenses are too few to train on alone, so the positive class is mainly simulated. Every simulated positive is a \textit{real} galaxy stamp with a ray-traced lensed source added, so background, noise, neighbours and deflector are all real. The deflector is an SIE with external shear (Section~\ref{sec:lenseq}); the source is an elliptical S\'ersic profile (Ciotti and Bertin, 1999), for Doppel also with star-forming clumps or a point-like quasar. The lens equation is solved on a supersampled grid, block-averaged to native pixels and convolved with a Gaussian PSF of about 1.2\as. Einstein radii and axis ratios are drawn uniformly, so that performance can be measured with similar numbers of systems in every bin; this is an experimental choice, not a claim about the real population. The arc's peak surface brightness is set relative to the deflector's, not to the sky noise,
+\begin{equation}\label{eq:amp}
+A=\max\left(C\,I_{\rm defl,peak},\;S\,\sigma_{\rm sky}\right),
+\end{equation}
+following Petrillo et al. (2017), who set the source peak at 2--20 per cent of the deflector peak.
+
+\para{Realism.} Whether the simulated arcs resemble real ones was not measured when model~\mS\ was trained. Measuring the non-axisymmetric excess light at 1--4\as\ in the same way on real and simulated stamps, the 404 of the 407 Huang et al. (2021) candidates that have a detectable excess (at least four pixels above $3\sigma$) have median excess colours $g-r=+1.11$ and $r-z=+0.86$ at a median significance of 51; the simulations behind model~\mS\ have $-0.11$, $+0.04$ and 195. Its arcs were far bluer than real arcs (median excess $g-r$ of $-0.11$ against $+1.11$) and about four times too prominent, and its injected companions shared those colours. Doppel's simulations draw source colours and contrasts to match the measured distributions ($+1.10$, $+0.78$ and 79) and cover area-equivalent Einstein radii of 0.5--3.5\as. The population they were matched to is the Huang evaluation sample itself. Measured the same way, the 1,645 of the 1,659 real training lenses (Section~\ref{sec:neg}) that have a detectable excess (at least four pixels above $3\sigma$), all disjoint from every evaluation set, have a bluer excess, $g-r=+0.82$ (95 per cent interval 0.77--0.85). The measured excess also includes deflector light that the azimuthal model leaves behind, so it approximates the arc colour rather than measuring it. Section~\ref{sec:rqb} tests whether this calibration flattered the simulation-only results.
+
+\subsection{Negatives and real positives}\label{sec:neg}
+
+\para{Model \mS.} Each parent contributes both classes: the negative is the same stamp carrying one or two unlensed companions at the arcs' radii (0.5--3\as), with the same colour distribution, brightness scaling and PSF as the arcs. The intended difference is morphology; colour, brightness and radius are matched in distribution rather than pair by pair. Every negative of model~\mS\ therefore carries an injected companion, and its training set contains no example of the commonest object on the sky, a massive galaxy with nothing beside it.
+
+\para{Doppel.} The negatives are plain galaxies with nothing injected; unlensed companions whose colours can differ from the arcs'; seven procedural look-alikes (spiral, ring, tidal feature, edge-on disc, merger with a real galaxy, saturated star, point source); and real Galaxy Zoo DECaLS spirals, edge-on discs, mergers and artefacts (Walmsley et al., 2022). The positives are simulated lenses plus 1,659 real candidates from Huang et al. (2020), Jacobs et al. (2019) and the part of Huang et al. (2021) scored below 3, weighted by grade, after removing anything within 5\as\ of an evaluation lens. These candidates share the selection of the Huang test sample, though not its objects. Parent-derived stamps are re-weighted so that their deflectors match those of the real training lenses.
+
+\subsection{Preprocessing and splits}\label{sec:prep}
+
+Stamps are cropped to the $64\times64$-pixel (16.8\as) network input and never resampled. Each band is normalised by its own sky and compressed with an inverse hyperbolic sine,
+\begin{equation}\label{eq:stretch}
+z=\frac{x-{\rm median}(x)}{\sigma},\qquad \sigma=\max\left(1.4826\,{\rm MAD}(x),\,\sigma_{\rm floor}\right),\qquad x'=\frac{{\rm asinh}(z/Q)}{{\rm asinh}(z_{\max}/Q)},
+\end{equation}
+with $Q=3$ and $z_{\max}=60$. The noise floor $\sigma_{\rm floor}$ matters. Model~\mS\ used 0.5, a value set when stamps were 8-bit images; in nanomaggies the sky noise is 0.003--0.03, so the floor exceeded it in every stamp, the divisor became a constant, absolute flux and raw colour reached the network, and a $10\sigma$ feature meant to map to 0.52 of the input range mapped to 0.005--0.05. Model~\mG\ corrects the floor to $10^{-6}$ (Section~\ref{sec:models}); Doppel has no floor at all, so scaling any band's flux leaves its input exactly unchanged, and it stores every preprocessing constant in its checkpoints. During training each stamp receives a random element of the dihedral group $D_4$, a random crop offset of up to $\pm4$ pixels and a small amount of Gaussian noise. Each parent galaxy is assigned to one split by hashing its name (boundaries 0.70 and 0.85), so all stamps derived from a galaxy fall in the same split.
+%% ---- v5_s4_models ----
+\section{Models}\label{sec:models}
+
+\subsection{Model \mS: the simulation-only baseline}\label{sec:modelS}
+
+Model~\mS\ is a compact residual CNN with 493,667 parameters (\ref{app:net}). A $3\times3$ stem lifts the stretched $(z,r,g)$ stamp to 32 channels, four residual stages (He et al., 2016) of width 32, 64, 96 and 128 each end in $2\times2$ max-pooling, and global average pooling feeds two linear heads: a lens logit, and a mean and log-variance for the Einstein radius. Training minimises a class-weighted cross-entropy plus the likelihood of equation~(\ref{eq:nll}) over the positives, with AdamW (Loshchilov and Hutter, 2019), a cosine schedule and a 70-epoch budget. The production system keeps two checkpoints from one seed: one selected on validation AUC for detection and one selected on validation $\tE$ error for regression. At inference each cutout is scored in all eight $D_4$ orientations and the scores are averaged. Thresholds are set on the 241 validation negatives: 0.517 and 0.739 for 10 and 1 per cent false positives with $D_4$ averaging (0.792 at 1 per cent without it). With so few negatives the 1 per cent threshold is fixed by roughly the third-highest negative score.
+
+\para{Model \mG.} Model~\mG\ is an ablation of model~\mS\ that changes only the stretch floor, from 0.5 to $10^{-6}$ (Section~\ref{sec:prep}). It is trained twice (seeds 1234 and 7) with the repository code. It is part of an ablation of six configurations whose other arms changed nothing beyond the seed spread (\ref{app:abl}).
+
+\subsection{Doppel}\label{sec:doppel}
+
+Doppel is a residual CNN with anti-aliased downsampling (Zhang, 2019) and squeeze-and-excitation, 1,204,313 parameters and 17 outputs: the lens logit; the area-equivalent Einstein radius, axis ratio, ellipticity and shear components and arc signal-to-noise, each with its own uncertainty; and a four-way configuration class. Three members (seeds 1234, 7 and 42) are trained for 90 epochs with exponential weight averaging, and point-source look-alikes are sampled three times as often as the other procedural classes. Each member is selected on validation data by the mean of the deflector-matched AUC of the real validation lenses and the completeness at 1 per cent false positives for all and for real lenses (selected epochs 89, 76 and 89), and the three outputs are averaged. Scores are Platt-scaled on validation data. Thresholds are set on the 5,513 validation negatives: 0.681, 0.895 and 0.965 for 10, 1 and 0.1 per cent false positives, called the candidate, high and very-high bands.
+
+\para{Releases and model choice.} The principal model is release v2.3. Earlier releases trained for 40 and 60 epochs. Two changes were then tried on one seed and judged on validation data only: 90 epochs, and sampling point sources three times as often. Release v2.3 uses both. The rule for adopting it was fixed before its test results were seen (at least one headline measure better beyond noise and none worse), but it was applied to the same test stamps that had judged the earlier releases, and an earlier test result had motivated trying 90 epochs (Section~\ref{sec:proto}). v2.3 improved the matched AUC on the Huang and SLACS samples and rejected more point-source look-alikes; it ranked the twelve lensed quasars somewhat worse, a cost the rule did not cover, plausibly because suppressing point-like look-alikes also suppresses lensed quasars. The controlled experiment of Section~\ref{sec:rqb} retrains the 40-epoch recipe of an earlier release, so that its arms can be compared with that release's historical simulation-only variant.
+
+\subsection{Uncertainty on the Einstein radius}
+
+For the Einstein radius the two components of uncertainty are kept separate and then combined,
+\begin{equation}\label{eq:unc}
+\sigma^2_{\tE}=\frac1{N_v}\sum_{i=1}^{N_v}s_i^2+{\rm Var}_i(\mu_i),
+\end{equation}
+the first term being the network's own heteroscedastic (aleatoric) estimate and the second the scatter of the predicted mean across the $N_v$ test-time views. The second term measures sensitivity to the test-time transformations; it is not a complete epistemic uncertainty, because it omits the variation between independently trained networks, which can be large on real lenses (Section~\ref{sec:rqb}).
+%% ---- v5_s5_protocol ----
+\section{Evaluation protocol}\label{sec:proto}
+
+Two rules govern comparisons. First, a set used to judge a model is not used to train it, select its checkpoint or set its threshold: training uses the training split, checkpoints and thresholds use the validation split, and the frozen model is then applied to the simulated test split and to the real-lens samples. Second, controlled comparisons change one factor at a time with data, seeds and every other setting held fixed. Models~\mS\ and \mG\ and every arm of the controlled experiment obey the first rule. The development of Doppel did not obey it fully, in the ways set out next.
+
+\para{Pre-specified protocols.} The protocols of the controlled experiment, the search and the independent sample were written before the runs or the scoring they govern, and they are recorded, with dated amendments, in the project's protocol files and decision log (\texttt{docs/paper\_rev5/}). They were not deposited with a timestamping registry, so their timing rests on the project's own records; we call them pre-specified rather than pre-registered.
+
+\para{How the real samples were used.} Five departures affect the Doppel results, and each is stated where the affected numbers appear.
+\begin{enumerate}
+\item \textit{Reuse for release choice.} The same test stamps judged successive releases, a test result for one release motivated the training budget of the next, and v2.3 was adopted by comparing test results (Section~\ref{sec:doppel}). The Huang, SLACS and CASTLES results for v2.3 are therefore benchmark results, not results on untouched test sets, and their intervals do not include the effect of that reuse.
+\item \textit{Shared selection.} Doppel trains on real candidates from Huang et al. (2020), Jacobs et al. (2019) and the lower-scored part of Huang et al. (2021). They are different objects from the Huang test candidates but were found by the same kind of CNN search in the same imaging, so a gain on that test sample from real training lenses can partly be a gain in reproducing that selection. Section~\ref{sec:rqb} measures this.
+\item \textit{One duplicated lens.} Training candidates within 5\as\ of an evaluation lens were removed, but one Huang test candidate (DESI-024.5974$-$28.7358) is the same group-scale system as a Jacobs et al. (2019) training candidate (DES~J0138$-$2844), catalogued on galaxies 5.6\as\ apart. Without it the matched AUC of v2.3 on the Huang sample is unchanged (0.922, 95 per cent interval 0.901--0.940, 406 lenses) and its validation-fixed completeness moves from 66.6 to 66.5 per cent. Results below include it unless stated.
+\item \textit{Lenses among the negatives.} Six of Doppel's 7,054 parent galaxies (0.1 per cent) lie within 5\as\ of a published lens or candidate, five in the training split and one in the test split. Two are confirmed lenses, so Doppel was trained on two real lenses labelled as non-lenses. The rate is too small to change any result.
+\item \textit{Calibration on the evaluation sample.} The source colours of Doppel's simulations were tuned to match the Huang test candidates (Section~\ref{sec:sims}). For a simulation-only model the population that calibrated the simulator was therefore the population that evaluated it. A controlled arm recalibrated on lenses disjoint from every evaluation set measures what this did.
+\end{enumerate}
+The BELLS sample is affected by none of these. It was selected under rules fixed before scoring, scored once with frozen models, and used for no decision; it is the only clean test of this kind in the paper, and with 24 lenses its intervals are wide. The 27 Huang test candidates since confirmed with HST imaging give a confirmed subset of the reused benchmark.
+
+\para{Negative sets.} The real samples contain no non-lenses of their own, so every real-lens AUC is computed against negatives from the simulated test splits, and the choice of negatives changes the answer. The \textit{companion negatives} are model~\mS's 226 test negatives: 217 real galaxies carrying an injected unlensed companion and 9 SLACS grade-X systems. The \textit{plain} negatives are the 998 plain galaxies of Doppel's test split, real massive galaxies as observed. The \textit{matched} negatives are the same 998 galaxies re-weighted, by a logistic model of four measurable deflector properties (core $z$ magnitude, core $g-z$ and $r-z$ colours and central significance, from the central $7\times7$ pixels), towards the distribution of each lens sample, with weights capped at 20 times the mean. The \textit{deflector-only model} is a logistic regression on the same four descriptors, trained on the real training lenses against training-split plain galaxies; it sees no arc. Matching is incomplete for some samples (\ref{app:match}), so the deflector-only AUC against the same weighted negatives, not 0.5, is the reference for a matched AUC. That comparison was added after the analysis plan was fixed and is labelled post hoc wherever it is used.
+
+\para{Two kinds of completeness.} The \textit{validation-fixed} completeness applies the threshold chosen on the validation split and is the operational number: the false-positive rate it realises on another set is whatever it turns out to be. The \textit{ROC-read} completeness is read from an evaluation set's own ROC curve at exactly a given false-positive rate. It describes the shape of the curve but uses test negatives to place the threshold, and at 1 per cent against the 998 plain galaxies it is fixed by about ten of them. A completeness quoted without qualification is validation-fixed, and every ROC-read value is labelled.
+
+\para{Uncertainties.} Sampling uncertainty is estimated with Wilson score intervals (Wilson, 1927) for proportions and with a stratified bootstrap (Efron, 1979; 2,000 resamples of lenses and negatives) for AUC. Intervals are 95 per cent for the headline results and for every comparison between models, which use a paired bootstrap of the difference; descriptive intervals from the analysis of model~\mS\ in \ref{app:s} are 68 per cent where stated. The bootstrap resamples stamps; simulated lenses that share a parent galaxy are correlated, so intervals on simulated test metrics are somewhat too narrow, while the real-lens samples have one stamp per system. Training variability is estimated from two seeds for the ablation and three for Doppel and each controlled arm. A difference whose interval includes zero is reported as not resolved, never as no difference; two results are called equivalent only if the whole 95 per cent interval of their difference lies within a margin fixed in advance ($\pm0.02$ in AUC for the controlled experiment). The pre-specified contrasts are few and were fixed before the runs; the many other comparisons are descriptive and are not corrected for multiplicity, so an interval that only just excludes zero should be read with that in mind.
+
+\subsection{Software and AI assistance}\label{sec:ai}
+
+The analysis software is written in Python with NumPy, SciPy, scikit-learn, Astropy, astroquery, PyTorch and Matplotlib, and the manuscript in \LaTeX. The Claude Code agent (Anthropic; Claude Opus models, mainly Claude Opus~5.5) was used to update the project's original code, written about a year earlier, to current CNN practice, and to run and analyse the training, evaluation and search reported here under the authors' direction. It was also used to check and revise the authors' earlier manuscript so that it reports the improved model and the new results, and to plot the graphical abstract from those results. The research questions and design decisions are the authors', the visual grading was done by the authors themselves, and the authors reviewed and approved all of the text. Every result was checked: the protocols were fixed before the runs they govern (Section~\ref{sec:proto}), every quoted number is recomputed from the stored outputs by a script (\texttt{docs/paper\_rev5/scripts/number\_check.py}), regression tests confirm that the frozen models are unchanged (\texttt{tests/test\_frozen.py}), and every reference was checked against its Crossref or publisher record.
+%% ---- v5_s6_rqa ----
+\section{RQ1: what a real-lens AUC measures}\label{sec:rqa}
+
+\subsection{Model \mS: a good score against the wrong negatives}\label{sec:rqa_s}
+
+\begin{table}[t]
+\caption{Model~\mS\ (detection checkpoint, no test-time averaging) against its own companion negatives. AUC intervals are 68 per cent bootstrap intervals. TPR@1\% and TPR@10\% are ROC-read against the 226 companion negatives; chance values are 0.010 and 0.100. Results for model~\mG\ and the ablation are in \ref{app:abl}.}\label{tab:head}
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Sample} & \textbf{ROC AUC} & \textbf{AP} & \textbf{TPR@1\%} & \textbf{TPR@10\%}\\
+\midrule
+Simulated test lenses (651) & $0.951^{+0.007}_{-0.006}$ & 0.984 & 0.685 & 0.871\\
+Huang et al. (2021) (407) & $0.740^{+0.026}_{-0.024}$ & 0.761 & 0.015 & 0.115\\
+CASTLES quasars (12) & $0.648^{+0.063}_{-0.065}$ & 0.084 & 0.000 & 0.083\\
+SLACS grade A (68) & $0.564\pm0.035$ & 0.240 & 0.000 & 0.044\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Model~\mS\ passed every test we first set it (Table~\ref{tab:head}): an AUC of 0.951 on simulated test lenses, a lens that outscores its own companion-injected twin in 94 per cent of matched pairs, and an AUC of 0.740 on the 407 imaging-selected candidates. The last figure did not mean what it appeared to. Its ROC-read completeness on those candidates is 0.015 at 1 per cent and 0.115 at 10 per cent false positives, no better than chance, and the curve gains most of its area in a steep rise near a false-positive rate of 0.35 (\ref{app:s}, Fig.~\ref{fig:roc}): real lenses receive middling scores, above the many companion negatives the network rejects confidently but below the ones it finds lens-like. At its validation-fixed 1 per cent threshold (0.792, no averaging) it recovers 0 of 68 SLACS lenses, 0 of 12 quasars and 1 per cent of the Huang candidates (1.7 per cent with $D_4$ averaging, Table~\ref{tab:v2head}).
+
+Against ordinary galaxies the AUC disappears (Table~\ref{tab:v2head}). Model~\mS\ ranks the Huang candidates above the 998 plain test galaxies with AUC 0.518, and above matched galaxies with 0.500 (95 per cent interval 0.455--0.543). Its 0.74 came from two places. Part was the host-galaxy population: the deflector-only model, which sees no arc, separates the Huang candidates from the companion negatives with AUC 0.900, better than model~\mS\ does. The rest was the synthetic companions, which the network had learned to reject and which no real galaxy resembles. For SLACS and BELLS the plain AUCs of model~\mS\ are below chance (0.289 and 0.362), because their deflectors differ from ordinary galaxies in the opposite direction. The simulated arcs of model~\mS\ were also unrealistic, 1.2 magnitudes too blue and four times too prominent (Section~\ref{sec:sims}), and its matched pairs compared arcs with companions of the same unrealistic colour; with realistic companions the same model separates a lens from its twin in only 59 per cent of pairs.
+
+\subsection{A probe, not a metric, found the next defect}\label{sec:rqa_probe}
+
+Perturbing the test stamps in ways that carry no lensing information, following the sensitivity probes of Jacobs et al. (2022), showed that model~\mS\ responded to absolute flux and colour: doubling or halving the brightness cost 0.016--0.018 in AUC and moved a typical score by 0.10, and reddening or bluening cost 0.073 and 0.033 (\ref{app:s}). Neither should matter to a detector that works from significance above the local noise. Both traced to the stretch floor (Section~\ref{sec:prep}), which turned the normalising divisor into a constant. We reached this diagnosis from the probe rather than from reading the code. Correcting only the floor (model~\mG, re-run with the repository code over two seeds) raises the simulated AUC from 0.943 to 0.988 and the matched AUC on the Huang candidates from 0.50 (the baseline re-run gives the same) to 0.66 (SD 0.05), without any change to the simulations; the ROC-read completeness at 1 per cent false positives on plain galaxies rises from 3 to 14 per cent. That 0.66 is, however, what the deflector-only model reaches on the same weighted galaxies (0.661; Section~\ref{sec:rqa_doppel}, post hoc): the correction removed a defect, but it did not by itself give model~\mG\ lens signal beyond the deflector population. Doppel, whose stretch has no floor, shows no score change, to floating-point precision, under the same perturbations. The invariance has a price: Doppel cannot see absolute colour, which for real arcs carries information, and we have not measured what that costs.
+
+\subsection{Doppel against real galaxies}\label{sec:rqa_doppel}
+
+\begin{table}[t]
+\caption{Real lenses ranked against the 998 plain galaxies of Doppel's test split, with $D_4$ averaging. AUC with 95 per cent stratified bootstrap intervals (2,000 resamples; given for the plain AUC of Doppel and every matched AUC). ``Comp.\ neg.''\ are model~\mS's 226 companion negatives. ``Deflector only'' is the model that sees only the four deflector descriptors; its matched AUC, not 0.5, is the reference for a matched AUC (post hoc). ESS is the Kish effective number of matched galaxies. Completeness is validation-fixed: each model's threshold flags 1 per cent of its own validation negatives (0.739 for model~\mS, 0.895 for Doppel) and flags 0.70 and 0.60 per cent of the plain test galaxies. Scripts: \texttt{headline\_ci95.py}, \texttt{deflector\_only\_matched.py}.}\label{tab:v2head}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Model \mS, AUC}} & \multicolumn{2}{c}{\textbf{Deflector only}} & \multicolumn{2}{c}{\textbf{Doppel v2.3, AUC}} & \multicolumn{2}{c}{\textbf{Completeness}}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+\textbf{Lens sample} & \textbf{ESS} & comp.\ neg. & plain & matched & plain & matched & plain & matched & \mS & Doppel\\
+\midrule
+Huang et al. (2021), 407 & 296 & 0.737 & 0.518 & $0.500^{+0.043}_{-0.045}$ & 0.834 & 0.661 & $0.930^{+0.017}_{-0.017}$ & $0.922^{+0.019}_{-0.020}$ & 1.7\% & 66.6\%\\
+CASTLES quasars, 12 & 188 & 0.656 & 0.430 & $0.486^{+0.165}_{-0.170}$ & 0.508 & 0.515 & $0.794^{+0.154}_{-0.178}$ & $0.781^{+0.161}_{-0.196}$ & 0/12 & 6/12\\
+SLACS grade A, 68 & 477 & 0.553 & 0.289 & $0.442^{+0.066}_{-0.070}$ & 0.316 & 0.528 & $0.725^{+0.062}_{-0.065}$ & $0.750^{+0.060}_{-0.066}$ & 0.0\% & 5.9\%\\
+BELLS, 24 (indep.) & 103 & --- & 0.362 & $0.409^{+0.117}_{-0.120}$ & 0.960 & 0.783 & $0.913^{+0.049}_{-0.073}$ & $0.883^{+0.066}_{-0.082}$ & 0/24 & 5/24\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figures/Figure_1.pdf}
+\caption{ROC AUC of Doppel (v2.3) and model~\mS\ for each real-lens sample against five negative sets; error bars are 68 per cent bootstrap intervals (Table~\ref{tab:v2head} gives 95 per cent intervals). The green dashed line is the AUC of the deflector-only model against plain galaxies. The companion negatives carry synthetic companions far bluer than real arcs; they favour model~\mS\ and are the only set on which it overtakes Doppel for any sample (SLACS). The BELLS sample, added later and not scored against the companion sets, is in Table~\ref{tab:v2head} and Fig.~\ref{fig:headline}.}\label{fig:v2neg}
+\end{figure}
+
+\para{Matching and its reference.} Matching on the four deflector descriptors removes much of the difference in brightness and central significance between the lens samples and the plain galaxies, but not all of it. After weighting, the standardised mean differences of core $z$ magnitude, core $g-z$, core $r-z$ and log central significance are $+0.48$, $+0.38$, $+0.67$ and $-0.42$ for the Huang sample and $+0.42$, $-0.11$, $+0.74$ and $-0.35$ for BELLS, against $\le0.05$ in every descriptor for SLACS; the twelve quasars cannot be balanced (\ref{app:match}). The matched AUC is nonetheless stable: trimming the weights, dropping each descriptor in turn, dropping both colours, or replacing the weights by five-nearest-neighbour matching changes it by at most 0.009 for the Huang sample, 0.020 for SLACS and 0.021 for BELLS, and re-fitting the weights inside each bootstrap resample leaves every interval unchanged. Because balance is incomplete, the deflector-only model still separates the lenses from the matched galaxies, with AUC 0.661 for the Huang sample and 0.783 for BELLS (0.528 for SLACS and 0.515 for the quasars), and a matched AUC is judged against that. The deflector-only model is itself a simple population model, a quadratic logistic regression on four descriptors; a more flexible one would separate the samples at least as well, so the margins by which a network exceeds it are upper bounds on its lens signal beyond the population as these four descriptors describe it.
+
+That residual is population, not arc light leaking into the core descriptors. In a post hoc test, each of the 2,994 simulated test lenses was scored by the deflector-only model together with its own unlensed parent galaxy. The lens scores below its parent in 94 per cent of pairs (95 per cent interval 92--95, cluster bootstrap over parents), and in every bin of Einstein radius (below 1.3\as, 1.3--2\as\ and above 2\as), because arc light reaching the core makes it brighter and bluer, unlike the deflectors of real lenses. The leakage lowers the deflector-only AUC of simulated lenses against plain galaxies by 0.035 (0.030--0.039). So the deflector-only matched AUCs contain no lens signal through this route, and if real arcs leak as simulated ones do, the differences between a model and the deflector-only baseline overstate rather than understate the lens signal, by a few hundredths at most (\texttt{deflector\_arc\_leakage.py}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.86\textwidth]{figures/Figure_2.png}
+\caption{The deflector-only test. Matched AUC of model~\mS, of the deflector-only model and of Doppel for each real-lens sample, all against the same weighted plain test galaxies, with 95 per cent bootstrap intervals (Table~\ref{tab:v2head}; script \texttt{fig\_headline\_baseline.py}). The dotted line is chance. A network's lens signal is its height above the deflector-only model, not above 0.5. Doppel is clearly above it on the Huang and SLACS samples; on the 12 quasars and on the independent BELLS sample the paired difference is not resolved.}\label{fig:headline}
+\end{figure}
+
+\para{Three results.} First, model~\mS\ does not find real lenses (Section~\ref{sec:rqa_s}). Second, Doppel does. Against matched galaxies its AUC is 0.922 on the Huang candidates, 0.781 on the quasars and 0.750 on SLACS, above the deflector-only model on the same weighted galaxies by 0.26 (paired 95 per cent interval 0.22--0.30), 0.27 ($-0.03$ to $+0.56$) and 0.22 (0.14--0.30) (Fig.~\ref{fig:headline}). At its validation-fixed high threshold, which flags 0.60 per cent of plain test galaxies (6 of 998; Wilson interval 0.3--1.3) and 0.91 per cent of all 5,286 test negatives (0.7--1.2), it recovers 66.6 per cent of the Huang candidates (271 of 407; 61.9--71.0), 6 of the 12 quasars and 5.9 per cent of SLACS (4 of 68; 2.3--14.2). The 27 Huang candidates confirmed with HST imaging are recovered at 78 per cent (21 of 27; 59--89), against 66 per cent of the rest, so the benchmark is not inflated by its unconfirmed members. The three ensemble members alone give Huang AUCs of 0.929, 0.923 and 0.931 against plain galaxies, so seed variability is small beside the effect.
+
+Third, the independent BELLS sample, scored once after every decision above had been made, repeats the warning of the first result. Doppel recovers 5 of the 24 lenses at the high threshold (21 per cent; 9--40) and 13 at the candidate threshold; we predicted low completeness, as for SLACS, and it is low, though above the SLACS value. Its AUC against plain galaxies, 0.913 (0.840--0.963), should not be read at face value: the deflector-only model separates the same lenses from the same galaxies with AUC 0.960 (0.912--0.993), because BELLS deflectors, at redshift $\sim0.5$, are fainter, redder and of lower central significance than our plain galaxies. Against matched galaxies Doppel scores 0.883 (0.800--0.948), from an effective 103 of the 998 galaxies, and the deflector-only model still reaches 0.783 (0.661--0.895) against the same weighted galaxies. Doppel's lead over it, $+0.10$ (paired interval $-0.02$ to $+0.24$), is not resolved. On the one sample that no part of this work touched, we cannot show that Doppel ranks lenses better than their host population predicts.
+
+\begin{table}[t]
+\caption{Doppel's operating thresholds, set on validation negatives and applied unchanged: realised false-positive rates on the test split and validation-fixed completeness on each real sample. ``Hard'' negatives are all 5,286 test negatives, look-alikes included.}\label{tab:v2thr}
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Band} & \textbf{Val. FPR} & \textbf{Threshold} & \textbf{Test FPR, plain} & \textbf{Test FPR, hard} & \textbf{Huang} & \textbf{CASTLES} & \textbf{SLACS} & \textbf{BELLS}\\
+\midrule
+Candidate & 10\% & 0.681 & 4.9\% & 8.6\% & 80.8\% & 66.7\% & 22.1\% & 54.2\%\\
+High & 1\% & 0.895 & 0.6\% & 0.9\% & 66.6\% & 50.0\% & 5.9\% & 20.8\%\\
+Very high & 0.1\% & 0.965 & 0.2\% & 0.2\% & 49.1\% & 25.0\% & 2.9\% & 8.3\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.92\textwidth]{figures/Figure_3.pdf}
+\caption{Fraction of each look-alike class flagged as a lens at the threshold that flags 1 per cent of plain test galaxies (read on the test set, for each model), for Doppel and model~\mS. ``GZ'' classes are real Galaxy Zoo DECaLS objects; the others are procedural.}\label{fig:v2fp}
+\end{figure}
+
+\para{Look-alikes and pairs.} The 0.1 per cent band of Table~\ref{tab:v2thr} rests on fewer than ten validation negatives and should not be relied on. To compare the two models at a common operating point, the look-alike rates of Fig.~\ref{fig:v2fp} use for each model the threshold that flags exactly 1 per cent of plain test galaxies (read on the test set). Model~\mS\ flags 20 per cent of procedural rings, 9.4 per cent of real mergers and 8.3 per cent of real spirals; Doppel flags 0.9, 0 and 0 per cent of the same objects (the real merger and spiral samples have only 32 and 24 objects). Doppel's most frequent false positive is the procedural spiral, at 6.2 per cent, followed by point sources beside a galaxy (3.5 per cent), unlensed companions (2.9 per cent) and 2 of the 42 SLACS grade-X systems, against 0.9 per cent of plain galaxies. A simulated lens outscores its own plain parent in 92.8 per cent of pairs, but its unlensed-companion twin in only 78.3 per cent: when the companion has a realistic colour and brightness, a small arc and a blob beside the galaxy are often not distinguishable in this imaging. On the quasars, logistic regression on hand-crafted features of the excess light reaches a matched AUC of 0.846 and recovers 8 of the 12 at a 1 per cent false-positive rate read on the plain test galaxies, against 0.781 and 6 for Doppel at the same rate; for bright point-like images the network adds nothing over simple features. The expected calibration error is 0.022 after Platt scaling on a class-balanced sample, which says nothing about calibration at the prevalence of the sky.
+%% ---- v5_s7_rqb ----
+\section{RQ2: what transfers from simulations to real lenses}\label{sec:rqb}
+
+Doppel is trained partly on real lenses, so its results do not show what realistic simulations achieve on their own. An earlier version of this paper compared a simulation-only variant of the pipeline (two seeds, stopped after 35 epochs, matched AUC 0.675 on the Huang candidates) with release v2.1 (three seeds, 40 epochs, 0.898). That comparison changed the real training lenses together with the number of seeds and ensemble members, the training length, the checkpoint rule, the deflector re-weighting and the calibration, and its simulator had been tuned to the colours of the Huang evaluation sample (Section~\ref{sec:proto}). It could not show what the real lenses contribute, and overlapping intervals were not evidence that two models perform alike. We therefore ran a controlled experiment, under a protocol written down before the first run and amended only before any test result was seen (\texttt{docs/paper\_rev5/PROTOCOL\_controlled.md}).
+
+\para{Design.} Every arm retrains the Doppel network with the recipe of release v2.1 (40 epochs, cosine schedule, weight averaging, no early stopping, every epoch saved) on the same stamp bank and split, with seeds 1234, 7 and 42, on one GPU. Four arms form a $2\times2$ design in two factors: real candidates among the training positives (R) and deflector re-weighting of the negatives (W). Arm A has neither, AW only re-weighting (the weights are fitted to the deflector photometry of the real training lenses, whose images are not used), BnoW only real lenses, and B both, as in Doppel. Arm A20 is arm A with a 20-epoch budget fixed in advance, to test prospectively the early peak that the earlier simulation-only runs showed in retrospect. Arm A\_cal is arm A with the simulator recalibrated on lenses independent of every evaluation set: re-tuned by the same procedure to the real training lenses, the mean of the source-colour prior moves from $g-r=0.75$ to 0.196, and on the same 400 test simulations the measured excess colour moves from 1.00 to 0.77 (training lenses 0.82, Huang evaluation lenses 1.11). The value 0.196 is an empirical match, not a physical property of lensed sources, since the measured excess includes some deflector light. The same prior also sets the colours of the unlensed companions and of the procedural spirals and rings, so these negatives move with the arcs and the companions still match them in colour.
+
+Four checkpoint rules were fixed in advance: the last epoch (LAST, the primary rule, which uses no validation information); the epoch with the best simulated-validation score (SIM); the epoch with the best real-validation score (REAL), which uses real validation lenses from the training catalogues and is labelled as real-assisted wherever it appears; and the last epoch of arm A20 (FIXED20). Each arm is evaluated as a three-seed ensemble with $D_4$ averaging, against the 998 plain test galaxies with matching weights fitted to each lens sample; differences between arms use a paired bootstrap (2,000 resamples, 95 per cent intervals), and two arms are called equivalent only if the whole interval of their difference lies within $\pm0.02$. The primary endpoint is the matched AUC on the Huang candidates under LAST.
+
+Whether a model can be called simulation-only depends on four conditions: no real lens image among its training positives; no real lens used to select its checkpoint or set its threshold; no real lens observation used to calibrate its simulator; and a calibration population independent of the evaluation populations. Arms A and A20 meet the first two and fail the last two, because Doppel's simulator was tuned to the Huang evaluation sample. Arm A\_cal meets the first, second and fourth, but its simulator is still calibrated on real lenses, the training candidates. No arm meets all four, and none could without a simulator calibrated on something other than observed lenses.
+
+\begin{table}[t]
+\caption{The controlled experiment: three-seed ensembles under the LAST rule, $D_4$ averaging. Matched AUC against the 998 plain test galaxies; for the Huang sample the range over the three single seeds is given in brackets. Completeness is validation-fixed (each arm's threshold flags 1 per cent of its validation negatives; it flags 0.1--0.4 per cent of the plain test galaxies). v2.3 and the deflector-only model (matched AUC against the same weighted galaxies; Section~\ref{sec:rqa_doppel}) are shown for reference and are not part of the design. Scripts: \texttt{eval\_controlled.py}, \texttt{controlled\_vs\_deflector.py}.}\label{tab:v2sim}
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & & & \multicolumn{4}{c}{\textbf{Matched AUC}} & \multicolumn{2}{c}{\textbf{Completeness}}\\
+\cmidrule(lr){4-7}\cmidrule(l){8-9}
+\textbf{Arm} & \textbf{R} & \textbf{W} & \textbf{Huang (407)} & \textbf{SLACS} & \textbf{CASTLES} & \textbf{BELLS} & \textbf{Huang} & \textbf{BELLS}\\
+\midrule
+A & no & no & 0.665 [0.644, 0.689] & 0.711 & 0.824 & 0.835 & 4.7\% & 1/24\\
+AW & no & yes & 0.668 [0.648, 0.688] & 0.716 & 0.849 & 0.813 & 10.1\% & 3/24\\
+BnoW & yes & no & 0.913 [0.906, 0.916] & 0.731 & 0.865 & 0.813 & 52.8\% & 3/24\\
+B & yes & yes & 0.900 [0.893, 0.901] & 0.730 & 0.878 & 0.842 & 43.2\% & 3/24\\
+A20 (20 epochs) & no & no & 0.656 [0.636, 0.675] & 0.680 & 0.837 & 0.779 & 2.9\% & 0/24\\
+A\_cal (recalibrated) & no & no & 0.648 [0.632, 0.672] & 0.707 & 0.809 & 0.862 & 6.1\% & 1/24\\
+\midrule
+v2.3 (reference) & yes & yes & 0.922 & 0.750 & 0.781 & 0.883 & 66.6\% & 5/24\\
+Deflector only (reference) & --- & --- & 0.661 & 0.528 & 0.515 & 0.783 & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Pre-specified contrasts: difference in matched AUC between three-seed ensembles (LAST rule unless stated), with paired-bootstrap 95 per cent intervals. $^\dagger$ marks an interval entirely within $\pm0.02$ (equivalent); differences whose interval includes zero are not resolved.}\label{tab:contrasts}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Effect} & \textbf{Contrast} & \textbf{Huang (407)} & \textbf{SLACS (68)} & \textbf{CASTLES (12)} & \textbf{BELLS (24)}\\
+\midrule
+Real lenses & B $-$ AW & $+0.233$ [$+0.204$, $+0.264$] & $+0.014$ [$-0.004$, $+0.032$] & $+0.029$ [$-0.028$, $+0.099$] & $+0.029$ [$-0.005$, $+0.068$]\\
+ & BnoW $-$ A & $+0.248$ [$+0.215$, $+0.279$] & $+0.020$ [$+0.004$, $+0.039$] & $+0.040$ [$-0.019$, $+0.116$] & $-0.022$ [$-0.076$, $+0.029$]\\
+Re-weighting & AW $-$ A & $+0.003$ [$-0.013$, $+0.016$]$^\dagger$ & $+0.005$ [$-0.019$, $+0.029$] & $+0.024$ [$-0.054$, $+0.106$] & $-0.022$ [$-0.069$, $+0.020$]\\
+ & B $-$ BnoW & $-0.013$ [$-0.020$, $-0.006$]$^\dagger$ & $-0.001$ [$-0.023$, $+0.021$] & $+0.013$ [$-0.020$, $+0.048$] & $+0.029$ [$-0.014$, $+0.079$]\\
+Calibration & A\_cal $-$ A & $-0.017$ [$-0.037$, $+0.003$] & $-0.004$ [$-0.042$, $+0.035$] & $-0.015$ [$-0.098$, $+0.046$] & $+0.027$ [$-0.006$, $+0.066$]\\
+Budget & A20 $-$ A & $-0.009$ [$-0.026$, $+0.007$] & --- & --- & $-0.056$ [$-0.116$, $-0.003$]\\
+Rule (arm A) & REAL $-$ LAST & $+0.014$ [$+0.010$, $+0.018$]$^\dagger$ & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figures/Figure_4.pdf}
+\caption{Training trajectories of the controlled arms. Top: the simulated-validation selection score, the only signal a simulation-only run may stop on. Bottom: the deflector-matched AUC of the real validation lenses (training-catalogue candidates, disjoint from every evaluation set), logged but used by no simulation-only rule. Left: simulation-only arms, with the two runs of the earlier simulation-only variant (dashed). Right: the $2\times2$ design. Lines are three-seed means and bands span the seeds. A\_cal's simulated score is measured on its own recalibrated simulations and is not comparable with the others.}\label{fig:traj}
+\end{figure}
+
+Table~\ref{tab:v2sim} gives the arms and Table~\ref{tab:contrasts} the pre-specified contrasts. Arms A and B reproduce the two models of the earlier comparison (0.665 against 0.675, and 0.900 against 0.898). The protocol took 0.5 as the reference for a matched AUC. Section~\ref{sec:rqa_doppel} shows that the matching leaves part of the population difference, so we also compare each arm with the deflector-only model on the same weighted galaxies, with a paired bootstrap; this comparison was added after the results were seen and is labelled as such. Judged as pre-specified, against 0.5, every simulation-only arm has a matched AUC above 0.5 on every sample (0.648--0.862), and the contrasts between arms do not depend on the choice of reference, because both arms of each contrast share the same weighted negatives. The conclusions follow.
+
+\para{Realistic simulations alone find lens signal on SLACS, but on the Huang and BELLS samples they do not resolvably beat the deflector.} Arm A, which has never seen a real lens image, reaches matched AUC 0.665 on the Huang candidates, 0.711 on SLACS, 0.824 on the quasars and 0.835 on the independent BELLS lenses, against 0.500, 0.442, 0.486 and 0.409 for model~\mS\ (Table~\ref{tab:v2head}). Against the deflector-only model on the same weighted galaxies (post hoc), however, it is ahead only on SLACS, the one sample the matching balances well: by 0.18 (paired 95 per cent interval 0.10--0.27). On the Huang candidates the difference is $+0.00$ ($-0.05$ to $+0.06$), on BELLS $+0.05$ ($-0.07$ to $+0.19$) and on the quasars $+0.31$ ($-0.06$ to $+0.63$), none resolved, and the other simulation-only arms behave alike (AW, A20 and A\_cal: between $-0.01$ and $+0.08$ on the Huang and BELLS samples, $+0.15$ to $+0.19$ on SLACS). The matched AUCs of the simulation-only arms on the Huang and BELLS samples therefore cannot be credited to lens finding: they are what the residual difference between those deflectors and the weighted galaxies yields. On SLACS, where matching leaves the deflector-only model at chance (0.528), simulation-only training does rank real lenses above ordinary galaxies. At its validation-fixed threshold arm A recovers 19 of the 407 Huang candidates (4.7 per cent) and 1 of the 24 BELLS lenses, so it places few real lenses among its most confident outputs.
+
+\para{Calibrating the simulator on the evaluation sample did not detectably inflate this.} Recalibrated on lenses independent of every evaluation set, arm A\_cal differs from arm A by $-0.017$ ($-0.037$ to $+0.003$) on the Huang candidates and by $+0.027$ ($-0.006$ to $+0.066$) on BELLS, neither resolved. If the exposure of Section~\ref{sec:proto} inflated the Huang result, it did so by at most about 0.04 in AUC. The two banks also present the stamps in a different order, because the bank builder writes them as its parallel workers finish, so the same seed visits them in a different sequence; this is a minor additional confound.
+
+\para{Real training positives help where they share the test sample's selection.} Adding the real candidates raises the matched AUC on the Huang candidates by 0.23--0.25 with or without re-weighting, as predicted, and raises completeness there from 5--10 to 43--53 per cent. On SLACS the gain is at most 0.02, and on the quasars and the independent BELLS lenses it is not resolved ($+0.029$ and $-0.022$ on BELLS). The arms with real positives exceed the deflector-only model by 0.24--0.25 on the Huang candidates and 0.20 on SLACS, both resolved, and by 0.35--0.36 on the 12 quasars (paired 95 per cent intervals 0.03--0.63 and 0.07--0.62), resolved only narrowly: Doppel's $+0.27$ and arm A's $+0.31$ on the same quasars are not resolved, and all three agree within their intervals. On BELLS they lead by only $+0.03$ to $+0.06$, not resolved. The gain is concentrated on the one sample whose candidates were found by the same kind of CNN search as the real training positives, which is what learning that search's selection, rather than lens finding in general, would produce. The real positives also reduce the over-scoring of compact neighbours: at the threshold that flags 1 per cent of plain test galaxies, arm B flags 9.3 per cent of point sources, 6.4 per cent of unlensed companions and 4.2 per cent of procedural spirals, against 15.3, 10.4 and 7.3 per cent for arm A.
+
+\para{Deflector re-weighting does nothing measurable.} On the Huang candidates its effect is equivalent to zero within $\pm0.02$ both without and with real lenses, and on the smaller samples it is not resolved.
+
+\para{No simulation-only stopping rule recovers the early peak.} The simulated-validation score rises to the end of training (Fig.~\ref{fig:traj}), so the SIM rule selects the last epoch in eight of the nine 40-epoch simulation-only runs (arms A, AW and A\_cal, three seeds each) and is identical to LAST for arm A. The real-validation AUC does peak early, at epochs 14--18 for arm A (0.81--0.83), and falls to 0.77--0.80 by epoch 40, as it did in the earlier runs. Whether that peak helps depends on the test population. The epoch-20 snapshots of arm A score higher than the final epoch on the Huang candidates ($+0.043$) but lower on SLACS (0.680 against 0.711) and BELLS (0.748 against 0.835), and the 20-epoch budget fixed in advance (A20) is no better on the Huang candidates ($-0.009$, not resolved) and worse on BELLS ($-0.056$, $-0.116$ to $-0.003$). The real-assisted rule, which uses real validation lenses, gains only 0.014. A simulation-only search therefore has no signal from which to choose when to stop, and the earlier suggestion that a short fixed budget would help is not borne out.
+
+\para{Training variability.} For model~\mS\ and its ablation, training variability dominated the real-lens results: the seed standard deviation of the SLACS AUC reached 0.08, about twice a single run's bootstrap half-width, so a single training run could misstate real-lens performance by more than its own error bar (\ref{app:abl}). For Doppel and the controlled arms the three single seeds of each arm span at most 0.05 in matched AUC on the Huang candidates (Table~\ref{tab:v2sim}), small beside the effects reported here.
+%% ---- v5_s8_sky ----
+\section{RQ3: do the thresholds hold on unseen sky?}\label{sec:search}
+
+A false-positive rate measured on a held-out test split is a prediction about the sky. We tested it on the 11,540 search galaxies of Section~\ref{sec:searchsample}, none of which had been used to train, select or calibrate any model. The search was run under a protocol written before any search galaxy was scored. It fixed the model (v2.3 and its stored thresholds), a review budget of the 40 highest-ranked galaxies that were neither near a published lens (20 catalogues, 5\as) nor flagged as artefacts, 20 hidden checks, and the rule that a galaxy is a candidate only if both authors grade it A or B. It is the first measurement of Doppel's false-positive rate on ordinary galaxies outside its own data splits, since the search galaxies are mostly not lenses.
+
+\begin{table}[t]
+\caption{Realised flag rates on the 11,540 search galaxies, against the rates the thresholds realise on the 998 plain test galaxies, with Wilson 95 per cent intervals. The box is RA 50--64$^\circ$, Dec $-7.5^\circ$ to $+1.5^\circ$. The search rate is an upper bound on the false-positive rate, since a few search galaxies may be lenses. Script: \texttt{hotspot\_diagnosis.py}.}\label{tab:search}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Band (threshold)} & \textbf{Plain test} & \textbf{Search, all (11,540)} & \textbf{Inside box (643)} & \textbf{Outside box (10,897)}\\
+\midrule
+Candidate ($\ge0.681$) & 4.9\% & 5.23\% [4.83, 5.65] (603) & 15.2\% [12.7, 18.2] (98) & 4.63\% [4.26, 5.05] (505)\\
+High ($\ge0.895$) & 0.60\% & 0.48\% [0.37, 0.62] (55) & 3.11\% [2.02, 4.76] (20) & 0.32\% [0.23, 0.45] (35)\\
+Very high ($\ge0.965$) & 0.2\% & 0.04\% [0.02, 0.10] (5) & 0.62\% [0.24, 1.59] (4) & 0.01\% [0.00, 0.05] (1)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\para{Realised against predicted false-positive rates.} Over the whole search the thresholds behave as the test split predicted (Table~\ref{tab:search}): the high threshold, set to flag 1 per cent of validation negatives and flagging 0.60 per cent of plain test galaxies, flags 55 of 11,540 search galaxies, 0.48 per cent (0.37--0.62), and the candidate threshold flags 5.2 per cent against 4.9. The rate is not uniform across the sky. In one region, RA 50--64$^\circ$ and Dec $-7.5^\circ$ to $+1.5^\circ$, the high-band rate is 3.1 per cent (2.0--4.8), against 0.32 per cent (0.23--0.45) elsewhere. The test false-positive rate is an average over a heterogeneous sky.
+
+\para{The hotspot.} Using only catalogue values from the DR9 brick summaries (Dey et al., 2019), no model other than the frozen v2.3 and no retraining, we compared the region with the rest of the search. It lies entirely in the southern (DECaLS and DES) imaging and its images are sharper and deeper than elsewhere in that footprint: the median PSF FWHM is 1.06\as\ in $z$ against 1.39\as, the median $5\sigma$ point-source depths are 0.2 and 0.4 magnitudes deeper in $r$ and $z$, there are more exposures in $r$ and $z$, and the median $E(B-V)$ is higher (0.098 against 0.061); distances to brick edges are similar. These properties explain part of the excess but not all of it. In a logistic regression of the high-band flag, the odds ratio for being in the region falls from 10.0 (5.7--17.4) to 3.4 (1.2--9.7) once PSF size, depth, extinction and the number of exposures in each band are included, $r$-band depth being the strongest predictor; within matched quartiles of depth or PSF size the region still flags five to ten times as often; and galaxies outside it with comparably deep, sharp imaging are flagged at 1.25 per cent (4 of 319), between the two rates. The training lenses do not cluster there: the region holds 8 of the 1,659 real training candidates, 0.01 per search galaxy against 0.15 elsewhere, so the network has not learned a regional shortcut from its positives. Imaging sharper and deeper than most of the training set's appears to make ordinary galaxies more lens-like to Doppel, and the remainder of the excess is unexplained. The thresholds were not changed.
+
+\para{Known lenses.} Of the 11,540 galaxies, 24 (23 systems) lie within 10\as\ of a published lens or candidate in the 20 catalogues of the protocol, in later catalogues (Storfer et al., 2024; Hsu et al., 2026; Inchausti et al., 2026) or in the lenscat compilation (Vujeva et al., 2025), which also carries the Master Lens Database and Stein et al. (2022). Doppel places 4 of them in the high band and 4 more in the candidate band. Most of the 24 are probable candidates rather than confirmed lenses, and the two SLACS lenses among them, at small Einstein radii, are ranked low, so this is a weak completeness check.
+
+\para{Grading.} Both authors graded the 40 search galaxies and the 20 hidden checks (10 Huang test candidates spread across Doppel's score range and 10 plain test galaxies) independently and blind, on the scale used in recent searches (A definite, B probable, C possible, X not a lens), without scores or labels. On the hidden checks the graders separate lenses from plain galaxies with AUCs of 0.94 (0.82--1.00) and 0.90 (0.75--1.00); one rated 9 of the 10 lenses A or B and 1 of the 10 galaxies, the other 7 and none. Their agreement is moderate overall (quadratic-weighted Cohen $\kappa=0.49$, 0.29--0.66, over all 60 objects) and fair on the search objects alone ($\kappa=0.29$, 0.09--0.49). Eighteen of the 40 search objects come from the hotspot region, and the graders rated A or B 17 and 0 per cent of those, against 55 and 18 per cent of the rest, independent support for calling the hotspot a false-positive excess.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.72\textwidth]{figures/Figure_5.png}
+\caption{The three search galaxies graded A or B by both authors (unconfirmed candidates), at the two display stretches the graders saw (saturating at 28$\sigma$ and 8$\sigma$), with a 5\as\ bar. Titles give the search rank, the v2.3 score, the two grades and Doppel's predicted Einstein radius.}\label{fig:candidates}
+\end{figure}
+
+\para{Candidates.} Three search galaxies were graded A or B by both authors (Fig.~\ref{fig:candidates}): SDSS-selected galaxies at RA, Dec $229.8140^\circ, +11.8850^\circ$ (search rank 6, score 0.959, grades B and B), $205.5375^\circ, +17.0537^\circ$ (rank 27, 0.921, A and B) and $201.9019^\circ, +53.4273^\circ$ (rank 41, 0.908, B and B), with predicted Einstein radii of 2.3--2.7\as; search ranks count every search galaxy, including those excluded from review as known lenses or artefacts (five of the top 45). None lies in the hotspot, and none is within 20\as\ of any catalogue we checked. Nor does the Strong Lens Database (SLED; \url{https://sled.amnh.org}), searched on 27 November 2026, list any lens, candidate or contaminant within 5$^{\prime}$ of any of the three. Their archival SDSS and BOSS spectra (Smee et al., 2013; Dawson et al., 2013) show no second redshift, but at these radii most of the arc light falls outside the 2--3\as\ fibre, so the spectra neither support nor refute them. A further 13 galaxies were graded A or B by one author only. One graded galaxy, rank 45 (graded C by both), lies 5\as\ from a CS82 candidate (Moraes et al., 2014) that entered the cross-match only after grading; it is a recovered known candidate, not a new one. The three are unconfirmed candidates from non-expert grading, and the hidden-check results above are the evidence for how far such grades can be trusted.
+%% ---- v5_s9_limits ----
+\section{Limits set by resolution and by the method}\label{sec:rqc}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figures/Figure_6.png}
+\caption{Completeness of model~\mS\ on its 651 simulated test lenses at its validation-fixed 1 per cent threshold (0.792, no averaging), against Einstein radius, delivered arc peak S/N, source offset and lens axis ratio. Error bars are Wilson 68 per cent intervals. The shaded band is the range of published SLACS grade-A Einstein radii; the dashed line marks $\tE\approx1.3$\as, where lensed images fall within about one seeing FWHM of the deflector.}\label{fig:compl}
+\end{figure}
+
+\para{Completeness against Einstein radius.} Every simulated lens carries known parameters, so false negatives can be characterised. For model~\mS\ completeness rises from 0.37 at $\tE\approx0.9$\as\ through 0.62 at 1.6\as\ to 0.77--0.88 above 1.9\as\ (Fig.~\ref{fig:compl}), and from 0.36 for the faintest arcs (peak S/N $\approx16$) to 0.79 for the brightest. It also depends on the source offset: near-ring configurations are recovered at 0.78, but at offsets of 0.5--0.85\as, where one image lies close to the deflector and its counter-image is faint, completeness falls to 0.47--0.55. Doppel's simulated lenses are fainter, redder and span a wider range of radii, and its simulated negatives include realistic companions, so its numbers are not comparable with model~\mS's; at the threshold that flags 1 per cent of all its test negatives (read on the test set) it recovers 13 per cent of simulated lenses with $\tE<0.9$\as\ and 42 per cent above 2.5\as, and 6 per cent of arcs below a signal-to-noise of 5 against 53 per cent above 80. Herle et al. (2024) found the same preference for large Einstein radii in lens finders applied to \textit{Euclid}-like simulations; here it appears in seeing-limited imaging.
+
+\para{Real samples.} SLACS radii have a median of 1.17\as\ and never exceed 1.78\as, so the whole sample sits where even simulated lenses are often missed, and SLACS lenses also differ from simulated ones in source brightness and selection. Doppel recovers 5.9 per cent of them at its high threshold and 22 per cent at its candidate threshold, against 66.6 and 80.8 per cent of the imaging-selected candidates (Table~\ref{tab:v2thr}). The limit is not set by the data alone: trained differently on the same imaging, Doppel raises the matched SLACS AUC from 0.44 (model~\mS) to 0.75, 0.22 above the deflector-only baseline, so how much of the regime below 1.3\as\ is lost depends on the method as well as on the seeing. The spectroscopically selected BELLS lenses behave like SLACS in completeness (21 per cent at the high threshold).
+
+\para{Which parameters can be recovered.} On its 3,093 simulated test lenses Doppel recovers the area-equivalent Einstein radius with an RMS error of 0.373\as\ ($r=0.857$; always predicting the mean gives 0.723\as) and approximately honest error bars (standardised-residual dispersion 0.90; 76.5 and 97.0 per cent within 1 and $2\sigma$), and the arc signal-to-noise to 0.17~dex. The mass axis ratio is not measured ($r=0.34$; RMS error 0.158 against 0.169 for always guessing the mean), nor are the mass ellipticity or the external shear, and the predicted position angle follows the deflector's light rather than its mass. Model~\mS\ recovers $\tE$ to 0.226\as\ on its own simulations, with calibrated uncertainties and an ellipticity-dependent bias consistent with a network that only partly recovers the axis ratio (\ref{app:s}). On the 62 SLACS lenses with published radii neither model measures the Einstein radius: the predictions of model~\mS\ correlate weakly with the published radii ($r=0.19$, RMSE 0.33\as), a constant at its median output gives 0.32\as, and Doppel does no better ($r=0.20$, RMSE 0.43\as). Below about 1.3\as, in this imaging, the regression head is a prior rather than a measurement.
+%% ---- v5_s9_discussion ----
+\section{Discussion}\label{sec:disc}
+
+\subsection{What the two models show together}
+
+The two models form a sequence, and the lesson is in the order. Model~\mS\ passed every test we first set it: a simulated AUC of 0.951, a matched-pair score of 94 per cent, and an AUC of 0.74 on imaging-selected real lenses. None of those numbers was wrong, and none meant what it appeared to mean. The simulated score was earned on arcs bluer and brighter than real ones, the matched pairs compared those arcs with companions of the same unrealistic colour, and the real-lens AUC was measured against negatives that the host-galaxy population and the synthetic companions separate from real lenses without any lensing signal; against matched real galaxies it falls to 0.50. A probe, not a metric, exposed the normalisation defect, and correcting it alone raised the matched AUC to 0.66, no higher than a model that sees only the deflector. Doppel shows that with realistic arcs, ordinary galaxies and look-alikes among the negatives, and lower-graded real candidates among the positives, the same imaging supports a matched AUC of 0.92 on the imaging-selected candidates, 0.26 above what the deflector alone achieves, and recovers two-thirds of them at a threshold that flags 0.6 per cent of ordinary galaxies. The controlled experiment separates the ingredients. Realistic simulations and negatives alone rank SLACS lenses well above what their deflectors predict, but on the Huang and BELLS samples their matched AUCs are not resolvably higher than the deflector-only baseline, and they place few real lenses at the top. Real training candidates add about 0.24 in AUC, but only on the sample whose selection they share; deflector re-weighting adds nothing measurable; and no rule that uses only simulations tells a run when to stop.
+
+\subsection{Three checks for a lens finder}\label{sec:checks}
+
+The practical conclusion is about evaluation. A real-lens AUC is only as meaningful as its negatives, and the negatives that matter are the ones a search will meet: ordinary galaxies, in their real proportions, with the deflector population controlled for. We recommend three checks, each of which changed a conclusion of this work.
+\begin{enumerate}
+\item \textit{A deflector-only baseline.} Beside any real-lens AUC, report the AUC of a classifier that sees only the deflector, against the same negatives with the same weights, and judge the network against that baseline rather than against 0.5; matching on a few descriptors does not remove the population difference. Here the check showed that the 0.74 of model~\mS\ was not lens finding, and the independent BELLS sample made the point a second time: a model that sees only the deflector outranks the CNN against plain galaxies (0.960 against 0.913), and against matched galaxies the CNN's lead over it is not resolved.
+\item \textit{A test sample that does not share the training selection.} A gain from real training lenses should be checked on lenses found in a different way. Here a gain of about 0.24 in AUC appeared on the sample found by the same kind of CNN search as the training candidates, against at most 0.02 on SLACS and nothing resolved on BELLS.
+\item \textit{Realised rates on unseen sky.} A false-positive rate measured on a test split should be checked on the galaxies a search will actually score, region by region, because it need not be uniform. Here the rate held on average, and one region was flagged about ten times as often.
+\end{enumerate}
+None of the three needs new observations: the first uses a few numbers measured from the test stamps themselves, the second a published sample, and the third the search itself.
+
+\subsection{Comparison with existing searches}
+
+A direct numerical comparison with published lens finders is not possible: each uses its own survey, simulations, negatives and metric (Table~\ref{tab:lit}). Benchmarks of several networks on common data (More et al., 2024; Gonz\'alez et al., 2025) find that rankings differ between test samples and that the candidate lists of different searches barely overlap, consistent with our finding that performance depends on the selection of the test sample. Ca\~nameras et al. (2024) evaluated networks against 70,910 real non-lenses rather than simulated ones, as Doppel's evaluation does with ordinary galaxies and Galaxy Zoo look-alikes. What this paper adds is a control for the deflector population, a real sample independent of every training catalogue, a retraining experiment that separates real positives from the rest of the recipe, and a measurement of the realised false-positive rate on unseen galaxies. A concurrent \textit{Euclid} study of training choices reaches a compatible view from another direction: it argues that the selection of realistic hard negatives may matter as much as the network architecture, and it ranks training choices by their precision at high recall, reporting ROC AUC but arguing that it is too optimistic when non-lenses vastly outnumber lenses (Fogliardi et al., 2026). A companion study compares how the five independently developed networks of the \textit{Euclid} DR1 search use image information to select their candidates, and how their selection biases shaped the resulting catalogue (Vincken et al., 2026); it asks across networks the question this paper asks of one network through its negatives and its test samples. Compact lens finders are often evaluated by their recall of known candidates (Donatiello et al., 2027); our results suggest pairing such a recall with a false-positive rate on ordinary galaxies and a deflector-only baseline. The Huang et al. (2021) candidates were found by a much larger residual network trained partly on real lenses in the same imaging; Doppel ranks them with matched AUC 0.92, but most of the gain from its real positives is specific to that sample, so this figure should not be read as general lens-finding performance.
+
+\subsection{Using the model on a survey}\label{sec:scale}
+
+Inference is not the constraint. Doppel's three members with $D_4$ averaging score a stamp in 6.5~ms on a laptop GPU (NVIDIA RTX 4060), so $10^6$ galaxies take about 2 hours and $10^8$ about 8 days; the bottleneck is getting the pixels, which arrived from the public cutout service at 0.2--1 stamps per second during this work. Storage scales at about 111~GB per $10^6$ stored cutouts, so a survey-scale search should score cutouts as they arrive. The pixel scale, the PSF and the filter set are baked into a trained network, so moving to another survey means retraining on its images rather than resampling them. Rubin's LSST is the most direct application: its median seeing of about 0.7\as\ (Ivezi\'c et al., 2019) is much better than the 1.2--1.3\as\ of these images, so it eases the blending limit of Section~\ref{sec:rqc} as well as adding depth, and it is forecast to contain of order $10^5$ detectable galaxy-scale lenses (Collett, 2015). The hotspot of Section~\ref{sec:search} is a warning for such a move: imaging sharper and deeper than the training set's made ordinary galaxies more lens-like to Doppel. \textit{Euclid}'s 0.1\as\ VIS imaging removes most of the blending that limits every ground-based search, but is a single broad band, so colour must come from elsewhere.
+
+At survey prevalence most of any candidate list will be false positives, so human inspection is part of the instrument (Section~\ref{sec:stats}). We recommend that candidates be ranked and assigned to bands with validation-derived thresholds, so that a fixed review budget is spent on the most promising objects first; that they be presented with the scientific channel order preserved, an adjustable stretch, and the model's Einstein radius with both components of its uncertainty; and that reviewer decisions be stored separately from model outputs, as the grade files of this work are. The high scorers a reviewer confidently rejects are exactly the hard negatives a training set lacks, so a review loop turns false positives into training data.
+
+\subsection{Limitations}\label{sec:limits}
+
+\para{Model \mS.} All its lenses are simulated with one mass model (SIE plus shear) and one source model (a single S\'ersic profile), with source colours and contrasts that do not match real arcs; $\tE$ is drawn independently of the deflector, a single 1.2\as\ Gaussian PSF is used for every band and stamp, the parents are concentrated in one part of the sky, and the negatives contain neither ordinary galaxies nor real contaminants. Only a per-run summary of the records of ablation runs A--C2 is available (supplementary material), and their code is not; the baseline and \mG\ have been re-run with the repository code (\ref{app:abl}).
+
+\para{Doppel and the controlled arms.} Doppel is trained on real candidates that share the selection of its main benchmark, its simulator was calibrated on that benchmark, and the benchmark was reused to choose between releases (Section~\ref{sec:proto}); one benchmark lens duplicates a training lens, and two confirmed lenses were used as negatives. None of these changes a headline number, but together they mean that only the 24 BELLS lenses test Doppel cleanly, and on them its advantage over the deflector population is not resolved. It flags 6 per cent of procedural spirals, 3.5 per cent of point sources and 2.9 per cent of unlensed companions at a 1 per cent plain-galaxy threshold, and suppressing point sources has cost it on lensed quasars, where simple features do better. Its calibration error of 0.022 is measured on a class-balanced sample. Mass axis ratio, ellipticity and shear are output but not measured. The controlled arms use the 40-epoch recipe of release v2.1, not the 90-epoch recipe of v2.3, and the recalibrated arm is still calibrated on observed lenses. Whether Doppel responds to lensing morphology or to excess light near a galaxy in general has not been isolated.
+
+\para{Evaluation.} CASTLES provides 12 quasars, BELLS 24 lenses and SLACS 68, so their intervals are wide. The matched comparisons rest on fewer effective galaxies than the plain ones (296, 188, 477 and 103 for the Huang, CASTLES, SLACS and BELLS samples), and matching leaves residual differences for the Huang and BELLS samples, large enough that the deflector-only model keeps a matched AUC of 0.66 and 0.78 on them; the comparison with that baseline, and the arc-light test that supports it, were added after the analysis plan was fixed. Bootstrap intervals on simulated test metrics resample stamps rather than parent galaxies. On the sky, the thresholds realise about the predicted false-positive rate on average (0.48 against 0.60 per cent at the high threshold) but not uniformly: one region of sharper, deeper imaging is flagged about ten times as often, and only part of that excess is explained by catalogue properties.
+
+\para{Observations and grading.} At 1.2\as\ seeing, lenses with $\tE\lesssim1.3$\as\ are blended with their deflectors. For imaging-only searches at this depth and resolution this is a practical limit; Doppel narrows it relative to model~\mS\ but does not remove it, and methods that model and subtract the deflector or use spectra reach further. The search produced three candidates graded A or B by both authors, but the graders are not experienced lens graders, agree only fairly on search objects, and no candidate has been confirmed.
+
+\subsection{Future work}
+
+What remains between this search and a discovery is grading by an experienced outside grader and confirmation of the three candidates, ideally with spectroscopy that covers the arcs, since at their predicted radii the SDSS and BOSS fibres miss most of the arc light. DESI spectroscopy in the same footprint would allow a second-redshift check, bearing in mind that automated redshift fits need checking by eye and that a second redshift alone does not show lensing (Huang et al., 2025). For the simulation-only question, neither a simulated-validation rule nor a short fixed budget recovers the early peak in real-lens performance, so a stopping signal that needs no real lens remains an open problem, and simulations calibrated on something other than observed lenses, such as spectroscopically measured source colours, would meet the condition that no arm here meets. The hotspot calls for a test with the PSF and depth of each region injected into training. A larger lensed-quasar sample than the 12 CASTLES systems would settle whether Doppel is worse than simple features for point-like images. Counterfactual stamps that replace the arc by a blob of matched flux and colour would separate morphology from excess light; a colour or point-source veto that spares lensed quasars, more realistic spiral negatives, per-band PSFs and self-supervised pre-training on unlabelled cutouts (Stein et al., 2022) are the most direct routes to fewer false positives.
+%% ---- v5_s10_conclusions ----
+\section{Conclusions}\label{sec:concl}
+
+We have tested two residual-CNN lens finders for SDSS-selected massive galaxies in DESI Legacy Surveys imaging: a simulation-only baseline (model~\mS, 493,667 parameters, with an ablation~\mG\ that corrects its input normalisation) and Doppel, an ensemble trained on realistic simulations, ordinary galaxies, look-alikes and lower-graded real candidates, together with a pre-specified experiment that retrains Doppel with and without real lenses and a search of 11,540 unseen galaxies with blind grading. Our main conclusions are as follows.
+\begin{enumerate}
+\item \textit{A real-lens AUC means what its negatives allow it to mean} (RQ1). Model~\mS\ ranks imaging-selected lens candidates with AUC 0.74 against its own companion-injected negatives and 0.50 against deflector-matched real galaxies; a model that sees only the deflector reaches 0.90 on the former. On the independent BELLS lenses the deflector-only model outranks Doppel against plain galaxies (0.96 against 0.91), and against matched galaxies, from an effective 103 of 998, Doppel's lead over it (0.10) is not resolved. Because matching on a few descriptors is incomplete, real-lens scores should be reported against ordinary galaxies, beside a deflector-only baseline on the same weighted negatives, and judged against that baseline rather than against 0.5.
+\item \textit{Simulation-trained networks fail quietly when the simulations are unrealistic.} Model~\mS's arcs were about 1.2 magnitudes too blue and four times too prominent, and its simulated AUC of 0.951 gave no warning. A perturbation probe traced a sensitivity to flux and colour to a unit-conversion defect in the normalisation, whose correction raised the deflector-matched real-lens AUC from 0.50 to 0.66 without any change to the simulations, though only to the level that a deflector-only model reaches.
+\item \textit{With realistic training data the imaging supports useful lens finding.} Doppel reaches AUC 0.922 (95 per cent interval 0.901--0.940) against deflector-matched galaxies on imaging-selected candidates, 0.26 above the deflector-only baseline, and at a threshold fixed on validation data that flags 0.6 per cent of plain test galaxies it recovers 66.6 per cent of them, half of 12 lensed quasars and 21 per cent of the independent BELLS lenses. On the quasars it is no better than simple features.
+\item \textit{Realistic simulations alone carry less lens signal than their AUCs suggest, and real positives help mainly where they share the test sample's selection} (RQ2). Trained without any real lens image, the Doppel pipeline ranks SLACS lenses above what their deflectors predict (by 0.18 in matched AUC), but its matched AUCs on the imaging-selected candidates (0.67) and BELLS (0.84) are not resolvably higher than the deflector-only baseline on the same galaxies, and it recovers few lenses at an operational threshold. Recalibrating the simulator on lenses independent of the evaluation sample changes this by an amount not resolved. Real training candidates add 0.23--0.25 on the sample found by the same kind of CNN search and nothing resolved on BELLS; deflector re-weighting adds nothing measurable; and neither simulated-validation scores nor a short fixed budget show when to stop training.
+\item \textit{On the sky the thresholds hold on average but not everywhere} (RQ3). On 11,540 unseen galaxies the high threshold flags 0.48 per cent, against 0.60 per cent of plain test galaxies, but 3.1 per cent in one region whose imaging is sharper and deeper than most of the training set's, an excess that imaging properties only partly explain and that the training lenses do not account for. The remaining false positives on test data are spiral-arm look-alikes and compact neighbours.
+\item \textit{The search yields three unconfirmed candidates.} Blind grading of the 40 highest-ranked search galaxies by both authors, with hidden checks on which they reach AUCs of 0.94 and 0.90, gives three galaxies graded A or B by both, none in the hotspot and none in any catalogue we checked, SLED included.
+\item \textit{The selection function of the test sample sets the expected performance, and resolution limits it}. SLACS lenses, spectroscopically selected with a median Einstein radius of 1.17\as, are recovered at 5.9 per cent by Doppel at the same threshold, against 66.6 per cent for the imaging-selected candidates. Below $\tE\approx1.3$\as\ lensed light lies within about one seeing FWHM of the deflector; Doppel narrows the gap relative to model~\mS\ (matched SLACS AUC 0.44 to 0.75) but does not close it. Einstein radii are measured on resolved simulated systems only; axis ratios are not measured, and on SLACS images neither model does better than a constant.
+\end{enumerate}
+The search has been done and graded, and the method has been tested on an independent sample. Grading by an experienced outside grader and spectroscopic or high-resolution confirmation of the three candidates are what remains between this validation and a discovery. The three checks of Section~\ref{sec:checks} need no new observations, and we suggest them for any lens finder whose scores are to be believed.
+%% ---- v5_declarations ----
+\section*{CRediT authorship contribution statement}
+\textbf{Manan Mathur Chakravarthy:} Conceptualization, Methodology, Software, Investigation, Data curation, Resources, Visualization, Writing -- original draft, Writing -- review \& editing, Project administration. \textbf{Vihaan Kshirsagar:} Conceptualization, Investigation, Validation, Formal analysis, Visualization, Writing -- original draft, Writing -- review \& editing, Project administration.
+Corresponding author: Vihaan Kshirsagar (\href{mailto:vihaankshirsagar@gmail.com}{\nolinkurl{vihaankshirsagar@gmail.com}}).
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+All catalogues used are public (VizieR tables V/154, J/ApJ/682/964, J/ApJ/909/27, J/ApJ/864/91 and the other lens catalogues cited), and all images are public Legacy Surveys DR9 cutouts. The code, the dataset manifest of model~\mS\ (\texttt{data/manifest.csv}), the trained checkpoints (the paper uses release v2.3, \texttt{models/glass/ensemble.json}), the evaluation outputs, the scripts that reproduce the numbers of this paper (\texttt{docs/paper\_rev4/scripts/} and \texttt{docs/paper\_rev5/scripts/}) and the pre-specified protocols are available under the MIT licence at \url{https://github.com/ShuriShoto/doppel-lens-finder}; the version used here is archived on Zenodo as release v2.3-paper.1 (\url{https://doi.org/10.5281/zenodo.24634626}). Doppel's training stamp bank and its table (\texttt{data/glass/bank/}), the downloaded cutouts and the per-epoch snapshots of the controlled experiment are not included, because they are large; the repository's scripts rebuild them from the public sources. The training code and full run records of ablation runs A--C2 are held by the authors and are not public; a per-run summary of those records and the script that aggregates it are provided as supplementary material.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic; Claude Opus models, mainly Claude Opus~5.5), through the Claude Code agent, to update the analysis code, to run and analyse the experiments, to check and revise the manuscript, and to plot the graphical abstract from the article's results, as described in Section~\ref{sec:ai}. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+\section*{Acknowledgements}
+We thank our physics teacher for feedback and oversight during this project.
+
+This work uses imaging from the DESI Legacy Imaging Surveys (Dey et al., 2019) and its DR9 brick summary tables, catalogue data from the Sloan Digital Sky Survey (Blanton et al., 2017; Ahumada et al., 2020) accessed through the VizieR service of CDS, Strasbourg (Ochsenbein et al., 2000), the published SLACS (Bolton et al., 2008; Auger et al., 2009), BELLS (Brownstein et al., 2012; Shu et al., 2018), CASTLES (Mu\~noz et al., 1998) and Huang et al. (2020, 2021) lens samples, the lens catalogues used for cross-matching (cited in Section~\ref{sec:search}) and the lenscat compilation (Vujeva et al., 2025), and Galaxy Zoo DECaLS morphologies (Walmsley et al., 2022). It makes use of Astropy (Astropy Collaboration et al., 2022), astroquery (Ginsburg et al., 2019), NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020), scikit-learn (Pedregosa et al., 2011), Matplotlib (Hunter, 2007) and PyTorch (Paszke et al., 2019).
+
+The Legacy Surveys consist of three individual and complementary projects: the Dark Energy Camera Legacy Survey (DECaLS; Proposal ID \#2014B-0404; PIs: David Schlegel and Arjun Dey), the Beijing-Arizona Sky Survey (BASS; NOAO Prop. ID \#2015A-0801; PIs: Zhou Xu and Xiaohui Fan), and the Mayall z-band Legacy Survey (MzLS; Prop. ID \#2016A-0453; PI: Arjun Dey). DECaLS, BASS and MzLS together include data obtained, respectively, at the Blanco telescope, Cerro Tololo Inter-American Observatory, NSF's NOIRLab; the Bok telescope, Steward Observatory, University of Arizona; and the Mayall telescope, Kitt Peak National Observatory, NOIRLab. Pipeline processing and analyses of the data were supported by NOIRLab and the Lawrence Berkeley National Laboratory (LBNL). The Legacy Surveys project is honored to be permitted to conduct astronomical research on I'oligam Du'ag (Kitt Peak), a mountain with particular significance to the Tohono O'odham Nation.
+
+NOIRLab is operated by the Association of Universities for Research in Astronomy (AURA) under a cooperative agreement with the National Science Foundation. LBNL is managed by the Regents of the University of California under contract to the U.S. Department of Energy.
+
+This project used data obtained with the Dark Energy Camera (DECam), which was constructed by the Dark Energy Survey (DES) collaboration. Funding for the DES Projects has been provided by the U.S. Department of Energy, the U.S. National Science Foundation, the Ministry of Science and Education of Spain, the Science and Technology Facilities Council of the United Kingdom, the Higher Education Funding Council for England, the National Center for Supercomputing Applications at the University of Illinois at Urbana-Champaign, the Kavli Institute of Cosmological Physics at the University of Chicago, Center for Cosmology and Astro-Particle Physics at the Ohio State University, the Mitchell Institute for Fundamental Physics and Astronomy at Texas A\&M University, Financiadora de Estudos e Projetos, Fundacao Carlos Chagas Filho de Amparo, Financiadora de Estudos e Projetos, Fundacao Carlos Chagas Filho de Amparo a Pesquisa do Estado do Rio de Janeiro, Conselho Nacional de Desenvolvimento Cientifico e Tecnologico and the Ministerio da Ciencia, Tecnologia e Inovacao, the Deutsche Forschungsgemeinschaft and the Collaborating Institutions in the Dark Energy Survey. The Collaborating Institutions are Argonne National Laboratory, the University of California at Santa Cruz, the University of Cambridge, Centro de Investigaciones Energeticas, Medioambientales y Tecnologicas-Madrid, the University of Chicago, University College London, the DES-Brazil Consortium, the University of Edinburgh, the Eidgenossische Technische Hochschule (ETH) Zurich, Fermi National Accelerator Laboratory, the University of Illinois at Urbana-Champaign, the Institut de Ciencies de l'Espai (IEEC/CSIC), the Institut de Fisica d'Altes Energies, Lawrence Berkeley National Laboratory, the Ludwig Maximilians Universitat Munchen and the associated Excellence Cluster Universe, the University of Michigan, NSF's NOIRLab, the University of Nottingham, the Ohio State University, the University of Pennsylvania, the University of Portsmouth, SLAC National Accelerator Laboratory, Stanford University, the University of Sussex, and Texas A\&M University.
+
+BASS is a key project of the Telescope Access Program (TAP), which has been funded by the National Astronomical Observatories of China, the Chinese Academy of Sciences (the Strategic Priority Research Program ``The Emergence of Cosmological Structures'' Grant \# XDB09000000), and the Special Fund for Astronomy from the Ministry of Finance. The BASS is also supported by the External Cooperation Program of Chinese Academy of Sciences (Grant \# 114A11KYSB20160057), and Chinese National Natural Science Foundation (Grant \# 12120101003, \# 11433005).
+
+The Legacy Survey team makes use of data products from the Near-Earth Object Wide-field Infrared Survey Explorer (NEOWISE), which is a project of the Jet Propulsion Laboratory/California Institute of Technology. NEOWISE is funded by the National Aeronautics and Space Administration.
+
+The Legacy Surveys imaging of the DESI footprint is supported by the Director, Office of Science, Office of High Energy Physics of the U.S. Department of Energy under Contract No. DE-AC02-05CH11231, by the National Energy Research Scientific Computing Center, a DOE Office of Science User Facility under the same contract; and by the U.S. National Science Foundation, Division of Astronomical Sciences under Contract No. AST-0950945 to NOAO.
+
+Image stamps shown in the figures are from the Legacy Surveys cutout service: Legacy Surveys / D. Lang (Perimeter Institute).
+
+Funding for the Sloan Digital Sky Survey IV has been provided by the Alfred P. Sloan Foundation, the U.S. Department of Energy Office of Science, and the Participating Institutions. SDSS-IV acknowledges support and resources from the Center for High Performance Computing at the University of Utah. The SDSS website is www.sdss4.org. SDSS-IV is managed by the Astrophysical Research Consortium for the Participating Institutions of the SDSS Collaboration including the Brazilian Participation Group, the Carnegie Institution for Science, Carnegie Mellon University, Center for Astrophysics \textbar{} Harvard \& Smithsonian, the Chilean Participation Group, the French Participation Group, Instituto de Astrof\'isica de Canarias, The Johns Hopkins University, Kavli Institute for the Physics and Mathematics of the Universe (IPMU) / University of Tokyo, the Korean Participation Group, Lawrence Berkeley National Laboratory, Leibniz Institut f\"ur Astrophysik Potsdam (AIP), Max-Planck-Institut f\"ur Astronomie (MPIA Heidelberg), Max-Planck-Institut f\"ur Astrophysik (MPA Garching), Max-Planck-Institut f\"ur Extraterrestrische Physik (MPE), National Astronomical Observatories of China, New Mexico State University, New York University, University of Notre Dame, Observat\'ario Nacional / MCTI, The Ohio State University, Pennsylvania State University, Shanghai Astronomical Observatory, United Kingdom Participation Group, Universidad Nacional Aut\'onoma de M\'exico, University of Arizona, University of Colorado Boulder, University of Oxford, University of Portsmouth, University of Utah, University of Virginia, University of Washington, University of Wisconsin, Vanderbilt University, and Yale University.
+
+Funding for SDSS-III has been provided by the Alfred P. Sloan Foundation, the Participating Institutions, the National Science Foundation, and the U.S. Department of Energy Office of Science. The SDSS-III web site is http://www.sdss3.org/. SDSS-III is managed by the Astrophysical Research Consortium for the Participating Institutions of the SDSS-III Collaboration including the University of Arizona, the Brazilian Participation Group, Brookhaven National Laboratory, Carnegie Mellon University, University of Florida, the French Participation Group, the German Participation Group, Harvard University, the Instituto de Astrofisica de Canarias, the Michigan State/Notre Dame/JINA Participation Group, Johns Hopkins University, Lawrence Berkeley National Laboratory, Max Planck Institute for Astrophysics, Max Planck Institute for Extraterrestrial Physics, New Mexico State University, New York University, Ohio State University, Pennsylvania State University, University of Portsmouth, Princeton University, the Spanish Participation Group, University of Tokyo, University of Utah, Vanderbilt University, University of Virginia, University of Washington, and Yale University.
+
+Funding for the SDSS and SDSS-II has been provided by the Alfred P. Sloan Foundation, the Participating Institutions, the National Science Foundation, the U.S. Department of Energy, the National Aeronautics and Space Administration, the Japanese Monbukagakusho, the Max Planck Society, and the Higher Education Funding Council for England. The SDSS Web Site is http://www.sdss.org/. The SDSS is managed by the Astrophysical Research Consortium for the Participating Institutions. The Participating Institutions are the American Museum of Natural History, Astrophysical Institute Potsdam, University of Basel, University of Cambridge, Case Western Reserve University, University of Chicago, Drexel University, Fermilab, the Institute for Advanced Study, the Japan Participation Group, Johns Hopkins University, the Joint Institute for Nuclear Astrophysics, the Kavli Institute for Particle Astrophysics and Cosmology, the Korean Scientist Group, the Chinese Academy of Sciences (LAMOST), Los Alamos National Laboratory, the Max-Planck-Institute for Astronomy (MPIA), the Max-Planck-Institute for Astrophysics (MPA), New Mexico State University, Ohio State University, University of Pittsburgh, University of Portsmouth, Princeton University, the United States Naval Observatory, and the University of Washington.
+%% ---- v5_references ----
+\section*{References}
+\begingroup\footnotesize
+\setlength{\parindent}{0pt}\setlength{\parskip}{1.5pt}
+\newcommand{\rf}{\par\hangindent=1.2em\hangafter=1 }
+\rf R. Ahumada et al. The 16th data release of the Sloan Digital Sky Surveys: first release from the APOGEE-2 Southern Survey and full release of eBOSS spectra. \textit{The Astrophysical Journal Supplement Series}, 249:3, 2020. \url{https://doi.org/10.3847/1538-4365/ab929e}
+\rf Astropy Collaboration, A. M. Price-Whelan, et al. The Astropy Project: sustaining and growing a community-oriented open-source project and the latest major release (v5.0) of the core package. \textit{The Astrophysical Journal}, 935:167, 2022. \url{https://doi.org/10.3847/1538-4357/ac7c74}
+\rf M. W. Auger, T. Treu, A. S. Bolton, R. Gavazzi, L. V. E. Koopmans, P. J. Marshall, K. Bundy, and L. A. Moustakas. The Sloan Lens ACS Survey. IX. Colors, lensing, and stellar masses of early-type galaxies. \textit{The Astrophysical Journal}, 705:1099, 2009. \url{https://doi.org/10.1088/0004-637X/705/2/1099}
+\rf M. R. Blanton et al. Sloan Digital Sky Survey IV: mapping the Milky Way, nearby galaxies, and the distant universe. \textit{The Astronomical Journal}, 154:28, 2017. \url{https://doi.org/10.3847/1538-3881/aa7567}
+\rf A. S. Bolton, S. Burles, L. V. E. Koopmans, T. Treu, and L. A. Moustakas. The Sloan lens ACS survey. I. A large spectroscopically selected sample of massive early-type lens galaxies. \textit{The Astrophysical Journal}, 638:703, 2006. \url{https://doi.org/10.1086/498884}
+\rf A. S. Bolton et al. The Sloan lens ACS survey. V. The full ACS strong-lens sample. \textit{The Astrophysical Journal}, 682:964, 2008. \url{https://doi.org/10.1086/589327}
+\rf C. R. Bom et al. A neural network gravitational arc finder based on the Mediatrix filamentation method. \textit{Astronomy \& Astrophysics}, 597:A135, 2017. \url{https://doi.org/10.1051/0004-6361/201629159}
+\rf J. R. Brownstein et al. The BOSS emission-line lens survey (BELLS). I. A large spectroscopically selected sample of lens galaxies at redshift $\sim$0.5. \textit{The Astrophysical Journal}, 744:41, 2012. \url{https://doi.org/10.1088/0004-637X/744/1/41}
+\rf R. Ca\~nameras et al. HOLISMOKES II. Identifying galaxy-scale strong gravitational lenses in Pan-STARRS using convolutional neural networks. \textit{Astronomy \& Astrophysics}, 644:A163, 2020. \url{https://doi.org/10.1051/0004-6361/202038219}
+\rf R. Ca\~nameras et al. HOLISMOKES VI. New galaxy-scale strong lens candidates from the HSC-SSP imaging survey. \textit{Astronomy \& Astrophysics}, 653:L6, 2021. \url{https://doi.org/10.1051/0004-6361/202141758}
+\rf R. Ca\~nameras et al. HOLISMOKES XI. Evaluation of supervised neural networks for strong-lens searches in ground-based imaging surveys. \textit{Astronomy \& Astrophysics}, 692:A72, 2024. \url{https://doi.org/10.1051/0004-6361/202347072}
+\rf L. Ciotti and G. Bertin. Analytical properties of the $R^{1/m}$ law. \textit{Astronomy \& Astrophysics}, 352:447, 1999.
+\rf T. E. Collett. The population of galaxy--galaxy strong lenses in forthcoming optical imaging surveys. \textit{The Astrophysical Journal}, 811:20, 2015. \url{https://doi.org/10.1088/0004-637X/811/1/20}
+\rf K. S. Dawson et al. The Baryon Oscillation Spectroscopic Survey of SDSS-III. \textit{The Astronomical Journal}, 145:10, 2013. \url{https://doi.org/10.1088/0004-6256/145/1/10}
+\rf A. Dey et al. Overview of the DESI legacy imaging surveys. \textit{The Astronomical Journal}, 157:168, 2019. \url{https://doi.org/10.3847/1538-3881/ab089d}
+\rf G. V. Donatiello et al. LUMA: a CNN for strong gravitational lens searches in astronomical imaging. \textit{Astronomy and Computing}, 58:101198, 2027. \url{https://doi.org/10.1016/j.ascom.2026.101198}
+\rf B. Efron. Bootstrap methods: another look at the jackknife. \textit{The Annals of Statistics}, 7:1, 1979. \url{https://doi.org/10.1214/aos/1176344552}
+\rf D. J. Eisenstein et al. SDSS-III: massive spectroscopic surveys of the distant Universe, the Milky Way, and extra-solar planetary systems. \textit{The Astronomical Journal}, 142:72, 2011. \url{https://doi.org/10.1088/0004-6256/142/3/72}
+\rf Euclid Collaboration, Y. Mellier, et al. Euclid. I. Overview of the Euclid mission. \textit{Astronomy \& Astrophysics}, 697:A1, 2025. \url{https://doi.org/10.1051/0004-6361/202450810}
+\rf Euclid Collaboration, M. Walmsley, et al. Euclid quick data release (Q1). XXVI. The strong lensing discovery engine A -- system overview and first lens sample. \textit{Astronomy \& Astrophysics}, 711:A26, 2026.
+\rf T. Fawcett. An introduction to ROC analysis. \textit{Pattern Recognition Letters}, 27:861, 2006. \url{https://doi.org/10.1016/j.patrec.2005.10.010}
+\rf M. Fogliardi et al. (Euclid Collaboration). Euclid Data Release 1 (DR1). Enhancing deep-learning models: the impact of image processing and training data selection for strong-lens detection. arXiv:2611.17420, 2026. \url{https://doi.org/10.48550/arXiv.2611.17420}
+\rf R. Gavazzi, P. J. Marshall, T. Treu, and A. Sonnenfeld. RINGFINDER: automated detection of galaxy-scale gravitational lenses in ground-based multi-filter imaging data. \textit{The Astrophysical Journal}, 785:144, 2014. \url{https://doi.org/10.1088/0004-637X/785/2/144}
+\rf R. Geirhos, J.-H. Jacobsen, C. Michaelis, R. Zemel, W. Brendel, M. Bethge, and F. A. Wichmann. Shortcut learning in deep neural networks. \textit{Nature Machine Intelligence}, 2:665, 2020. \url{https://doi.org/10.1038/s42256-020-00257-z}
+\rf A. Ginsburg et al. astroquery: an astronomical web-querying package in Python. \textit{The Astronomical Journal}, 157:98, 2019. \url{https://doi.org/10.3847/1538-3881/aafc33}
+\rf J. Gonz\'alez et al. Does machine learning work? A comparative analysis of strong gravitational lens searches in the Dark Energy Survey. arXiv:2510.23782, 2025. \url{https://doi.org/10.48550/arXiv.2510.23782}
+\rf J. E. Gunn et al. The 2.5 m telescope of the Sloan Digital Sky Survey. \textit{The Astronomical Journal}, 131:2332, 2006. \url{https://doi.org/10.1086/500975}
+\rf J. A. Hanley and B. J. McNeil. The meaning and use of the area under a receiver operating characteristic (ROC) curve. \textit{Radiology}, 143:29, 1982. \url{https://doi.org/10.1148/radiology.143.1.7063747}
+\rf C. R. Harris et al. Array programming with NumPy. \textit{Nature}, 585:357, 2020. \url{https://doi.org/10.1038/s41586-020-2649-2}
+\rf P. Hartley, R. Flamary, N. Jackson, A. S. Tagore, and R. B. Metcalf. Support vector machine classification of strong gravitational lenses. \textit{Monthly Notices of the Royal Astronomical Society}, 471:3378, 2017. \url{https://doi.org/10.1093/mnras/stx1733}
+\rf K. He, X. Zhang, S. Ren, and J. Sun. Deep residual learning for image recognition. In \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 770--778, 2016. \url{https://doi.org/10.1109/CVPR.2016.90}
+\rf A. Herle, C. M. O'Riordan, and S. Vegetti. Selection functions of strong lens finding neural networks. \textit{Monthly Notices of the Royal Astronomical Society}, 534:1093, 2024. \url{https://doi.org/10.1093/mnras/stae2106}
+\rf Y. D. Hezaveh, L. Perreault Levasseur, and P. J. Marshall. Fast automated analysis of strong gravitational lenses with convolutional neural networks. \textit{Nature}, 548:555, 2017. \url{https://doi.org/10.1038/nature23463}
+\rf Y.-M. Hsu et al. A new way to discover strong gravitational lenses: pairwise spectroscopic search from DESI DR1. \textit{The Astrophysical Journal Supplement Series}, 282:41, 2026. \url{https://doi.org/10.3847/1538-4365/ae27ce}
+\rf X. Huang et al. Finding strong gravitational lenses in the DESI DECam legacy survey. \textit{The Astrophysical Journal}, 894:78, 2020. \url{https://doi.org/10.3847/1538-4357/ab7ffb}
+\rf X. Huang et al. Discovering new strong gravitational lenses in the DESI legacy imaging surveys. \textit{The Astrophysical Journal}, 909:27, 2021. \url{https://doi.org/10.3847/1538-4357/abd62b}
+\rf X. Huang et al. DESI Strong Lens Foundry II: DESI spectroscopy for strong lens candidates. arXiv:2509.18089, 2025. \url{https://doi.org/10.48550/arXiv.2509.18089}
+\rf X. Huang et al. DESI Strong Lens Foundry. I. HST observations and modeling with GIGA-Lens. \textit{The Astrophysical Journal}, 998:69, 2026. \url{https://doi.org/10.3847/1538-4357/ae22d2}
+\rf J. D. Hunter. Matplotlib: a 2D graphics environment. \textit{Computing in Science \& Engineering}, 9:90, 2007. \url{https://doi.org/10.1109/MCSE.2007.55}
+\rf J. C. Inchausti et al. Strong lens discoveries in DESI Legacy Imaging Surveys DR10 with two deep learning architectures. \textit{The Astrophysical Journal}, 1008:102, 2026. \url{https://doi.org/10.3847/1538-4357/ae884d}
+\rf \v{Z}. Ivezi\'c et al. LSST: from science drivers to reference design and anticipated data products. \textit{The Astrophysical Journal}, 873:111, 2019. \url{https://doi.org/10.3847/1538-4357/ab042c}
+\rf C. Jacobs, K. Glazebrook, T. Collett, A. More, and C. McCarthy. Finding strong lenses in CFHTLS using convolutional neural networks. \textit{Monthly Notices of the Royal Astronomical Society}, 471:167, 2017. \url{https://doi.org/10.1093/mnras/stx1492}
+\rf C. Jacobs et al. An extended catalog of galaxy--galaxy strong gravitational lenses discovered in DES using convolutional neural networks. \textit{The Astrophysical Journal Supplement Series}, 243:17, 2019. \url{https://doi.org/10.3847/1538-4365/ab26b6}
+\rf C. Jacobs, K. Glazebrook, A. K. Qin, and T. Collett. Exploring the interpretability of deep neural networks used for gravitational lens finding with a sensitivity probe. \textit{Astronomy and Computing}, 38:100535, 2022. \url{https://doi.org/10.1016/j.ascom.2021.100535}
+\rf I. J\o rgensen, M. Franx, and P. Kj\ae rgaard. Spectroscopy for E and S0 galaxies in nine clusters. \textit{Monthly Notices of the Royal Astronomical Society}, 276:1341, 1995. \url{https://doi.org/10.1093/mnras/276.4.1341}
+\rf R. Joseph et al. A PCA-based automated finder for galaxy-scale strong lenses. \textit{Astronomy \& Astrophysics}, 566:A63, 2014. \url{https://doi.org/10.1051/0004-6361/201423365}
+\rf C. R. Keeton. A catalog of mass models for gravitational lensing. arXiv e-prints, astro-ph/0102341, 2001. \url{https://doi.org/10.48550/arXiv.astro-ph/0102341}
+\rf A. Kendall, Y. Gal, and R. Cipolla. Multi-task learning using uncertainty to weigh losses for scene geometry and semantics. In \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 7482--7491, 2018. \url{https://doi.org/10.1109/CVPR.2018.00781}
+\rf L. V. E. Koopmans, T. Treu, A. S. Bolton, S. Burles, and L. A. Moustakas. The Sloan lens ACS survey. III. The structure and formation of early-type galaxies and their evolution since $z\approx1$. \textit{The Astrophysical Journal}, 649:599, 2006. \url{https://doi.org/10.1086/505696}
+\rf R. Kormann, P. Schneider, and M. Bartelmann. Isothermal elliptical gravitational lens models. \textit{Astronomy \& Astrophysics}, 284:285, 1994.
+\rf F. Lanusse, Q. Ma, N. Li, T. E. Collett, C.-L. Li, S. Ravanbakhsh, R. Mandelbaum, and B. P\'oczos. CMU DeepLens: deep learning for automatic image-based galaxy--galaxy strong lens finding. \textit{Monthly Notices of the Royal Astronomical Society}, 473:3895, 2018. \url{https://doi.org/10.1093/mnras/stx1665}
+\rf R. Laureijs et al. Euclid definition study report. ESA/SRE(2011)12, arXiv:1110.3193, 2011. \url{https://doi.org/10.48550/arXiv.1110.3193}
+\rf F. Lenzen, S. Schindler, and O. Scherzer. Automatic detection of arcs and arclets formed by gravitational lensing. \textit{Astronomy \& Astrophysics}, 416:391, 2004. \url{https://doi.org/10.1051/0004-6361:20034619}
+\rf N. E. P. Lines et al. (Euclid Collaboration). Euclid Data Release 1 (DR1). Euclid Lens Identification Pipeline and Scientific Exploration (ECLIPSE) A: strong lens catalogue overview. arXiv:2611.15883, 2026. \url{https://doi.org/10.48550/arXiv.2611.15883}
+\rf I. Loshchilov and F. Hutter. Decoupled weight decay regularization. In \textit{International Conference on Learning Representations (ICLR)}, 2019.
+\rf P. J. Marshall et al. Space Warps -- I. Crowdsourcing the discovery of gravitational lenses. \textit{Monthly Notices of the Royal Astronomical Society}, 455:1171, 2016. \url{https://doi.org/10.1093/mnras/stv2009}
+\rf R. B. Metcalf et al. The strong gravitational lens finding challenge. \textit{Astronomy \& Astrophysics}, 625:A119, 2019. \url{https://doi.org/10.1051/0004-6361/201832797}
+\rf B. Moraes, J.-P. Kneib, A. Leauthaud, et al. The CFHT/MegaCam Stripe-82 Survey. \textit{Revista Mexicana de Astronom\'{\i}a y Astrof\'{\i}sica Conference Series}, 44:202, 2014.
+\rf A. More et al. Space Warps -- II. New gravitational lens candidates from the CFHTLS discovered through citizen science. \textit{Monthly Notices of the Royal Astronomical Society}, 455:1191, 2016. \url{https://doi.org/10.1093/mnras/stv1965}
+\rf A. More et al. Systematic comparison of neural networks used in discovering strong gravitational lenses. \textit{Monthly Notices of the Royal Astronomical Society}, 533:525, 2024. \url{https://doi.org/10.1093/mnras/stae1597}
+\rf J. A. Mu\~noz et al. The CASTLES project. \textit{Astrophysics and Space Science}, 263:51, 1998. \url{https://doi.org/10.1023/A:1002120921330}
+\rf R. Narayan and M. Bartelmann. Lectures on gravitational lensing. arXiv:astro-ph/9606001, 1996. \url{https://doi.org/10.48550/arXiv.astro-ph/9606001}
+\rf D. A. Nix and A. S. Weigend. Estimating the mean and variance of the target probability distribution. \textit{Proceedings of the IEEE International Conference on Neural Networks}, 1:55, 1994. \url{https://doi.org/10.1109/ICNN.1994.374138}
+\rf F. Ochsenbein, P. Bauer, and J. Marcout. The VizieR database of astronomical catalogues. \textit{Astronomy \& Astrophysics Supplement Series}, 143:23, 2000. \url{https://doi.org/10.1051/aas:2000169}
+\rf A. Paszke et al. PyTorch: an imperative style, high-performance deep learning library. In \textit{Advances in Neural Information Processing Systems 32}, pages 8024--8035, 2019.
+\rf R. Pearce-Casey et al. Euclid: searches for strong gravitational lenses using convolutional neural nets in Early Release Observations of the Perseus field. \textit{Astronomy \& Astrophysics}, 696:A214, 2025.
+\rf F. Pedregosa et al. Scikit-learn: machine learning in Python. \textit{Journal of Machine Learning Research}, 12:2825, 2011.
+\rf C. E. Petrillo et al. Finding strong gravitational lenses in the Kilo Degree Survey with convolutional neural networks. \textit{Monthly Notices of the Royal Astronomical Society}, 472:1129, 2017. \url{https://doi.org/10.1093/mnras/stx2052}
+\rf C. E. Petrillo et al. LinKS: discovering galaxy-scale strong lenses in the Kilo-Degree Survey using convolutional neural networks. \textit{Monthly Notices of the Royal Astronomical Society}, 484:3879, 2019. \url{https://doi.org/10.1093/mnras/stz189}
+\rf S. Refsdal. On the possibility of determining Hubble's parameter and the masses of galaxies from the gravitational lens effect. \textit{Monthly Notices of the Royal Astronomical Society}, 128:307, 1964. \url{https://doi.org/10.1093/mnras/128.4.307}
+\rf K. Rojas et al. Search of strong lens systems in the Dark Energy Survey using convolutional neural networks. \textit{Astronomy \& Astrophysics}, 668:A73, 2022. \url{https://doi.org/10.1051/0004-6361/202142119}
+\rf T. Saito and M. Rehmsmeier. The precision--recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. \textit{PLoS ONE}, 10:e0118432, 2015. \url{https://doi.org/10.1371/journal.pone.0118432}
+\rf P. Schneider, J. Ehlers, and E. E. Falco. \textit{Gravitational Lenses}. Springer, Berlin, 1992. \url{https://doi.org/10.1007/978-3-662-03758-4}
+\rf G. Seidel and M. Bartelmann. Arcfinder: an algorithm for the automatic detection of gravitational arcs. \textit{Astronomy \& Astrophysics}, 472:341, 2007. \url{https://doi.org/10.1051/0004-6361:20066097}
+\rf R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra. Grad-CAM: visual explanations from deep networks via gradient-based localization. In \textit{Proceedings of the IEEE International Conference on Computer Vision (ICCV)}, pages 618--626, 2017. \url{https://doi.org/10.1109/ICCV.2017.74}
+\rf Y. Shu et al. Prediction of supernova rates in known galaxy--galaxy strong-lens systems. \textit{The Astrophysical Journal}, 864:91, 2018. \url{https://doi.org/10.3847/1538-4357/aad5ea}
+\rf S. A. Smee et al. The multi-object, fiber-fed spectrographs for the Sloan Digital Sky Survey and the Baryon Oscillation Spectroscopic Survey. \textit{The Astronomical Journal}, 146:32, 2013. \url{https://doi.org/10.1088/0004-6256/146/2/32}
+\rf A. Sonnenfeld et al. Survey of gravitationally-lensed objects in HSC imaging (SuGOHI). I. Automatic search for galaxy-scale strong lenses. \textit{Publications of the Astronomical Society of Japan}, 70:S29, 2018. \url{https://doi.org/10.1093/pasj/psx062}
+\rf G. Stein et al. Mining for strong gravitational lenses with self-supervised learning. \textit{The Astrophysical Journal}, 932:107, 2022. \url{https://doi.org/10.3847/1538-4357/ac6d63}
+\rf C. Storfer et al. New strong gravitational lenses from the DESI legacy imaging surveys data release 9. \textit{The Astrophysical Journal Supplement Series}, 274:16, 2024. \url{https://doi.org/10.3847/1538-4365/ad527e}
+\rf K. Subramanian and S. A. Cowling. On local conditions for multiple imaging by bounded, smooth gravitational lenses. \textit{Monthly Notices of the Royal Astronomical Society}, 219:333, 1986. \url{https://doi.org/10.1093/mnras/219.2.333}
+\rf T. Treu. Strong lensing by galaxies. \textit{Annual Review of Astronomy and Astrophysics}, 48:87, 2010. \url{https://doi.org/10.1146/annurev-astro-081309-130924}
+\rf University of Washington. Rubin observatory begins landmark 10-year timelapse of night sky. \url{https://www.washington.edu/news/2026/06/30/rubin-observatory-legacy-survey-space-time-lsst/}, 2026. UW News, 30 June 2026.
+\rf S. Vegetti, D. J. Lagattuta, J. P. McKean, M. W. Auger, C. D. Fassnacht, and L. V. E. Koopmans. Gravitational detection of a low-mass dark satellite galaxy at cosmological distance. \textit{Nature}, 481:341, 2012. \url{https://doi.org/10.1038/nature10669}
+\rf S. H. Vincken et al. (Euclid Collaboration). Euclid Data Release 1 (DR1). Learning machine learning: investigating the complementarity and biases of strong gravitational lens finding networks on Euclid data. arXiv:2611.31231, 2026. \url{https://doi.org/10.48550/arXiv.2611.31231}
+\rf P. Virtanen et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. \textit{Nature Methods}, 17:261, 2020. \url{https://doi.org/10.1038/s41592-019-0686-2}
+\rf L. Vujeva et al. lenscat: a public and community-contributed catalogue of known strong gravitational lenses. \textit{Philosophical Transactions of the Royal Society A}, 383:20240168, 2025. \url{https://doi.org/10.1098/rsta.2024.0168}
+\rf M. Walmsley et al. Galaxy Zoo DECaLS: detailed visual morphology measurements from volunteers and deep learning for 314\,000 galaxies. \textit{Monthly Notices of the Royal Astronomical Society}, 509:3966, 2022. \url{https://doi.org/10.1093/mnras/stab2093}
+\rf J. Wilde, S. Serjeant, J. M. Bromley, H. Dickinson, L. V. E. Koopmans, and R. B. Metcalf. Detecting gravitational lenses using machine learning: exploring interpretability and sensitivity to rare lensing configurations. \textit{Monthly Notices of the Royal Astronomical Society}, 512:3464, 2022. \url{https://doi.org/10.1093/mnras/stac562}
+\rf E. B. Wilson. Probable inference, the law of succession, and statistical inference. \textit{Journal of the American Statistical Association}, 22:209, 1927. \url{https://doi.org/10.1080/01621459.1927.10502953}
+\rf K. C. Wong et al. H0LiCOW -- XIII. A 2.4 per cent measurement of $H_0$ from lensed quasars: $5.3\sigma$ tension between early- and late-Universe probes. \textit{Monthly Notices of the Royal Astronomical Society}, 498:1420, 2020. \url{https://doi.org/10.1093/mnras/stz3094}
+\rf D. G. York et al. The Sloan Digital Sky Survey: technical summary. \textit{The Astronomical Journal}, 120:1579, 2000. \url{https://doi.org/10.1086/301513}
+\rf R. Zhang. Making convolutional networks shift-invariant again. In \textit{Proceedings of the 36th International Conference on Machine Learning (ICML)}, pages 7324--7334, 2019.
+\par\endgroup
+%% ---- v5_appendix ----
+\clearpage
+\appendix
+\makeatletter\@addtoreset{table}{section}\@addtoreset{figure}{section}\@addtoreset{equation}{section}\makeatother
+
+\section{Model \mS\ in detail}\label{app:s}
+
+This appendix records the analysis of the simulation-only baseline. Every result here is on model~\mS's own simulated test split, whose arcs and companions are unrealistic (Section~\ref{sec:sims}), unless a real sample is named.
+
+\subsection{Simulated test results}
+
+On the 877 simulated test stamps model~\mS\ reaches an AUC of $0.951^{+0.007}_{-0.006}$ (68 per cent bootstrap interval). At its validation-fixed 1 per cent threshold (0.792, no averaging) it recovers 419 of 651 test lenses (completeness $0.644\pm0.019$) and flags one of 226 negatives. Test-time averaging over the eight $D_4$ views raises its ROC-read completeness at 1 per cent from 0.685 to 0.727 at unchanged AUC. Model~\mG's threshold, chosen for 1 per cent on 241 validation negatives, realises 4.0 per cent on test, because so few negatives fix a threshold only approximately and a model with a sharper score distribution is more sensitive to that error; this is why Doppel's thresholds are set on 5,513 validation negatives.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\textwidth]{figures/Figure_A1.png}
+\caption{ROC curves of model~\mS\ (detection checkpoint, no test-time averaging) for simulated test lenses (left), the 407 Huang et al. (2021) candidates (centre) and the 68 SLACS grade-A lenses (right), all against the 226 companion negatives. In the centre panel the curve stays close to the diagonal at low false-positive rates and gains most of its area in a steep rise near 0.35.}\label{fig:roc}
+\end{figure}
+
+\subsection{Ablation and training variability}\label{app:abl}
+
+Six configurations of model~\mS's recipe were trained with seeds 1234 and 7 (Table~\ref{tab:abl}): the baseline production recipe; A, adding mixed precision and a five-epoch warm-up; and four configurations each adding one change to A. The original twelve runs were made on a laptop GPU with PyTorch 2.11 on exactly this repository's dataset (manifest SHA-256 beginning \texttt{aa3390517274}); a per-run summary of their records (\texttt{run\_statistics.json}) and the script that aggregates it into Table~\ref{tab:ablres} (\texttt{aggregate\_runs.py}) are provided as supplementary material, but the full records and the training code are not public. The baseline and \mG\ were re-run with the repository code, changing only the floor. Only the corrected floor produces a large change (Table~\ref{tab:ablres}): simulated AUC $0.945\to0.989$ in the original runs and $0.943\to0.988$ in the re-run, Huang AUC against the companion negatives $0.68\to0.84$ and $0.73\to0.88$. Blur-pool (C1) gives a small simulated gain; mixed precision, learned loss weighting (Kendall et al., 2018) and strided downsampling do not improve on the baseline beyond the seed spread. On real lenses training variability dominates: the seed SD of the SLACS AUC reaches 0.076 (baseline) and 0.061 (\mG), about twice a single run's bootstrap half-width, and the re-run's real-sample AUCs differ from the original per-run values by up to 0.18 (Table~\ref{tab:runs}). The corrected floor also lowers the $\tE$ RMSE of the detection-selected checkpoints from 0.23--0.25\as\ to 0.16--0.17\as, so with the corrected normalisation one checkpoint is better at both tasks than the production pair is at either.
+
+\begin{table}[!ht]
+\caption{Configurations in the ablation. The code that trained runs A--C2 is not public; the baseline and \mG\ are re-run with this repository's code. All share the optimiser, schedule, data and seeds of Table~\ref{tab:settings}, and are selected on validation ROC AUC.}\label{tab:abl}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Run} & \textbf{Change}\\
+\midrule
+Baseline & production detection recipe: fp32, no warm-up, max-pool, stretch floor 0.5\\
+A & + bf16 mixed precision and a 5-epoch linear warm-up\\
+B & A + learned task-uncertainty loss weighting (Kendall et al., 2018)\\
+C1 & A + anti-aliased blur-pool downsampling (Zhang, 2019)\\
+C2 & A + learned depthwise stride-2 downsampling\\
+\mG & A + stretch noise floor corrected for nanomaggie units ($10^{-6}$ instead of 0.5)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Ablation results against model~\mS's 226 companion negatives: mean $\pm$ SD over seeds 1234 and 7, no test-time averaging. Upper block: the original runs (the baseline's seed-1234 run predates the restored Huang set, so its Huang entry has one seed). Lower block: the re-run with the repository code. TPR@1\% is ROC-read in both blocks: the aggregation script reads it from each run's ROC curve.}\label{tab:ablres}
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Run} & \textbf{Sim. AUC} & \textbf{Sim. TPR@1\%} & \textbf{Huang AUC} & \textbf{CASTLES AUC} & \textbf{SLACS AUC}\\
+\midrule
+Baseline & $0.945\pm0.002$ & $0.644\pm0.016$ & 0.682 (seed 7) & $0.585\pm0.094$ & $0.554\pm0.076$\\
+A & $0.945\pm0.003$ & $0.611\pm0.013$ & $0.682\pm0.039$ & $0.581\pm0.033$ & $0.595\pm0.038$\\
+B & $0.937\pm0.001$ & $0.603\pm0.036$ & $0.645\pm0.052$ & $0.531\pm0.008$ & $0.513\pm0.037$\\
+C1 & $0.956\pm0.001$ & $0.726\pm0.031$ & $0.727\pm0.014$ & $0.622\pm0.066$ & $0.551\pm0.018$\\
+C2 & $0.949\pm0.007$ & $0.660\pm0.134$ & $0.745\pm0.049$ & $0.550\pm0.195$ & $0.520\pm0.026$\\
+\mG & $\mathbf{0.989\pm0.001}$ & $\mathbf{0.863\pm0.022}$ & $\mathbf{0.842\pm0.023}$ & $0.617\pm0.063$ & $0.583\pm0.061$\\
+\midrule
+Baseline, re-run & $0.943\pm0.007$ & $0.641\pm0.110$ & $0.725\pm0.033$ & $0.628\pm0.093$ & $0.623\pm0.049$\\
+\mG, re-run & $\mathbf{0.988\pm0.001}$ & $\mathbf{0.878\pm0.012}$ & $\mathbf{0.879\pm0.004}$ & $0.711\pm0.012$ & $0.642\pm0.000$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Every completed ablation run, without test-time averaging. $\tE$ RMSE is on the simulated test lenses. The C2 seed-1234 regression head diverged (RMSE 28.8\as) while its classifier trained normally; the full run records are not public, so the cause cannot be investigated. The two \mG\ re-run seeds were scored separately (different checkpoints); their SLACS AUCs agree to three decimals by coincidence.}\label{tab:runs}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Run (seed)} & \textbf{Sim. AUC} & \textbf{Sim. TPR@1\%} & \textbf{SLACS AUC} & \textbf{Huang AUC} & \textbf{CASTLES AUC} & $\tE$ \textbf{RMSE (\as)}\\
+\midrule
+Baseline (1234) & 0.943 & 0.633 & 0.501 & --- & 0.519 & 0.247\\
+Baseline (7) & 0.947 & 0.656 & 0.608 & 0.682 & 0.652 & 0.234\\
+A (1234) & 0.947 & 0.602 & 0.568 & 0.710 & 0.604 & 0.239\\
+A (7) & 0.944 & 0.621 & 0.622 & 0.655 & 0.558 & 0.245\\
+B (1234) & 0.937 & 0.578 & 0.487 & 0.682 & 0.525 & 0.243\\
+B (7) & 0.938 & 0.628 & 0.539 & 0.608 & 0.537 & 0.243\\
+C1 (1234) & 0.955 & 0.704 & 0.564 & 0.737 & 0.669 & 0.221\\
+C1 (7) & 0.957 & 0.748 & 0.538 & 0.717 & 0.575 & 0.220\\
+C2 (1234) & 0.944 & 0.565 & 0.538 & 0.710 & 0.412 & 28.8\\
+C2 (7) & 0.954 & 0.754 & 0.502 & 0.780 & 0.688 & 0.226\\
+\mG\ (1234) & 0.990 & 0.879 & 0.540 & 0.858 & 0.662 & 0.167\\
+\mG\ (7) & 0.988 & 0.848 & 0.626 & 0.826 & 0.572 & 0.157\\
+\midrule
+Baseline, re-run (1234) & 0.948 & 0.719 & 0.588 & 0.748 & 0.694 & 0.230\\
+Baseline, re-run (7) & 0.939 & 0.564 & 0.658 & 0.701 & 0.562 & 0.231\\
+\mG, re-run (1234) & 0.988 & 0.886 & 0.6419 & 0.882 & 0.703 & 0.163\\
+\mG, re-run (7) & 0.987 & 0.869 & 0.6422 & 0.876 & 0.720 & 0.159\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Einstein radius and enclosed mass}\label{app:regres}
+
+On its 651 simulated test lenses the regression checkpoint of model~\mS\ recovers $\tE$ with an RMS error of 0.226\as\ (68 per cent interval 0.217--0.235\as), a bias of $-0.017$\as\ and Pearson $r=0.927$, 62 per cent better than always predicting the mean. The standardised residuals have a dispersion of 0.89, and 72.7, 98.3 and 99.8 per cent fall within 1, 2 and $3\sigma$; discarding the least confident lenses improves the RMS of the rest (0.123, 0.155 and 0.186\as\ for the most confident 25, 50 and 80 per cent). The residuals depend on ellipticity, from $-0.15$\as\ for nearly round lenses to $+0.15$\as\ for the flattest, at fixed $\tE$.
+
+A network that measured the area-equivalent image size well but could not determine $q$ would return $(\tE/\sqrt q)\langle\sqrt q\rangle$; one that determined $q$ exactly would return $\tE$. Interpolating with a phenomenological shrinkage coefficient $\lambda\in[0,1]$, the fractional bias is
+\begin{equation}\label{eq:shrink}
+b(q)=\lambda\left(\frac{\langle\sqrt q\rangle}{\sqrt q}-1\right),
+\end{equation}
+with $\langle\sqrt q\rangle=0.82$ for $q\sim\mathcal U(0.40,0.95)$, so the bias changes sign at $q=0.67$. The linear interpolation is a model, not a derivation, and $\lambda$ summarises how far the estimates shrink rather than measuring a fraction of information. A least-squares fit to the 651 per-lens residuals gives $\lambda=0.52\pm0.06$ (bootstrap standard error), unchanged when $\tE$ is added as a covariate, and the binned bias changes sign where equation~(\ref{eq:shrink}) places it (Fig.~\ref{fig:shrink}a). Model~\mG\ gives $\lambda=0.39$ and an RMSE of 0.155\as; Doppel, which has an axis-ratio output, recovers $q$ only weakly ($r=0.34$), consistent with this reading.
+
+\para{From an angle to a mass.} Rearranging equation~(\ref{eq:thetaE}) gives the projected mass inside the Einstein radius,
+\begin{equation}\label{eq:ME}
+M_{\rm E}=\frac{c^2}{4G}\,\frac{D_{\rm l}D_{\rm s}}{D_{\rm ls}}\,\tE^2,
+\end{equation}
+which we evaluate in a flat $\Lambda$CDM cosmology with $H_0=70$~km\,s$^{-1}$\,Mpc$^{-1}$ and $\Omega_m=0.3$, the convention of the SLACS analyses (Bolton et al., 2008; Auger et al., 2009). It is correct for the area-equivalent radius; given the semi-minor axis of a flattened lens it underestimates the mass by a factor $q$. To first order a fractional error $\varepsilon$ in $\tE$ becomes $2\varepsilon$ in mass (the higher-order terms are examined below).
+
+Converted to enclosed mass with redshift pairs from real SLACS systems (equation~(\ref{eq:ME})), the fractional mass error has an RMS of 41 per cent and a mean of $+5.7$ per cent. For zero-mean Gaussian angle errors of dispersion $\sigma$ the RMS ratio of mass to angle error is $\sqrt{4+3\sigma^2}$, 2.02 at the measured $\sigma=0.164$; we observe 2.52, and the least-squares slope through the origin is 2.47, both because the residuals have a heavy positive tail (Fig.~\ref{fig:shrink}c). The physics behind the training set agrees with independent measurements to about 10 per cent: for 58 SLACS lenses the isothermal prediction from the velocity dispersion tracks the published $\tE$ with median ratio 1.102 (68 per cent interval 1.080--1.144), and for SLACS~J0037$-$0942 the pipeline gives $M_{\rm E}=2.94\times10^{11}\,\Msun$ within 4.96~kpc against $2.95\times10^{11}\,\Msun$ from Auger et al. (2009) in the same cosmology. The aperture correction of J\o rgensen et al. (1995) removes 1.7 points of the 10 per cent offset.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\textwidth]{figures/Figure_A2.pdf}
+\caption{Model~\mS\ regression checkpoint on the 651 simulated test lenses. (a) Binned fractional $\tE$ bias against ellipticity, with the $q$-blind limit of equation~(\ref{eq:shrink}) and the fitted $\lambda$. (b) RMS error of the lenses retained when the least confident are discarded. (c) Quantiles of the fractional mass error against a Gaussian; the upper tail departs from the line.}\label{fig:shrink}
+\end{figure}
+
+\subsection{What the network learned}\label{app:learned}
+
+\para{Matched pairs.} A simulated lens outranks its own companion-injected twin in 94.2 per cent of the 651 test pairs (68 per cent interval 93.2--95.0). Both members of each pair carry the unrealistically blue light of model~\mS's simulations, and with realistic companions the same model separates lens from twin in 59.4 per cent of pairs.
+
+\para{Invariance probes.} Gaussian noise and a constant sky pedestal leave the AUC unchanged, and translating the cutout by 3--6 pixels changes it by 0.002. Rescaling brightness by a factor of two costs 0.016--0.018 in AUC and moves a typical score by 0.10; reddening ($z\times1.3$, $g\times0.7$) costs 0.073 and bluening 0.033 (Fig.~\ref{fig:probes}). Among negatives the score is anti-correlated with the brightness of the injected companion (Spearman $\rho=-0.36$): the network learned that ``a blob without an arc is not a lens'', a rule that says nothing about an image with no blob at all.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=0.70\textwidth]{figures/Figure_A3.png}
+\caption{Invariance probes for model~\mS\ on its test split: change in ROC AUC (left) and mean absolute change in stamp score (right) under perturbations that carry no lensing information.}\label{fig:probes}
+\end{figure}
+
+\para{Saliency.} Grad-CAM maps (Selvaraju et al., 2017) at the output of the fourth residual block (Fig.~\ref{fig:cam}) place the evidence for correctly identified lenses on the deflector and the annulus where the lensed light lies. At an effective resolution of about 2\as\ they cannot separate an arc from its deflector when $\tE$ is of order the seeing, so they establish where the evidence lies, not that the network has isolated the arc; occlusion mapping (Wilde et al., 2022) would be needed for that.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=0.52\textwidth]{figures/Figure_A4.png}
+\caption{Grad-CAM for model~\mS\ (detection checkpoint, no averaging). Each pair shows the input (display stretch saturating at $28\sigma$) and the map; the cyan contour encloses the half-maximum region. Rows: correct lenses, correct non-lenses, false positives, false negatives, classified at a score of 0.5 for illustration. The examples are illustrative, not a statistical sample.}\label{fig:cam}
+\end{figure}
+
+\para{False positives.} At a threshold that flags 1 per cent of Doppel's plain test galaxies, model~\mS\ flags 20 per cent of procedural rings and 8 per cent of real Galaxy Zoo spirals (Fig.~\ref{fig:v2fp}). In a catalogue run of 232 known systems, the third-highest score went to SLACS~J2225+1259, a grade-X system that HST imaging showed is not a lens, with its saliency between the early-type galaxy and an adjacent blue object; and the grade-A system J0808+4706 scored above threshold because of a saturated bleed trail beside the deflector, an instrumental contaminant that Doppel's artefact flag now marks.
+
+\para{Pilot search.} Model~\mS\ scored 227 held-out SDSS galaxies with median 0.257 and maximum 0.719, so no object exceeded its 1 per cent threshold, and the median score of 120 Huang candidates in the catalogue run (0.24) was no higher: the typical real lens was not separated from the typical galaxy with nothing beside it. Doppel placed 11 of the same 227 above its candidate threshold and none above its high threshold, as expected by chance. In a pilot grading of the 20 highest-ranked of these galaxies, with 20 hidden checks, the two authors reached hidden-check AUCs of 0.88 and 0.83, agreed fairly ($\kappa=0.31$), and found no candidate.
+
+\section{Network and training settings}\label{app:net}
+
+Table~\ref{tab:layers} lists the network of model~\mS\ layer by layer, and Table~\ref{tab:settings} the training settings of its two production checkpoints and of the ablation runs.
+
+\begin{table}[!ht]
+\caption{The network of model~\mS, layer by layer. Parameter counts are from the instantiated PyTorch model.}\label{tab:layers}
+\centering\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+\textbf{Stage} & \textbf{Operation} & \textbf{Output} & \textbf{Parameters}\\
+\midrule
+Input & stretched $(z,r,g)$ stamp & $3\times64\times64$ & ---\\
+Stem & Conv $3\times3$ ($3\to32$), BN, ReLU & $32\times64\times64$ & 928\\
+Stage 1 & residual block $32\to32$; max-pool 2 & $32\times32\times32$ & 18,560\\
+Stage 2 & residual block $32\to64$; max-pool 2 & $64\times16\times16$ & 57,728\\
+Stage 3 & residual block $64\to96$; max-pool 2 & $96\times8\times8$ & 144,960\\
+Stage 4 & residual block $96\to128$; max-pool 2 & $128\times4\times4$ & 271,104\\
+Regularisation & spatial dropout, $p=0.3$ & $128\times4\times4$ & 0\\
+Pooling & global average pool & 128 & 0\\
+Head 1 & Linear $128\to1$ (lens logit) & 1 & 129\\
+Head 2 & Linear $128\to2$ ($\mu$, $\ln s^2$ of $\tE$) & 2 & 258\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Total trainable parameters}} & \textbf{493,667}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Training settings of the two production checkpoints of model~\mS\ and of the ablation runs.}\label{tab:settings}
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Setting} & \textbf{Detection ckpt} & \textbf{Regression ckpt} & \textbf{Ablation runs}\\
+\midrule
+Optimiser; peak learning rate; weight decay & \multicolumn{3}{c}{AdamW; $3\times10^{-4}$; $10^{-4}$}\\
+Schedule & cosine & cosine & cosine ($\pm$5-epoch warm-up)\\
+Batch size; gradient clip (global norm) & \multicolumn{3}{c}{64; 5.0}\\
+Epoch budget / patience & 70 / 18 & 70 / 18 & 70 / 18\\
+Selection criterion & val. ROC AUC & val. $\tE$ RMSE & val. ROC AUC\\
+$\tE$ loss weight & 1 & 10 & 1\\
+Selected epoch & 61 & 66 & 53--70 (re-run: 61--66)\\
+Stretch noise floor & 0.5 & 0.5 & 0.5 (\mG: $10^{-6}$)\\
+Seeds & 1234 & 1234 & 1234, 7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Deflector matching}\label{app:match}
+
+\begin{table}[!ht]
+\caption{Balance of the deflector matching: standardised mean difference (lens sample minus plain test galaxies, in units of their pooled standard deviation) of each descriptor before and after weighting, the Kish effective number of weighted negatives (of 998), and the largest weight relative to the mean (weights are clipped at 20 times the mean and renormalised). Values near zero indicate balance. Script: \texttt{matching\_diagnostics.py}.}\label{tab:balance}
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Sample} & \textbf{Core $z$ mag.} & \textbf{Core $g-z$} & \textbf{Core $r-z$} & \textbf{log significance} & \textbf{ESS} & \textbf{Max. weight}\\
+\midrule
+Huang et al. (2021) & $+0.70\to+0.48$ & $+0.53\to+0.38$ & $+0.33\to+0.67$ & $-1.35\to-0.42$ & 296 & 20.0\\
+SLACS grade A & $-0.60\to-0.02$ & $-0.06\to-0.03$ & $+0.06\to+0.01$ & $+0.89\to+0.04$ & 477 & 8.8\\
+CASTLES & $-0.42\to-0.47$ & $-0.81\to-1.12$ & $-0.24\to-0.52$ & $+1.36\to+1.19$ & 188 & 25.5\\
+BELLS (independent) & $+0.92\to+0.42$ & $+0.47\to-0.11$ & $+0.35\to+0.74$ & $-2.05\to-0.35$ & 103 & 23.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The weights balance SLACS well. For the Huang and BELLS samples they remove much of the difference in brightness and central significance but enlarge the $r-z$ imbalance ($+0.33\to+0.67$ and $+0.35\to+0.74$): with four descriptors and a cap on the weights, the fit trades colour balance for brightness and significance balance. Five-nearest-neighbour matching does only slightly better (Huang: $+0.23$, $+0.28$, $+0.62$, $-0.14$), and the twelve quasars cannot be balanced with these descriptors. This residual imbalance is why the deflector-only model keeps a matched AUC of 0.661 (95 per cent interval 0.619--0.703) on the Huang sample and 0.783 (0.661--0.895) on BELLS, against 0.528 on SLACS and 0.515 on the quasars, and why that baseline, not 0.5, is the reference for a matched AUC. We did not change the matching after seeing this, since that would move the headline numbers post hoc. ``Matched'' in this paper means matched on four measurable properties, with these residual differences.
+\end{document}

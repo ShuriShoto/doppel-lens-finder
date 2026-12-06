@@ -7,12 +7,20 @@ means the paper and the repository disagree, or the paper words the number diffe
 
     python docs/paper_rev5/scripts/number_check.py -> prints PASS/FAIL per check and a summary,
                                                       writes reports/paper_rev5/number_check.json
+
+By default it reads the revision-5 source (docs/paper_rev5/source/v5_*.tex and main.tex). Given
+the path of a single .tex file, it checks that file instead and writes
+reports/paper_rev5/number_check_<file name>.json, leaving number_check.json alone:
+
+    python docs/paper_rev5/scripts/number_check.py docs/paper_rev5/submission_dec6/manuscript/doppel.tex
+        -> writes reports/paper_rev5/number_check_doppel.json
 """
 import glob
 import json
 import math
 import os
 import re
+import sys
 
 import pandas as pd
 
@@ -24,9 +32,10 @@ def J(path):
     return json.load(open(path, encoding="utf-8"))
 
 
-def tex():
+def tex(path=None):
+    files = [path] if path else sorted(glob.glob(os.path.join(SRC, "v5_*.tex"))) + [os.path.join(SRC, "main.tex")]
     t = ""
-    for f in sorted(glob.glob(os.path.join(SRC, "v5_*.tex"))) + [os.path.join(SRC, "main.tex")]:
+    for f in files:
         t += open(f, encoding="utf-8").read() + "\n"
     return re.sub(r"\s+", " ", t)
 
@@ -60,8 +69,8 @@ def wilson(k, n, z=1.959964):
     return c - h, c + h
 
 
-def main():
-    T = tex()
+def main(path=None):
+    T = tex(path)
     H = J(f"{R}/paper_rev5/headline_ci95.json")
     DM = J(f"{R}/paper_rev5/deflector_only_matched.json")
     CR = J(f"{R}/glass/exp_controlled/controlled_results.json")
@@ -234,6 +243,37 @@ def main():
     c("three candidates", "Three search galaxies were graded A or B by both authors" if len(sr["candidates_AB_both"]) == 3 else "MISMATCH")
     c("possible 13", f"A further {len(sr['possible_one_grader_AB'])} galaxies were graded A or B by one author only")
 
+    # model S against its own 226 companion-injected negatives (Section 6.1 and the abstract)
+    SO = J(f"{R}/reproduction/headline.json")["S_shipped"]
+    c("S own-negatives AUC", f"an AUC of {f3(SO['huang']['auc'])} on the {H['huang']['n']} imaging-selected candidates")
+    c("S own-negatives AUC, abstract", f"(AUC) of {f2(SO['huang']['auc'])} against its own simulated negatives")
+
+    # --- graphical abstract (docs/paper_rev5/submission/graphical_abstract.*). Each number it draws,
+    # computed here from the stored outputs and formatted as the graphic prints it, must be among
+    # the texts fig_graphical_abstract.py recorded when it drew the graphic.
+    # (the graphic prints a minus sign, U+2212; it is compared as "-" so that a FAIL line prints on any console)
+    GA = [re.sub(r"\s+", " ", s).strip().replace("\u2212", "-") for s in J(f"{R}/paper_rev5/graphical_abstract_text.json")["texts"]]
+
+    def g(label, text, whole=True):
+        checks.append(("graphic: " + label, text, text in GA if whole else any(text in s for s in GA)))
+
+    def signed(v):
+        return ("+" if v >= 0 else "-") + f"{abs(v):.2f}"
+    d = DM["huang"]
+    g("model S matched AUC", f2(H["huang"]["v1_auc_matched"]))
+    g("deflector-only matched AUC", f2(d["deflector_only_auc_matched"]))
+    g("Doppel matched AUC", f2(d["v2_auc_matched"]))
+    g("lens signal", f"lens signal +{f2(d['matched_diff_v2_minus_deflector'])}")
+    for k, lab in (("huang", "Huang"), ("slacs_a", "SLACS"), ("castles", "quasars"), ("bells", "BELLS")):
+        g(f"{lab} gain from real training lenses", signed(con[f"BnoW-A|LAST|{k}"]["diff"]))
+        g(f"{lab} sample size", f"{lab} ({H[k]['n']})", whole=False)
+    g("predicted flag rate", f"{100 * H['v2_plain_fpr_at_high']:.2f}%")
+    g("search flag rate", f"{100 * fr['high|all']['rate']:.2f}%")
+    g("hotspot flag rate", f"{100 * fr['high|box']['rate']:.1f}%")
+    g("search size", f"search, {fr['high|all']['n']:,} galaxies", whole=False)
+    g("model S own negatives", f"model S scored {f2(SO['huang']['auc'])}.", whole=False)
+    g("candidates", f"{len(sr['candidates_AB_both'])} unconfirmed candidates", whole=False)
+
     # data hygiene
     c("negative contamination", f"Six of Doppel's 7,054 parent galaxies" if NC["n_matched_5as"] == 6 else "MISMATCH")
     c("literature: SLACS ratio", "median ratio 1.102")
@@ -243,9 +283,12 @@ def main():
         if not ok:
             print(f"FAIL  {label}:  {frag}")
     print(f"\n{n_pass} of {len(checks)} checks pass")
-    with open(os.path.join(R, "paper_rev5", "number_check.json"), "w") as f:
+    print("text checked:", path or f"{SRC}/v5_*.tex and main.tex")
+    name = f"number_check_{os.path.splitext(os.path.basename(path))[0]}.json" if path else "number_check.json"
+    with open(os.path.join(R, "paper_rev5", name), "w") as f:
         json.dump([{"label": l, "fragment": fr_, "pass": ok} for l, fr_, ok in checks], f, indent=1)
+    print("wrote", os.path.join(R, "paper_rev5", name))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

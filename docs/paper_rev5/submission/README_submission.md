@@ -2,6 +2,12 @@
 
 Check the journal's live Guide for Authors once more on the day of submission.
 
+**The text submitted to the journal** is `../submission_dec6/manuscript/doppel.tex` (4 Dec 2026;
+Vihaan Kshirsagar is the corresponding author), with its PDF and the rest of the package in
+`../submission_dec6/`. `../source/` holds the 28 Nov text and was not updated: the changes made
+for submission were not carried back into the `v5_*.tex` files. The table below describes the
+28 Nov package.
+
 | What the submission system asks for | File |
 |---|---|
 | Manuscript (PDF for review) | `Doppel_manuscript.pdf` |

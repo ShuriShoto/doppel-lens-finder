@@ -5,15 +5,18 @@ Check the journal's live Guide for Authors once more on the day you submit.
 
 ## Files to upload
 
+Everything except the graphical abstract comes from the 4 December package, `../submission_dec6/`. Its `SUBMISSION_GUIDE.md` has the full list. The older files in this folder (`Doppel_manuscript.pdf`, `Doppel_source.zip`, `cover_letter.txt`) are the 28 November versions, with the first author as corresponding author. **Do not upload them.**
+
 | The form asks for | Upload this file |
 |---|---|
-| Manuscript | `Doppel_manuscript.pdf` |
-| LaTeX source files | `Doppel_source.zip` (one .tex file, the class file and the figures, all in one folder). **The copy here was built from the 28 November text and must be rebuilt from the final source before upload.** |
-| Cover letter | `cover_letter.txt` (fill in the date and settle the bracketed sentence first) |
-| Highlights | `highlights.txt` |
-| Declaration of interest | `declaration_of_interest.txt` |
-| Graphical abstract | `graphical_abstract.tiff` (or `.pdf`); 3070 x 1227 px, 600 dpi |
-| Supplementary material | `run_statistics.json` and `aggregate_runs.py` (the per-run summary of the original ablation runs and its script; not in this folder) |
+| Manuscript (LaTeX source) | `../submission_dec6/manuscript/doppel.tex` and `elsarticle.cls` |
+| Figures | the ten files in `../submission_dec6/manuscript/figures/` |
+| PDF, to compare with what the system builds | `../submission_dec6/manuscript/doppel.pdf` (31 pages) |
+| Cover letter | `../submission_dec6/cover_letter.txt` (dated 4 December) |
+| Highlights | `../submission_dec6/highlights.txt` |
+| Declaration of interest | `../submission_dec6/declaration_of_interest.docx` |
+| Graphical abstract | **Choose one.** `graphical_abstract.tiff` in this folder (3070 x 1227 px, 600 dpi; the one `number_check.py` checks), or `../submission_dec6/graphical_abstract/graphical_abstract.tif` (3070 x 1559 px, 600 dpi) |
+| Supplementary material | `../submission_dec6/supplementary/run_statistics.json` and `aggregate_runs.py` |
 
 ## Title
 

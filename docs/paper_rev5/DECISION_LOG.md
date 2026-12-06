@@ -1215,3 +1215,9 @@ The authors submitted on 6 Dec from `submission_dec6/`, which is committed as su
     citations and 93 references, with 0 missing and the same one "unused" entry.
   * A scan of every committed file, including PDF text and streams and the docx, finds no
     teacher's name and no personal e-mail.
+* **After review:**
+  * The reviewer corrected the upload table in `submission/SUBMISSION_SHEET.md`. It now points
+    to `submission_dec6/` and offers both graphical abstracts as a choice. The changes to the
+    graphic files at 19:14 were also the reviewer's.
+  * The graphic's +0.25 for Huang stays. It is the BnoW-A contrast (0.248), within the 0.23-0.25
+    the paper states.
